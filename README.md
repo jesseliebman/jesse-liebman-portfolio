@@ -8,7 +8,7 @@ Personal site: professional introduction, project cards, a case study per built 
 |---|---|---|
 | [QueryForge](https://github.com/jesseliebman/queryforge) | Governed analytics and trustworthy AI-assisted reporting | MVP built; [live demo](https://jesseliebman.github.io/queryforge/) |
 | [ProductFoundry AI](https://github.com/jesseliebman/productfoundry-ai) | Decision lab: ambiguous problem to traceable decision | MVP built; [live demo](https://jesseliebman.github.io/productfoundry-ai/) |
-| [Capability Atlas](https://github.com/jesseliebman/capability-atlas) | Capability discovery and documentation | Planned |
+| [Capability Atlas](https://github.com/jesseliebman/capability-atlas) | Capability discovery and documentation | MVP built; [live demo](https://jesseliebman.github.io/capability-atlas/) |
 
 ## Setup
 Requires Node 24 (runs TypeScript directly; no bundler).

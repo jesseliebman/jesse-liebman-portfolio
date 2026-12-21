@@ -31,4 +31,5 @@ QueryForge first: it has the strongest trust and technical-credibility story, an
 - [x] Phase 2 QueryForge MVP built (42 tests; see queryforge/docs/VERIFICATION.md)
 - [x] Phase 3 QueryForge release: CI green, deployed to Pages
 - [x] Phase 5 ProductFoundry AI MVP built and deployed (35 AC, 49 tests); case study and demo linked on the site
+- [x] Phase 6 Capability Atlas MVP built and deployed (32 AC, 94 tests); case study and demo linked on the site
 - [x] Phase 4 portfolio site built (21 tests); deployed to Pages; QueryForge demo linked

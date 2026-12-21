@@ -125,13 +125,13 @@ export const site: Site = {
       name: "Capability Atlas",
       tagline: "Interactive capability discovery and documentation",
       summary:
-        "Planned: templated capability pages with live sample widgets and a publishing workflow preview.",
-      status: "planned",
+        "Find a capability, read a templated page and try its live sample, then author a new one: 15 readiness checks, a gated review and publish workflow, an audit trail, and a view of what is missing or stale.",
+      status: "mvp-built",
       accent: "#0e7c66",
-      demoUrl: null,
+      demoUrl: "https://jesseliebman.github.io/capability-atlas/",
       repoUrl: "https://github.com/jesseliebman/capability-atlas",
-      caseStudy: false,
-      proves: "Making capabilities and process legible to other teams.",
+      caseStudy: true,
+      proves: "Making capabilities and process legible: findable, readable, and safe to publish.",
     },
   ],
   links: [
@@ -315,6 +315,94 @@ export const site: Site = {
         next: [
           "Implement the Drafter interface with a real model while keeping validation and export unchanged.",
           "Complete the accessibility audit and add automated browser tests; add more scenarios and shareable decision records.",
+        ],
+      },
+    },
+    {
+      slug: "capability-atlas",
+      title: "Capability Atlas",
+      oneLiner:
+        "A discovery and publishing demo that makes a capability findable, readable, and safe to publish: templated pages, live samples, readiness checks, and a gated review workflow.",
+      role: "Product manager and AI-assisted builder",
+      status: "MVP built; live demo available",
+      context: [
+        "Teams rarely know what other teams can do for them, how to ask, or what to expect. The usual answer is a wiki, which fills with pages that are stale, inconsistent, or never reviewed.",
+        "Capability Atlas explores a different answer for a fictional grocery co-op: every capability is the same template, a page cannot be published until it passes explicit checks and a recorded review, and a reader can try a small live sample instead of reading a promise.",
+      ],
+      problem: [
+        "People cannot tell what exists, who owns it, how mature it is, or whether the page is still true.",
+        "Authors have no feedback on whether a page is good enough, and reviewers have no shared bar, so quality depends on who happens to look.",
+      ],
+      users: [
+        { user: "Someone looking for help from another team", job: "Find the right capability and know how to ask", pain: "Pages are inconsistent, undated, and hide limits" },
+        { user: "A team publishing a capability", job: "Get a page live that others can trust", pain: "No template, no feedback, unclear approval path" },
+        { user: "A reviewer or platform owner", job: "Keep the catalogue accurate", pain: "No way to see what is stale, missing, or deprecated" },
+      ],
+      goals: [
+        "Findable: search and filters whose counts are exact, with stale and deprecated pages labeled in words.",
+        "Trustworthy: 15 readiness checks, with failures that block and warnings that advise, each with a fix.",
+        "Safe to publish: separate author, reviewer, and admin steps; no self-review; every transition in an audit trail.",
+        "Honest about gaps: a view of domains with nothing stable and pages nobody has reviewed in 180 days.",
+      ],
+      nonGoals: [
+        "Real sign-in, a backend, or saved drafts. Roles are a labeled simulation and reload resets everything.",
+        "AI. The plain-language check is a transparent rule set, not a model.",
+        "Editing published pages (v1 only deprecates them).",
+      ],
+      decisions: [
+        { decision: "Wiki or workflow", options: "Free-form pages; guided template with gates", chosen: "Guided template with gates", why: "The product claim is that publishing is gated by checks and review", cost: "Less flexible than a wiki" },
+        { decision: "Quality checks", options: "An LLM grader; transparent rules", chosen: "Transparent rules, 15 coded checks", why: "Explainable, deterministic, testable, and every failure says how to fix it", cost: "Cannot judge meaning; a page can pass and still be vague" },
+        { decision: "What blocks", options: "Block on everything; block on the essentials, warn on the rest", chosen: "Failures block, warnings advise", why: "Blocking on everything teaches people to ignore the checks", cost: "Some weak pages can still be published" },
+        { decision: "Permission logic", options: "Checks scattered in the UI; one function that returns allowed and a reason", chosen: "One function, with the reason shown on the disabled control", why: "Buttons and rules cannot drift apart, and users learn why they are blocked", cost: "Roles prove the logic, not security" },
+        { decision: "Persistence", options: "Save to the browser; save nothing", chosen: "Save nothing", why: "A public demo that keeps visitors' text adds privacy and failure risk for no gain", cost: "Reload resets; stated in the footer" },
+        { decision: "Editing after approval", options: "Allow edits and re-check; only drafts are editable", chosen: "Only drafts are editable", why: "Approval is invalidated by construction, not by a rule someone could forget", cost: "A small fix needs a withdraw and resubmit" },
+      ],
+      built: [
+        "A pure, DOM-free core: data model, 15 readiness checks, a workflow state machine with a single permission function, ranked search with exact facet counts, three pure sample widgets, and a validating JSON import and export.",
+        "A synthetic company: 15 entries across 6 domains and 4 maturity levels, including a stale page, a deprecated page with a replacement, one in review, and one deliberately incomplete draft.",
+        "A thin interface: Discover, capability pages with live samples and audit trails, a Workbench, a template editor with live checks and a preview that uses the same renderer as the published page, and a Gaps view.",
+      ],
+      aiUse: {
+        where: [
+          "AI assisted the implementation: scaffolding, drafting tests, and drafting documentation, all reviewed and run before being kept.",
+          "The product itself uses no AI. That was a decision, not a gap: the checks have to be explainable to the person they block.",
+        ],
+        guardrails: [
+          "Acceptance criteria were written before code, and tests are named by criterion.",
+          "Every claim in the verification log points at a test or a measurement, and the log lists what was not done.",
+          "An accessibility audit was shown to fail on a real problem, so a clean result means something.",
+        ],
+        notTrusted: [
+          "I did not accept a clean automated accessibility result as the end. Real keystrokes in a browser found two bugs the audit could not.",
+          "I did not let the demo imply real security: roles are labeled as a simulation on every page.",
+        ],
+      },
+      verified: {
+        facts: [
+          "32 acceptance criteria were written before implementation, with the journey, exclusions, and approach.",
+          "94 automated tests pass: 62 on the core logic (checks at their boundaries, every workflow guard, search and facet counts, widgets, round-trip export) and 32 that drive the real interface through the whole journey.",
+          "An axe audit (WCAG 2.x A and AA plus best practices) reports zero violations in 14 states, and it found a real heading-order problem along the way.",
+          "Verification found four more real bugs, all fixed: the skip link broke the router, first load stole keyboard focus, hidden text widened a table to 475px at 320px wide, and search missed service-level text.",
+          "Measured contrast across 700 text elements in 8 views is 5.3:1 at minimum, and there is no horizontal scroll at 320px.",
+        ],
+        gaps: [
+          "No testing with a real screen reader, and review, approve and publish were run as scripted clicks rather than keystrokes.",
+          "No automated browser end-to-end tests, and the file download buttons were not exercised in a real browser.",
+          "The checks cannot judge meaning, the widgets use invented rules, and there is one scripted scenario.",
+        ],
+      },
+      outcome: {
+        worked: [
+          "Showing the reason on a disabled control made the guards understandable instead of mysterious.",
+          "Making failures block and warnings advise kept the checks credible.",
+        ],
+        didnt: [
+          "The demo can only show one fictional company, so breadth is asserted rather than shown.",
+          "The journey takes several role switches, which asks a lot of a first-time visitor.",
+        ],
+        next: [
+          "Test with a real screen reader and add automated browser end-to-end tests.",
+          "Add persistence and real roles behind the same state functions, and a way to revise a published page.",
         ],
       },
     },

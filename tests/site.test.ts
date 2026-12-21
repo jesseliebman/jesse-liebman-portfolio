@@ -55,7 +55,7 @@ describe("links", () => {
     expect(home).toContain("Live demo: coming soon");
     expect(home).not.toMatch(/>Live demo</);
   });
-  it.each([["queryforge", "https://jesseliebman.github.io/queryforge/"], ["productfoundry-ai", "https://jesseliebman.github.io/productfoundry-ai/"]])("links the live %s demo on the home page and its case study", (slug, url) => {
+  it.each([["queryforge", "https://jesseliebman.github.io/queryforge/"], ["productfoundry-ai", "https://jesseliebman.github.io/productfoundry-ai/"], ["capability-atlas", "https://jesseliebman.github.io/capability-atlas/"]])("links the live %s demo on the home page and its case study", (slug, url) => {
     expect(site.projects.find((p) => p.slug === slug)!.demoUrl).toBe(url);
     for (const path of ["index.html", `case-studies/${slug}/index.html`]) {
       expect(pages.get(path)).toContain(`href="${url}"`);
@@ -121,6 +121,9 @@ describe("content honesty and safety", () => {
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("49 automated tests");
+    const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
+    expect(ca).toContain("32 acceptance criteria");
+    expect(ca).toContain("94 automated tests");
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
     for (const p of site.projects) {
