@@ -82,7 +82,7 @@ export function renderHome(site: Site): string {
 <section class="wrap" id="pillars" aria-labelledby="pillars-h"><h2 id="pillars-h">What I bring</h2>
 <div class="grid three">${site.pillars.map((p) => `<div class="plain"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div></section>
 <section class="wrap" id="projects" aria-labelledby="projects-h"><h2 id="projects-h">Projects</h2>
-<p class="muted">Three independent applications. Status is shown honestly: only built work has a case study.</p>
+<p class="muted">Three independent applications, each with a fictional scenario and synthetic data. Every one is a working demo with a case study that lists what was and was not verified.</p>
 <div class="grid">${site.projects.map((p) => projectCard(p, root)).join("\n")}</div></section>
 <section class="wrap" id="approach" aria-labelledby="approach-h"><h2 id="approach-h">How I work</h2>
 <div class="grid three">${site.principles.map((p) => `<div class="plain"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div></section>
