@@ -120,7 +120,7 @@ describe("content honesty and safety", () => {
     expect(qf).toContain("60 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
-    expect(pf).toContain("49 automated tests");
+    expect(pf).toContain("66 automated tests");
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");

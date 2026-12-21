@@ -8,7 +8,7 @@ A review of all four repositories together, after the three apps were built and 
 | IP and secrets | Scanned every tracked file in all four repos for employer names, brand terms, internal-system names, credentials, keys and tokens. No findings. No `.env`, `dist` or `node_modules` is tracked. All commits are authored from the personal account. The portfolio and Atlas test suites also assert that employer names are absent |
 | Dependencies | The apps ship **no runtime dependencies**. The dev toolchain had 3 advisories (2 critical, 1 moderate) in one package, `vitest`, which does not ship to visitors. Upgraded to vitest 5 in all three apps; typecheck, build and all tests pass; `npm audit` now reports 0 vulnerabilities |
 | Required docs | README, acceptance criteria, architecture, decisions, verification log, CI and deploy workflows present in all three apps |
-| Numbers | Acceptance criteria: 30, 35, 32. Tests: 60, 49, 94. These match the READMEs, verification logs and case studies, and the portfolio's tests assert them |
+| Numbers | Acceptance criteria: 30, 35, 32. Tests: 60, 66 (after the later audit), 94. These match the READMEs, verification logs and case studies, and the portfolio's tests assert them |
 | Links | All 8 external links on the live portfolio (3 demos, 4 repos, profile) return 200 |
 | Disclosure | Each app labels itself fictional and synthetic on screen; the portfolio said so only in the footer (fixed, below) |
 
@@ -18,7 +18,7 @@ A review of all four repositories together, after the three apps were built and 
 3. The fictional and synthetic disclosure is now stated next to the projects, not only in the footer. The old sentence ("only built work has a case study") no longer meant anything because all three are built.
 
 ## Consistency observations
-- **Evidence depth is uneven.** QueryForge and Capability Atlas run an automated axe audit in CI. ProductFoundry's accessibility was verified manually (contrast, Tab and Space, 375 px) but has no automated audit. Recommended next step.
+- **Evidence depth was uneven, now closed.** QueryForge and Capability Atlas ran an automated axe audit in CI; ProductFoundry was verified manually only. An axe audit of 17 ProductFoundry states was added afterwards (0 violations), so all three apps now have one.
 - **Common gaps, stated in every case study:** no real screen-reader testing, no automated browser end-to-end tests.
 - **Duplicated code by design.** The small DOM helper and style tokens are copied across apps (ADR: no shared package in the MVP). Acceptable at this size; revisit if a fourth app is added.
 - **Shared story is consistent:** every app has acceptance criteria written first, tests named by criterion, a verification log that lists what was not done, and a case study from the same template.
@@ -27,4 +27,4 @@ A review of all four repositories together, after the three apps were built and 
 - **Employment agreement and IP sign-off.** The scan covers what is in the repositories. It cannot confirm that no employer knowledge influenced the designs, or that the employment agreement allows personal projects. That confirmation is the owner's, and the master spec's IP checklist stays unsigned until then.
 - **License.** No repository has a LICENSE file. Without one, the code is public but all rights are reserved. MIT is the common default for a portfolio; this is the owner's decision.
 - **Stale remote branches.** Merged `feat/*` and `chore/*` branches remain on the remotes. Safe to delete; not deleted without the owner's say.
-- **Phase 7 hardening:** automated browser end-to-end tests, a real screen-reader pass, and an axe audit for ProductFoundry.
+- **Phase 7 hardening:** automated browser end-to-end tests and a real screen-reader pass.

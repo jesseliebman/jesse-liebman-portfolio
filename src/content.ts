@@ -292,13 +292,13 @@ export const site: Site = {
       verified: {
         facts: [
           "35 acceptance criteria were written before implementation, along with the journey, the exclusions, and the technical approach.",
-          "49 automated tests pass, including a scripted run of the whole journey for all nine problem and option combinations with no DOM.",
+          "66 automated tests pass: 49 on the core logic, including a scripted run of the whole journey for all nine problem and option combinations with no DOM, and 17 that drive the real interface and audit it with axe.",
           "I drove the real interface through all six steps, including overriding the AI recommendation, each gate, and all three option prototypes, and exported a decision record.",
           "Manual verification found a real bug (later steps showed as complete before any work was done); it is fixed with a regression test.",
-          "Measured contrast for the key color pairs is 5.76:1 or better (AA needs 4.5:1). Real Tab and Space keystrokes operate the controls with a visible focus ring, and there is no horizontal overflow at 375px on any step.",
+          "An automated axe audit (WCAG 2.x A and AA plus best practices) reports zero violations in 17 states across all six steps, and is shown to fail on a deliberately broken page. Measured contrast for the key color pairs is 5.76:1 or better (AA needs 4.5:1). Real Tab and Space keystrokes operate the controls with a visible focus ring, and there is no horizontal overflow at 375px on any step.",
         ],
         gaps: [
-          "No screen-reader pass and no complete keyboard-only run of the journey and prototype yet.",
+          "No real screen-reader pass and no complete keyboard-only run of the journey and prototype yet; contrast and reflow were measured by hand because the automated audit has no layout engine.",
           "No automated browser end-to-end tests.",
           "One scripted scenario; the simulated AI cannot respond to novel input.",
         ],
@@ -314,7 +314,7 @@ export const site: Site = {
         ],
         next: [
           "Implement the Drafter interface with a real model while keeping validation and export unchanged.",
-          "Complete the accessibility audit and add automated browser tests; add more scenarios and shareable decision records.",
+          "Add a real screen-reader pass and automated browser end-to-end tests; add more scenarios and shareable decision records.",
         ],
       },
     },
