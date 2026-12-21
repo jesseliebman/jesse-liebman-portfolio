@@ -125,6 +125,14 @@ describe("content honesty and safety", () => {
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
   });
+  it("case studies state their end-to-end test counts and the Chrome-only limit", () => {
+    const counts: [string, string][] = [["queryforge", "18 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    for (const [slug, claim] of counts) {
+      const t = text(pages.get(`case-studies/${slug}/index.html`)!);
+      expect(t, slug).toContain(claim);
+      expect(t, slug).toContain("Chrome only");
+    }
+  });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
     for (const p of site.projects) {
       if (p.status === "mvp-built") {

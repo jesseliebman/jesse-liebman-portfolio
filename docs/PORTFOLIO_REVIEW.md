@@ -19,7 +19,7 @@ A review of all four repositories together, after the three apps were built and 
 
 ## Consistency observations
 - **Evidence depth was uneven, now closed.** QueryForge and Capability Atlas ran an automated axe audit in CI; ProductFoundry was verified manually only. An axe audit of 17 ProductFoundry states was added afterwards (0 violations), so all three apps now have one.
-- **Common gaps, stated in every case study:** no real screen-reader testing, no automated browser end-to-end tests.
+- **Common gaps, stated in every case study:** no real screen-reader testing; end-to-end tests cover Chrome only. Real-browser E2E suites (QueryForge 18, ProductFoundry 9, Capability Atlas 23) were added after this review and run in CI.
 - **Duplicated code by design.** The small DOM helper and style tokens are copied across apps (ADR: no shared package in the MVP). Acceptable at this size; revisit if a fourth app is added.
 - **Shared story is consistent:** every app has acceptance criteria written first, tests named by criterion, a verification log that lists what was not done, and a case study from the same template.
 
@@ -27,4 +27,4 @@ A review of all four repositories together, after the three apps were built and 
 - **Employment agreement and IP sign-off.** The scan covers what is in the repositories. It cannot confirm that no employer knowledge influenced the designs, or that the employment agreement allows personal projects. That confirmation is the owner's, and the master spec's IP checklist stays unsigned until then.
 - **License.** No repository has a LICENSE file. Without one, the code is public but all rights are reserved. MIT is the common default for a portfolio; this is the owner's decision.
 - **Stale remote branches.** Merged `feat/*` and `chore/*` branches remain on the remotes. Safe to delete; not deleted without the owner's say.
-- **Phase 7 hardening:** automated browser end-to-end tests and a real screen-reader pass.
+- **Phase 7 hardening:** a real screen-reader pass (needs the owner's machine) and Firefox and Safari E2E runs. Automated browser E2E is done.
