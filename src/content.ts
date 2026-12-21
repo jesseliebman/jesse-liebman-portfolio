@@ -96,7 +96,7 @@ export const site: Site = {
         "Ask a plain-English question about a fictional retailer's orders. Get the result with its SQL, metric lineage, and a visible list of validation checks, or a clear refusal when the question can't be answered trustworthily.",
       status: "mvp-built",
       accent: "#0b5cd5",
-      demoUrl: null,
+      demoUrl: "https://jesseliebman.github.io/queryforge/",
       repoUrl: "https://github.com/jesseliebman/queryforge",
       caseStudy: true,
       proves: "Metric governance, validation design, and guardrails around an AI-style assistant.",
@@ -141,7 +141,7 @@ export const site: Site = {
       oneLiner:
         "A governed-analytics demo where every answer carries its definitions, its SQL, and its checks, and unanswerable questions are refused.",
       role: "Product manager and AI-assisted builder",
-      status: "MVP built; hosted demo pending",
+      status: "MVP built; live demo available",
       context: [
         "Self-serve analytics and AI-assisted reporting both promise faster answers. The risk is the same in both: a fluent, confident number that rests on a definition nobody agreed to.",
         "QueryForge explores what a product that takes that risk seriously looks like, using a fictional online retailer (Lumen Outfitters) and a seeded synthetic dataset.",

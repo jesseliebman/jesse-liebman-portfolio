@@ -50,16 +50,30 @@ describe("links", () => {
     }
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
-    const home = pages.get("index.html")!;
-    expect(site.projects.find((p) => p.slug === "queryforge")!.demoUrl).toBeNull();
+    const s: Site = { ...site, projects: site.projects.map((p) => (p.slug === "queryforge" ? { ...p, demoUrl: null } : p)) };
+    const home = renderHome(s);
     expect(home).toContain("Live demo: coming soon");
     expect(home).not.toMatch(/>Live demo</);
+  });
+  it("links the live QueryForge demo on the home page and case study", () => {
+    const url = "https://jesseliebman.github.io/queryforge/";
+    expect(site.projects.find((p) => p.slug === "queryforge")!.demoUrl).toBe(url);
+    for (const path of ["index.html", "case-studies/queryforge/index.html"]) {
+      expect(pages.get(path)).toContain(`href="${url}"`);
+      expect(pages.get(path)).not.toContain("Live demo: coming soon");
+    }
   });
   it("renders a demo link once a demo URL is set", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => (p.slug === "queryforge" ? { ...p, demoUrl: "https://example.org/qf/" } : p)) };
     const home = renderHome(s);
     expect(home).toContain('href="https://example.org/qf/"');
     expect(home).not.toContain("Live demo: coming soon");
+  });
+  it("case-study status text does not claim a pending demo when a demo URL is set", () => {
+    for (const cs of site.caseStudies) {
+      const p = site.projects.find((x) => x.slug === cs.slug)!;
+      if (p.demoUrl) expect(cs.status).not.toMatch(/pending|coming soon/i);
+    }
   });
   it("drops non-http(s) URLs", () => {
     expect(safeUrl("javascript:alert(1)")).toBeNull();

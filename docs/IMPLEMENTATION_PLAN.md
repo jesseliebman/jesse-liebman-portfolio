@@ -29,5 +29,5 @@ QueryForge first: it has the strongest trust and technical-credibility story, an
 - [x] Phase 0 docs
 - [x] Phase 1 acceptance criteria drafted
 - [x] Phase 2 QueryForge MVP built (42 tests; see queryforge/docs/VERIFICATION.md)
-- [ ] Phase 3 QueryForge release: needs push, CI run, Pages deploy
-- [x] Phase 4 portfolio site built (21 tests); deploy pending, add demo URL after Phase 3
+- [x] Phase 3 QueryForge release: CI green, deployed to Pages
+- [x] Phase 4 portfolio site built (21 tests); deployed to Pages; QueryForge demo linked
