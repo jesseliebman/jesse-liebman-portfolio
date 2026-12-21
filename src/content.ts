@@ -203,13 +203,14 @@ export const site: Site = {
       verified: {
         facts: [
           "30 acceptance criteria were written before implementation, each numbered and testable.",
-          "42 automated tests pass, grouped by criterion, plus strict TypeScript typecheck and a clean production build (about 10 kB of gzipped JavaScript).",
+          "60 automated tests pass (42 on the core logic, grouped by criterion, and 18 accessibility tests), plus strict TypeScript typecheck and a clean production build (about 10 kB of gzipped JavaScript).",
           "Totals were checked against hand-computed sums, and a test shows ratio-of-sums differs from average-of-ratios on the dataset.",
           "Tests found a real bug during the build: an ungrouped query over zero rows did not raise the empty-result warning. It is fixed.",
           "A browser pass ran all seven example questions, the manual builder, and a markup-injection probe; I also found and fixed a horizontal-overflow bug at 375px.",
+          "An accessibility pass added an axe-core audit (WCAG 2.x A and AA) over every UI state with zero violations, after showing the audit fails on a deliberately broken page. Operating the app with real keystrokes found two real problems, both fixed: the skip link did not move focus, and the whole results card was a live region that would have re-read every row on each query. Measured contrast is 5.76:1 or better, and there is no horizontal page scroll at 320px.",
         ],
         gaps: [
-          "Accessibility is only partly verified: no contrast measurement or screen-reader pass yet.",
+          "No testing with a real screen reader (NVDA, JAWS or VoiceOver) and no checks on real devices; screen-reader announcements are verified only as text in a status region.",
           "No automated browser end-to-end tests yet.",
           "The reconciliation check shares the per-row contribution function with execution, so it catches grouping bugs but not a wrong metric definition; hand-computed tests cover that.",
         ],
@@ -224,7 +225,7 @@ export const site: Site = {
           "The simple bar chart is a stopgap; the table is the accessible source of truth.",
         ],
         next: [
-          "Finish the accessibility audit and add automated browser tests.",
+          "Test with a real screen reader and add automated browser end-to-end tests.",
           "Swap in a real SQL engine in the browser, and an LLM-backed planner behind the same interface, with the validation layer unchanged.",
         ],
       },

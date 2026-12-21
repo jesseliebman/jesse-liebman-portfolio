@@ -117,7 +117,7 @@ describe("content honesty and safety", () => {
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
     expect(qf).toContain("30 acceptance criteria");
-    expect(qf).toContain("42 automated tests");
+    expect(qf).toContain("60 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("49 automated tests");
