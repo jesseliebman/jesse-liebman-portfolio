@@ -1,0 +1,23 @@
+# Site Decisions
+
+## ADR-001: Static generator in about 100 lines, no framework or bundler
+- **Options:** Astro/Next/Eleventy; Vite SPA; custom generator.
+- **Chosen:** Custom generator that runs TypeScript directly on Node 24.
+- **Why:** Two page types and no interactivity. Zero build-tool dependencies means little to audit or break. Real HTML is best for SEO, sharing, and accessibility.
+- **Deviation from the master spec:** The master spec names Vite for all apps; this site does not need it. Spec updated to say "Vite for interactive apps".
+- **Cost:** Hand-rolled templating; revisit if the site grows past a handful of page types.
+
+## ADR-002: Typed content as the single source of copy
+- Lets tests enforce honesty rules (planned vs. built, links vs. status) mechanically.
+
+## ADR-003: Only built work gets a case study or demo link
+- A portfolio that links to unfinished work as if complete undermines the trust thesis. Planned projects are shown with a "Planned" badge and no demo.
+
+## ADR-004: No employer name and no invented biography
+- The introduction states role and approach only. Years of experience, past employers, and outcomes are not asserted. Tests enforce this. Add personal history deliberately and only what is true, public, and cleared.
+
+## ADR-005: Case-study numbers must match the source repo
+- The case study quotes 30 criteria and 42 tests; a test asserts those strings so a change in QueryForge prompts a content update. (Manual sync; there is no cross-repo automation.)
+
+## ADR-006: Light theme only, system fonts
+- Fast, private (no font requests), and consistent with QueryForge. Dark mode is a later enhancement.

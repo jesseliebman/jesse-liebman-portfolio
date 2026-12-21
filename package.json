@@ -1,0 +1,18 @@
+{
+  "name": "jesse-liebman-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio site: static pages generated from typed content",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "preview": "node scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

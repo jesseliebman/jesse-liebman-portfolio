@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import { posix } from "node:path";
+import { site, type Site } from "../src/content.ts";
+import { buildPages, esc, renderHome, safeUrl } from "../src/render.ts";
+
+const pages = buildPages(site);
+const entries = [...pages.entries()];
+const hrefs = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1] as string);
+const text = (html: string) => html.replace(/<[^>]+>/g, " ");
+
+describe("structure", () => {
+  it("builds the home page and one page per case study", () => {
+    expect(pages.has("index.html")).toBe(true);
+    for (const cs of site.caseStudies) expect(pages.has(`case-studies/${cs.slug}/index.html`)).toBe(true);
+  });
+  it.each(entries)("%s has lang, title, description, skip link, main, exactly one h1", (_p, html) => {
+    expect(html).toMatch(/<html lang="en">/);
+    expect(html).toMatch(/<title>[^<]+<\/title>/);
+    expect(html).toMatch(/<meta name="description" content="[^"]+">/);
+    expect(html).toContain('<a class="skip" href="#main">');
+    expect(html).toContain('<main id="main">');
+    expect(html.match(/<h1[ >]/g)?.length).toBe(1);
+  });
+  it.each(entries)("%s never skips a heading level", (_p, html) => {
+    const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
+    for (let i = 1; i < levels.length; i++) expect((levels[i] as number) - (levels[i - 1] as number)).toBeLessThanOrEqual(1);
+  });
+  it("only projects with a built case study link to one", () => {
+    const home = pages.get("index.html")!;
+    for (const p of site.projects) expect(home.includes(`case-studies/${p.slug}/`)).toBe(p.caseStudy);
+    for (const p of site.projects.filter((x) => x.caseStudy)) expect(site.caseStudies.some((c) => c.slug === p.slug)).toBe(true);
+  });
+});
+
+describe("links", () => {
+  it.each(entries)("%s: every internal link resolves to a built page or asset", (path, html) => {
+    for (const href of hrefs(html)) {
+      if (/^https?:/.test(href)) continue;
+      const [file, hash] = href.split("#") as [string, string | undefined];
+      const target = file === "" ? path : posix.normalize(posix.join(posix.dirname(path), file));
+      if (target.startsWith("assets/")) continue;
+      expect(pages.has(target), `${path} -> ${href}`).toBe(true);
+      if (hash) expect(pages.get(target)!.includes(`id="${hash}"`), `${path} -> #${hash}`).toBe(true);
+    }
+  });
+  it.each(entries)("%s: external links are https, noopener, and flagged as new tab", (_p, html) => {
+    for (const m of html.matchAll(/<a [^>]*href="(https?:[^"]*)"[^>]*>/g)) {
+      expect(m[1]).toMatch(/^https:/);
+      expect(m[0]).toContain('rel="noopener noreferrer"');
+    }
+  });
+  it("renders no demo link when a demo URL is unset, and says so", () => {
+    const home = pages.get("index.html")!;
+    expect(site.projects.find((p) => p.slug === "queryforge")!.demoUrl).toBeNull();
+    expect(home).toContain("Live demo: coming soon");
+    expect(home).not.toMatch(/>Live demo</);
+  });
+  it("renders a demo link once a demo URL is set", () => {
+    const s: Site = { ...site, projects: site.projects.map((p) => (p.slug === "queryforge" ? { ...p, demoUrl: "https://example.org/qf/" } : p)) };
+    const home = renderHome(s);
+    expect(home).toContain('href="https://example.org/qf/"');
+    expect(home).not.toContain("Live demo: coming soon");
+  });
+  it("drops non-http(s) URLs", () => {
+    expect(safeUrl("javascript:alert(1)")).toBeNull();
+    expect(safeUrl("not a url")).toBeNull();
+    expect(safeUrl("https://github.com/x")).toBe("https://github.com/x");
+    const s: Site = { ...site, links: [{ label: "Bad", url: "javascript:alert(1)" }] };
+    expect(renderHome(s)).not.toContain("javascript:");
+  });
+});
+
+describe("content honesty and safety", () => {
+  it("escapes all content", () => {
+    expect(esc(`<script>"&'`)).toBe("&lt;script&gt;&quot;&amp;&#39;");
+    const evil = "<img src=x onerror=alert(1)>";
+    const s: Site = { ...site, name: evil, thesis: evil, intro: [evil] };
+    const html = renderHome(s);
+    expect(html).not.toContain(evil);
+    expect(html).toContain("&lt;img");
+  });
+  it.each(entries)("%s has no placeholder text", (_p, html) => {
+    expect(text(html)).not.toMatch(/lorem|ipsum|TODO|TBD|FIXME|your name|example\.com/i);
+  });
+  it("states the synthetic-data and independence note on every page", () => {
+    for (const [, html] of entries) expect(html).toContain("No employer code, data, documents, or branding");
+  });
+  it("makes no unverifiable claims: no employer names or numeric experience claims in site copy", () => {
+    const all = JSON.stringify(site);
+    expect(all).not.toMatch(/\b\d+\+?\s*years\b/i);
+    expect(all).not.toMatch(/warner|wbgames|\bwb games\b/i);
+  });
+  it("planned projects are not presented as built", () => {
+    for (const p of site.projects.filter((x) => x.status === "planned")) {
+      expect(p.caseStudy).toBe(false);
+      expect(p.demoUrl).toBeNull();
+    }
+  });
+  it("all case-study sections from the template are present", () => {
+    const html = pages.get("case-studies/queryforge/index.html")!;
+    const want = ["Context", "Problem", "Users and jobs to be done", "Goals and non-goals", "Key decisions and tradeoffs", "What I built", "How AI was used", "How I verified it", "Outcome and reflection", "Links"];
+    want.forEach((w, i) => expect(html).toContain(`<h2 id="s${i + 1}">${i + 1}. ${w}</h2>`));
+    expect(html).toContain("Known gaps");
+  });
+  it("case study numbers match the QueryForge repo's verification log", () => {
+    const html = text(pages.get("case-studies/queryforge/index.html")!);
+    expect(html).toContain("30 acceptance criteria");
+    expect(html).toContain("42 automated tests");
+  });
+});
