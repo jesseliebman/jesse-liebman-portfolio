@@ -79,6 +79,8 @@ export function renderHome(site: Site): string {
 <p><a class="btn" href="#projects">See the projects</a></p>
 </div></section>
 <section class="wrap" aria-labelledby="intro-h"><h2 id="intro-h">Introduction</h2>${paras(site.intro)}</section>
+<section class="wrap" id="pillars" aria-labelledby="pillars-h"><h2 id="pillars-h">What I bring</h2>
+<div class="grid three">${site.pillars.map((p) => `<div class="plain"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div></section>
 <section class="wrap" id="projects" aria-labelledby="projects-h"><h2 id="projects-h">Projects</h2>
 <p class="muted">Three independent applications. Status is shown honestly: only built work has a case study.</p>
 <div class="grid">${site.projects.map((p) => projectCard(p, root)).join("\n")}</div></section>

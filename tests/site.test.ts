@@ -50,17 +50,15 @@ describe("links", () => {
     }
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
-    const s: Site = { ...site, projects: site.projects.map((p) => (p.slug === "queryforge" ? { ...p, demoUrl: null } : p)) };
+    const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };
     const home = renderHome(s);
     expect(home).toContain("Live demo: coming soon");
     expect(home).not.toMatch(/>Live demo</);
   });
-  it("links the live QueryForge demo on the home page and case study", () => {
-    const url = "https://jesseliebman.github.io/queryforge/";
-    expect(site.projects.find((p) => p.slug === "queryforge")!.demoUrl).toBe(url);
-    for (const path of ["index.html", "case-studies/queryforge/index.html"]) {
+  it.each([["queryforge", "https://jesseliebman.github.io/queryforge/"], ["productfoundry-ai", "https://jesseliebman.github.io/productfoundry-ai/"]])("links the live %s demo on the home page and its case study", (slug, url) => {
+    expect(site.projects.find((p) => p.slug === slug)!.demoUrl).toBe(url);
+    for (const path of ["index.html", `case-studies/${slug}/index.html`]) {
       expect(pages.get(path)).toContain(`href="${url}"`);
-      expect(pages.get(path)).not.toContain("Live demo: coming soon");
     }
   });
   it("renders a demo link once a demo URL is set", () => {
@@ -116,9 +114,29 @@ describe("content honesty and safety", () => {
     want.forEach((w, i) => expect(html).toContain(`<h2 id="s${i + 1}">${i + 1}. ${w}</h2>`));
     expect(html).toContain("Known gaps");
   });
-  it("case study numbers match the QueryForge repo's verification log", () => {
-    const html = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(html).toContain("30 acceptance criteria");
-    expect(html).toContain("42 automated tests");
+  it("case study numbers match each repo's verification log", () => {
+    const qf = text(pages.get("case-studies/queryforge/index.html")!);
+    expect(qf).toContain("30 acceptance criteria");
+    expect(qf).toContain("42 automated tests");
+    const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
+    expect(pf).toContain("35 acceptance criteria");
+    expect(pf).toContain("49 automated tests");
+  });
+  it("every built project has a case study and a live demo; planned ones have neither", () => {
+    for (const p of site.projects) {
+      if (p.status === "mvp-built") {
+        expect(p.caseStudy && p.demoUrl).toBeTruthy();
+      } else {
+        expect(p.caseStudy).toBe(false);
+        expect(p.demoUrl).toBeNull();
+      }
+    }
+  });
+  it("shows the three positioning pillars and the headline", () => {
+    const home = text(pages.get("index.html")!);
+    expect(site.pillars).toHaveLength(3);
+    for (const p of site.pillars) expect(home).toContain(p.title);
+    expect(home).toContain("Technical Product Leader | AI Product Development | Decision Systems");
+    expect(home).toContain("Senior Technical Product Manager and AI Product Manager");
   });
 });
