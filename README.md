@@ -39,6 +39,9 @@ tests/           Vitest suite
 docs/            MASTER_SPEC, IMPLEMENTATION_PLAN, CASE_STUDY_TEMPLATE, ARCHITECTURE, DECISIONS
 ```
 
+## Homepage proposal
+A proposed redesign, not published: open `prototypes/home/index.html`. The reasoning is in [docs/HOMEPAGE_PROPOSAL.md](docs/HOMEPAGE_PROPOSAL.md).
+
 ## Architecture
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DECISIONS.md).
 
