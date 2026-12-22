@@ -30,7 +30,7 @@ The projects used to look like four companies. The audience is hiring one person
 | Fix the report | Works. The two figures are Jesse's; the picture is an illustration |
 | QueryForge figure | Rounded from the rebuilt app: 60% and 34% |
 | ProductFoundry and Atlas figures | Taken from the design prototypes, which are not live yet |
-| Family Quest | A sketch with made-up jobs. It is not the real app |
+| Family Quest | A sketch with made-up jobs. It is not the real app; the button opens the public demo |
 
 Without JavaScript, both figures and every job simply show.
 
@@ -38,7 +38,7 @@ Without JavaScript, both figures and every job simply show.
 
 1. Jesse approves the words, the look and the personal details.
 2. The project links open the apps as they are live today. The page describes QueryForge after its PR 2 merges, and shows the ProductFoundry and Atlas prototypes, so those have to go live first or the figures have to change.
-3. Jesse decides whether Family Quest gets a demo link. No link and no family names are on the page now.
+3. Family Quest links to its public demo, at Jesse's request. The repo stays private and no family names are on the page. Open the demo once before publishing: it has not been opened from the build environment, whose network blocks it.
 4. ADR-004 keeps employers and years of experience off the site, so the page describes businesses by type. Changing that is Jesse's call.
 5. Decide whether this page replaces the generated home page or its words move into the existing generator.
 

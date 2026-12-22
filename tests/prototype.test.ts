@@ -28,10 +28,11 @@ describe("homepage proposal", () => {
     for (const block of html.split("<article").slice(1)) expect(block).toContain("<b>So what?</b>");
     expect(text).toContain("The companies inside are made up.");
   });
-  it("keeps to what is true today: no book, refereeing in the past, no link to the private Family Quest", () => {
+  it("keeps to what is true today: no book, refereeing in the past, only the public demo of Family Quest", () => {
     expect(text).not.toMatch(/painted tiger|\bbook on\b|author/i);
     expect(text).toContain("I used to referee basketball");
-    expect(html).not.toMatch(/familia-quest|github\.com\/jesseliebman\/[^"]*quest/i);
+    expect(html).toContain('href="https://familia-quest-demo.web.app"');
+    expect(html).not.toMatch(/github\.com\/jesseliebman\/[^"]*quest/i);
   });
   it("has one h1, never skips a heading level, and every in-page link lands", () => {
     const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
