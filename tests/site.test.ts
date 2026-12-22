@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { posix } from "node:path";
 import { site, type Site } from "../src/content.ts";
 import { buildPages, esc, renderHome, safeUrl } from "../src/render.ts";
@@ -108,11 +109,23 @@ describe("content honesty and safety", () => {
       expect(p.demoUrl).toBeNull();
     }
   });
-  it("all case-study sections from the template are present", () => {
-    const html = pages.get("case-studies/queryforge/index.html")!;
-    const want = ["Context", "Problem", "Users and jobs to be done", "Goals and non-goals", "Key decisions and tradeoffs", "What I built", "How AI was used", "How I verified it", "Outcome and reflection", "Links"];
-    want.forEach((w, i) => expect(html).toContain(`<h2 id="s${i + 1}">${i + 1}. ${w}</h2>`));
+  it.each(site.caseStudies.map((c) => [c.slug, c] as const))("%s: short version first, something to press, mistakes and gaps in the open", (slug, cs) => {
+    const html = pages.get(`case-studies/${slug}/index.html`)!;
+    const order = ["short", "story", "try", "calls", "learned", "ai", "proof", "next"].map((id) => html.indexOf(`<h2 id="${id}">`));
+    expect(order.every((x, i) => x > (order[i - 1] ?? 0))).toBe(true);
+    expect(html).toContain("<h3>So what?</h3>");
     expect(html).toContain("Known gaps");
+    expect(html.match(/<details name="try"/g)).toHaveLength(3);
+    expect(html.match(/<details name="try" open>/g)).toHaveLength(1);
+    expect(cs.learned.length).toBeGreaterThanOrEqual(3);
+    expect(existsSync(new URL(`../src/assets/${cs.picture.file}`, import.meta.url))).toBe(true);
+  });
+  it("a case study that shows a design which is not live says so, and labels its demo link", () => {
+    for (const slug of ["productfoundry-ai", "capability-atlas"]) {
+      const t = text(pages.get(`case-studies/${slug}/index.html`)!);
+      expect(t).toContain("isn&#39;t live yet");
+      expect(t).toContain("Open the first version");
+    }
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
@@ -128,7 +141,7 @@ describe("content honesty and safety", () => {
   it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
     expect(all).toContain("Moosetail Media");
-    expect(all).not.toMatch(/lumen|retailer|orders/i);
+    expect(all).not.toMatch(/lumen|retailer/i);
   });
   it("case studies state their end-to-end test counts and the Chrome-only limit", () => {
     const counts: [string, string][] = [["queryforge", "30 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];

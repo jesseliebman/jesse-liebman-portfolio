@@ -10,6 +10,7 @@ const dist = join(root, "dist");
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, "assets"), { recursive: true });
 cpSync(join(root, "src", "style.css"), join(dist, "assets", "style.css"));
+cpSync(join(root, "src", "assets"), join(dist, "assets"), { recursive: true });
 
 for (const [path, html] of buildPages(site)) {
   const out = join(dist, path);

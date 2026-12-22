@@ -23,30 +23,35 @@ export interface Principle {
   body: string;
 }
 
-export interface Decision {
-  decision: string;
-  options: string;
-  chosen: string;
-  why: string;
-  cost: string;
+export interface Choice {
+  label: string;
+  answer: string;
+  note: string;
+  /** What somebody really saw, or where it was written. */
+  seen?: string;
+  /** Shown as dots out of ten. */
+  tens?: { label: string; n: number }[];
 }
 
+/** One shape for every case study: the short version first, something to press, then the detail for whoever wants it. */
 export interface CaseStudy {
   slug: string;
   title: string;
+  headline: string;
   oneLiner: string;
   role: string;
+  company: string;
   status: string;
-  context: string[];
-  problem: string[];
-  users: { user: string; job: string; pain: string }[];
-  goals: string[];
-  nonGoals: string[];
-  decisions: Decision[];
-  built: string[];
-  aiUse: { where: string[]; guardrails: string[]; notTrusted: string[] };
-  verified: { facts: string[]; gaps: string[] };
-  outcome: { worked: string[]; didnt: string[]; next: string[] };
+  demoLabel: string;
+  short: { problem: string; did: string; soWhat: string };
+  story: string[];
+  tryIt: { title: string; intro: string; choices: Choice[] };
+  picture: { file: string; alt: string; caption: string };
+  calls: { call: string; why: string; passed: string; cost: string }[];
+  learned: { before: string; after: string }[];
+  ai: { helped: string; kept: string; inside: string };
+  proof: { plain: string; facts: string[]; gaps: string[] };
+  next: string;
 }
 
 export interface Site {
@@ -110,28 +115,28 @@ export const site: Site = {
     {
       slug: "productfoundry-ai",
       name: "ProductFoundry AI",
-      tagline: "An AI-assisted product development and decision-making lab",
+      tagline: "Find the real problem before you pay to fix the wrong one.",
       summary:
-        "Start from an ambiguous brief. Separate evidence from assumptions, define the problem, choose between options (follow or override a simulated AI recommendation), review traced requirements, try a prototype of what you kept, and export a validated decision record.",
+        "Leadership hands you one vague sentence. Sort what people saw from what people say, pick the problem, pick the fix, and write down why. A simulated AI drafts along the way. You decide.",
       status: "mvp-built",
-      accent: "#7a3bd1",
+      accent: "#12382b",
       demoUrl: "https://jesseliebman.github.io/productfoundry-ai/",
       repoUrl: "https://github.com/jesseliebman/productfoundry-ai",
       caseStudy: true,
-      proves: "Turning ambiguity into evidence-based decisions, with human judgment and traceability kept visible.",
+      proves: "Making a call when nobody has the full picture, and leaving a trail anybody can follow.",
     },
     {
       slug: "capability-atlas",
       name: "Capability Atlas",
-      tagline: "Interactive capability discovery and documentation",
+      tagline: "Take what a team knows and turn it into one page people can use.",
       summary:
-        "Find a capability, read a templated page and try its live sample, then author a new one: 15 readiness checks, a gated review and publish workflow, an audit trail, and a view of what is missing or stale.",
+        "Find out what another team can do for you, try it, and see when not to call. New pages have to pass checks and a review before anybody sees them.",
       status: "mvp-built",
-      accent: "#0e7c66",
+      accent: "#a82e18",
       demoUrl: "https://jesseliebman.github.io/capability-atlas/",
       repoUrl: "https://github.com/jesseliebman/capability-atlas",
       caseStudy: true,
-      proves: "Making capabilities and process legible: findable, readable, and safe to publish.",
+      proves: "Getting what people know out of their heads and into something the rest of the company can use.",
     },
   ],
   links: [
@@ -144,67 +149,55 @@ export const site: Site = {
     {
       slug: "queryforge",
       title: "QueryForge",
-      oneLiner:
-        "Ask a question about your business in plain words. Get an answer you can trust, or a straight no.",
-      role: "Product manager and AI-assisted builder",
-      status: "Live demo available",
-      context: [
+      headline: "Same question. Three answers. Nobody told you.",
+      oneLiner: "Ask a question about your business in plain words. Get an answer you can trust, or a straight no.",
+      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      company: "Moosetail Media, made up. A cartoon, a movie and a game about a space dog.",
+      status: "The live demo is the version on this page.",
+      demoLabel: "Open QueryForge",
+      short: {
+        problem: "Somebody asks which ads and shows bring in players who stick around. It sounds like one question. It's three.",
+        did: "I built a tool that asks what you meant before it answers, then answers in one sentence.",
+        soWhat: "Pay to bring in the wrong players and they're gone by Friday. So is the budget.",
+      },
+      story: [
         "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that would be $1.5 million, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
         "AI gives that same button to everybody in the company. Type a question, get a confident number, put it in the slide. QueryForge is my answer to what should happen between the question and the slide.",
-        "The company in it is made up: Moosetail Media makes a cartoon, a movie and a game about a space dog named Captain Biscuit. The show, the movie, the ads and the players' friends all send people to the game.",
       ],
-      problem: [
-        "Somebody asks: which channels bring us players who actually stick around? It sounds like one question. It's three. Still playing after 30 days? After 90? Or paying? Each one gives you a different table, and most tools pick one without telling you.",
-        "So what? If you pay to bring in the wrong players, they're gone by Friday and so is the budget. The number wasn't wrong. It was the answer to a question nobody asked.",
-      ],
-      users: [
-        { user: "The person spending the marketing money", job: "Decide what to pay for next", pain: "Gets a number, and no idea what was counted" },
-        { user: "The analyst who owns the numbers", job: "Make sure the same word means the same thing everywhere", pain: "Finds out in the meeting that it didn't" },
-        { user: "The executive in the room", job: "Know what to do in about ten seconds", pain: "Gets a table and a glossary" },
-      ],
-      goals: [
-        "The first thing you read is the answer, in a sentence. The table comes after.",
-        "If a word could mean three things, ask which one. Don't guess.",
-        "If the data can't answer it, say no, and say which word was the problem.",
-        "Never tell somebody to move money when we don't know what the players cost.",
-      ],
-      nonGoals: [
-        "A real reporting tool with real data and logins. This is a working demo.",
-        "Pretending there's an AI in there. The part that reads your question is a set of written rules, and the page says so.",
-      ],
-      decisions: [
-        { decision: "A question with more than one meaning", options: "Pick the likely one; ask", chosen: "Ask, with nothing picked for you", why: "Whoever chooses what 'stick around' means has chosen the answer. That should be a person, and it should be written down", cost: "One more click before you see anything" },
-        { decision: "A word it doesn't know", options: "Skip it; stop", chosen: "Stop, and name the word", why: "'Day 90 retention by country' used to return the overall rate, marked trusted. There is no country in the data. A right number for the wrong question is the worst kind", cost: "It will turn down some perfectly fair questions" },
-        { decision: "Did the promotion cause the jump?", options: "Say yes; refuse; say what we know", chosen: "What we know, what we don't, what would settle it", why: "Two things happening in the same month is not proof, and a flat no helps nobody", cost: "A longer answer than people want" },
-        { decision: "Players who joined last week", options: "Count them as gone; leave them out", chosen: "Leave them out, and say how many", why: "You can't fail a 90-day test in seven days", cost: "The newest months stay blank" },
-        { decision: "An AI model, or written rules", options: "Connect a model; write rules", chosen: "Rules, for now", why: "The checks are the product, and they have to hold no matter who is asking. Rules cost nothing to run, and give the same answer twice", cost: "A fixed vocabulary" },
-      ],
-      built: [
-        "An answer page that leads with one sentence and a picture: out of every 10 people who joined, how many were still playing 90 days later. From the show it's 6. From the ads it's 3.",
-        "Eleven numbers, each defined once, with an owner. Two are still drafts, and those are blocked unless you choose to use them and see the warning.",
-        "Checks that run on every answer: does it add up to the total, are these players old enough to count, are there enough of them, is one group just full of a different kind of player?",
-        "A record you can download that shows the question, what was chosen, the checks and the result. Run it again and you get the same numbers.",
-      ],
-      aiUse: {
-        where: [
-          "AI wrote first drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
-          "There is no AI model inside the app. It shows how you'd keep one in line.",
-        ],
-        guardrails: [
-          "The part that reads the question can only ask for numbers that are already defined.",
-          "Every answer goes through the same checks, wherever the question came from.",
-        ],
-        notTrusted: [
-          "What a number means. That belongs to a person with their name on it.",
-          "A clean test run. About 80 questions the tests had never seen went through it, and some of them got confident answers to a different question. Every one of those is fixed, and has its own test now.",
+      tryIt: {
+        title: "Which one sends players who stick around?",
+        intro: "The TV show or the ads? Depends what you mean. Pick one, then pick the last one.",
+        choices: [
+          { label: "Still playing after 30 days", answer: "The TV show wins.", tens: [{ label: "From the TV show", n: 8 }, { label: "From ads", n: 5 }], note: "Easy. Buy more TV show." },
+          { label: "Still playing after 90 days", answer: "The TV show wins again.", tens: [{ label: "From the TV show", n: 6 }, { label: "From ads", n: 3 }], note: "Still easy. Nobody has asked about money yet." },
+          { label: "Still paying after 90 days", answer: "Now the ads win.", tens: [{ label: "From the TV show", n: 3 }, { label: "From ads", n: 5 }], note: "Same players, same data, opposite answer. Whoever picks the meaning has picked the winner. That should be a person, and it should be written down." },
         ],
       },
-      verified: {
+      picture: { file: "queryforge.jpg", alt: "QueryForge answering a question: TV Show players are far more likely to stick around than Social Ads players, shown as 6 of 10 against 3 of 10.", caption: "The answer comes first, in a sentence. Made-up company, made-up numbers." },
+      calls: [
+        { call: "Ask, don't guess.", why: "If a word has three meanings, the page stops and offers all three with nothing picked for you.", passed: "Picking the likely one", cost: "One more click before you see anything" },
+        { call: "Say no, and say why.", why: "There's no country in this data. Ask about country and it tells you that, by name.", passed: "Skipping the word and answering anyway", cost: "It turns down some perfectly fair questions" },
+        { call: "Never say \"because\" without proof.", why: "Sign-ups jumped the same month as a promotion. It tells you what we know, what we don't, and what would settle it.", passed: "A yes that sounds smart", cost: "A longer answer than people want" },
+        { call: "Leave out players who just got here.", why: "You can't fail a 90-day test in seven days. They're counted, and set aside.", passed: "Counting them as gone", cost: "The newest months stay blank" },
+      ],
+      learned: [
+        { before: "I led with a table and a list of checks.", after: "Every number on it was right, and you still had to work to find the answer. Now the answer is a sentence, and the table is there if you want it." },
+        { before: "I thought passing the tests meant it worked.", after: "Then it got about 80 questions the tests had never seen. Ask for the lowest and it proudly led with the highest. All of those are fixed, and each has a test now." },
+        { before: "I made it about an online store.", after: "Nobody asks a store which cartoon sends the best players. The question has to be one somebody would lose sleep over, so the company changed." },
+      ],
+      ai: {
+        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        kept: "What a number means. That belongs to a person with their name on it.",
+        inside: "There's no AI model inside. The part that reads your question is a set of written rules, and the page says so. The point is the checks: they'd be the same ones I'd put in front of a real model.",
+      },
+      proof: {
+        plain: "Every answer has to add up to the total, come from enough players, and come from players old enough to count. If it doesn't, the page says so.",
         facts: [
           "77 acceptance criteria say what it has to do. Each one is numbered and testable.",
           "99 automated tests check the numbers, the refusals and accessibility.",
           "30 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
-          "Asked for the lowest, it leads with the lowest. That sounds silly to brag about. It used to lead with the highest.",
+          "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
+          "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
         gaps: [
           "Tested in Chrome only: not Safari, not Firefox, and not on a real phone.",
@@ -212,198 +205,127 @@ export const site: Site = {
           "It can't leave a group out, name a top three, or work out an average. It says so instead of trying.",
         ],
       },
-      outcome: {
-        worked: [
-          "The no. When it turns down a question and tells you why, you believe it when it says yes.",
-          "Sixes and threes out of ten. Nobody needs a statistics class to read that.",
-        ],
-        didnt: [
-          "The first version led with a table and a list of checks. Every number on it was right. You still had to work to find the answer.",
-          "The vocabulary is small. Ask it something fair in words it hasn't learned, and it will turn you away.",
-        ],
-        next: [
-          "Add what each player cost. Without it, nobody can say whether the show is really the better buy.",
-          "Put a real AI model in front of the same checks and see what gets caught.",
-        ],
-      },
+      next: "Add what each player cost. Until then nobody can say whether the show is really the better buy, and the page tells you that too.",
     },
     {
       slug: "productfoundry-ai",
       title: "ProductFoundry AI",
-      oneLiner:
-        "A decision lab that takes an ambiguous brief to a traceable decision, requirements, and a prototype, with simulated AI drafts and recorded human judgment.",
-      role: "Product manager and AI-assisted builder",
-      status: "MVP built; live demo available",
-      context: [
-        "AI makes a product requirements document cheap to produce. It does not make it cheap to know whether the right problem was chosen, or who decided what and why.",
-        "ProductFoundry explores a product where the decision is the deliverable: a fictional trail-planning app (Fernwood), a vague brief from leadership, and a path that requires evidence, options, and a recorded choice before any requirement exists.",
+      headline: "Everybody knew why people quit. Nobody had checked.",
+      oneLiner: "Find the real problem before you pay to fix the wrong one.",
+      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      company: "Shelfmate, made up. A tool that helps small shops sell online.",
+      status: "The first version is live, with an older example. The new design on this page is built and isn't live yet.",
+      demoLabel: "Open the first version",
+      short: {
+        problem: "Leadership says: too many people quit before they finish setup, fix it. Everybody in the meeting already knows why.",
+        did: "I built a path from that one sentence to a plan. It makes you check the reason before you pick a fix.",
+        soWhat: "AI will write you a beautiful plan for the wrong problem. Then somebody has to pay to build it.",
+      },
+      story: [
+        "I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who made it through the free trial and out the other side, more than nine in ten became customers.",
+        "So it's a fair question: when somebody quits, is it the product or the maze in front of it? You can't answer that from a conference room. You have to go look.",
       ],
-      problem: [
-        "Teams jump from an idea to a document. Assumptions get written as facts, the reason for a choice is lost, and nobody can trace a requirement back to what justified it.",
-        "AI drafting speeds this up and can make it worse: fluent text looks like a decision, so drafts get accepted without scrutiny.",
-      ],
-      users: [
-        { user: "Product manager with an ambiguous brief", job: "Reach a defensible problem definition and decision", pain: "Opinions, assumptions, and data are mixed together" },
-        { user: "Engineering or design partner", job: "Build from requirements they can trust", pain: "Can't tell why a requirement exists or what evidence supports it" },
-        { user: "Leader reviewing a decision", job: "See what was decided, by whom, and what is still unproven", pain: "AI-assisted work hides which parts were machine-drafted" },
-      ],
-      goals: [
-        "Requirements cannot exist before a problem is defined and an option is chosen with a rationale.",
-        "Every AI draft can be accepted, modified, or rejected, with the reason recorded, and AI and human actions are visibly distinct.",
-        "Every kept requirement traces to a problem, a decision, evidence, and an acceptance criterion.",
-        "The whole journey runs with no account, API key, or paid service.",
-      ],
-      nonGoals: [
-        "Live AI generation. All AI output is simulated and labeled as such.",
-        "A general prototype builder, saved projects, collaboration, or integrations.",
-      ],
-      decisions: [
-        { decision: "Overall shape", options: "One-screen PRD generator; guided journey with gates", chosen: "Six-step journey with gates", why: "The point is judgment under ambiguity; gates force problem, then decision, then requirements", cost: "More clicks; about three minutes to complete" },
-        { decision: "The AI", options: "Live LLM; bundled model; deterministic scenario content", chosen: "Simulated, behind a Drafter interface", why: "No key, cost, or flakiness, and reproducible tests. The demonstration is the human-in-the-loop structure", cost: "Cannot respond to novel input; the UI says so plainly" },
-        { decision: "What counts as evidence", options: "The scenario's answer key; the visitor's own classification", chosen: "The visitor's classification", why: "Ties later steps to the visitor's reasoning; a separate check flags evidence with no observation source", cost: "A visitor can mislabel and be warned, not stopped" },
-        { decision: "AI recommendation", options: "Hidden scoring; transparent rule", chosen: "Rule: highest fit for the chosen problem, then lower effort", why: "Explainable and deterministic; overriding is allowed but needs a rationale of 20 or more characters", cost: "Simple rule; ignores cost nuances" },
-        { decision: "Upstream changes", options: "Keep downstream work; reset it", chosen: "Reset dependent work", why: "Prevents stale citations and reviews that no longer trace to anything", cost: "A visitor can lose work by changing the problem" },
-        { decision: "Prototype", options: "Visual builder; scripted simulations keyed to requirements", chosen: "Scripted simulations", why: "Genuinely interactive and reflects what was kept, without the scope of a design tool; rejecting a requirement removes its feature", cost: "Only the three scenario options have prototypes" },
-      ],
-      built: [
-        "A pure, DOM-free state machine for the journey: immutable state, derived step gates, traced requirements, and a who-did-what summary.",
-        "A validation engine with 13 coded checks across classification, evidence strength, decision rationale, decision-to-problem fit, requirement review, traceability, acceptance-criteria verification, risks, and wording. Failing checks block export; warnings do not.",
-        "A synthetic scenario: 14 statements (evidence, assumptions, hypotheses), three problem framings, three solution options with tradeoffs and risks, and drafted requirements with Given/When/Then criteria. One AI suggestion is deliberately wrong.",
-        "An interactive UI with a six-step flow, a phone-frame prototype of nine scripted behaviors, and a Markdown decision record with a traceability matrix.",
-      ],
-      aiUse: {
-        where: [
-          "AI assisted the implementation: scaffolding, test drafting, and documentation drafts, all reviewed and run before being kept.",
-          "In the product, AI is modeled with deterministic, labeled scenario content behind a swappable interface.",
-        ],
-        guardrails: [
-          "Every machine-drafted artifact carries a Simulated AI draft label; every human action carries a different one.",
-          "Gates and checks require human rationale at the decision, override, and review points.",
-          "Validation and export do not depend on where a draft came from.",
-        ],
-        notTrusted: [
-          "The scenario includes an AI suggestion that treats a repeated opinion as evidence. The design assumes AI classification can be wrong.",
-          "I did not accept AI-written implementation without tests or a browser check, and I did not let the build claim live generation.",
+      tryIt: {
+        title: "Why do people quit setup?",
+        intro: "Pick the reason. Watch what you'd build change.",
+        choices: [
+          { label: "They can't see how much is left", answer: "Build a map of the steps.", seen: "8 of the 12 sellers we watched needed three or more other websites open to finish.", note: "One page: every step, how long it takes, and who has to do it." },
+          { label: "Their product list won't load", answer: "Build a list fixer.", seen: "41 people wrote to support about it last quarter.", note: "Load the messy spreadsheet, get back the three rows to fix." },
+          { label: "They never see it work", answer: "Put one product up for sale on day one.", seen: "22% of trials end before a single product is up for sale.", note: "One sale first. The rest of setup after that. Three reasons, three different things to build: pick the wrong reason and you build the wrong thing really well." },
         ],
       },
-      verified: {
+      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry showing three possible problems side by side, each with what was actually seen, and one chosen.", caption: "The new design: three problems, and what somebody really saw for each. Made-up company, made-up numbers." },
+      calls: [
+        { call: "Hearing it a lot isn't proof.", why: "\"Setup takes too long\" came up in three leadership meetings. Nobody had measured it. The AI calls it evidence, and it's wrong on purpose.", passed: "Trusting the AI's label", cost: "You have to stop and think about it" },
+        { call: "No plan until there's a problem.", why: "You can't write what to build until you've said what's wrong and picked a way to fix it.", passed: "One button that writes the whole document", cost: "It's slower than typing a prompt" },
+        { call: "Go against the AI, but say why.", why: "Turn down its pick and everything waits until you write a reason. The reason stays with the plan.", passed: "A quiet override nobody finds out about", cost: "You can't wave it through" },
+        { call: "Drop it from the plan, lose it from the demo.", why: "The phone on the page only does what you kept. Take a requirement away and that part is gone.", passed: "A pretty picture that never changes", cost: "It only knows three solutions" },
+      ],
+      learned: [
+        { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. The new design opens finished, and you change what you don't agree with." },
+        { before: "I made it about planning hikes.", after: "I've never worked in hiking. I have worked in the setup labyrinth, so that's the story now." },
+        { before: "Later steps said done before anybody did them.", after: "The tests didn't notice. Going through it by hand did. It's fixed, and there's a test for it." },
+      ],
+      ai: {
+        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        kept: "The problem, the choice and the reason. If a person didn't decide it, it isn't decided.",
+        inside: "The AI in the app is simulated. Its drafts were written in advance, and every one of them is labeled.",
+      },
+      proof: {
+        plain: "Point at anything in the plan and you can follow it back: what it has to do, what we decided, what the problem was, and who really saw it.",
         facts: [
-          "35 acceptance criteria were written before implementation, along with the journey, the exclusions, and the technical approach.",
-          "66 automated tests pass: 49 on the core logic, including a scripted run of the whole journey for all nine problem and option combinations with no DOM, and 17 that drive the real interface and audit it with axe.",
-          "I drove the real interface through all six steps, including overriding the AI recommendation, each gate, and all three option prototypes, and exported a decision record.",
-          "Manual verification found a real bug (later steps showed as complete before any work was done); it is fixed with a regression test.",
-          "An automated axe audit (WCAG 2.x A and AA plus best practices) reports zero violations in 17 states across all six steps, and is shown to fail on a deliberately broken page. Measured contrast for the key color pairs is 5.76:1 or better (AA needs 4.5:1). Real Tab and Space keystrokes operate the controls with a visible focus ring, and there is no horizontal overflow at 375px on any step.",
-          "9 end-to-end tests drive the production build in real Chrome, in CI on every change: the whole journey by keyboard (override, a modified and a rejected requirement, the prototype checklist, the export and its downloaded file), axe with color contrast switched on at every step, and no horizontal scroll at 320px. A deliberate contrast regression made them fail.",
+          "35 acceptance criteria were written before the first version was built.",
+          "66 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
+          "9 end-to-end tests go through it in a real browser, including the whole trip by keyboard.",
+          "The new design runs on the same rules, and has tests of its own.",
         ],
         gaps: [
-          "No real screen-reader pass, and the prototype's own buttons are not yet operated by keyboard in a test.",
-          "End-to-end tests run in Chrome only, not Firefox or Safari.",
-          "One scripted scenario; the simulated AI cannot respond to novel input.",
+          "Tested in Chrome only: not Safari, not Firefox, and not on a real phone.",
+          "Nobody has gone through it with a real screen reader yet.",
+          "One example company. The simulated AI can't answer something new.",
         ],
       },
-      outcome: {
-        worked: [
-          "Requiring a rationale at the decision and override points makes human judgment visible instead of implied.",
-          "Letting rejected requirements disappear from the prototype makes the consequence of a decision concrete.",
-        ],
-        didnt: [
-          "The journey takes about three minutes, longer than a skim.",
-          "A single scripted scenario shows the structure well but not breadth.",
-        ],
-        next: [
-          "Implement the Drafter interface with a real model while keeping validation and export unchanged.",
-          "Add a real screen-reader pass and Firefox and Safari end-to-end runs; add more scenarios and shareable decision records.",
-        ],
-      },
+      next: "Put a real AI model behind the drafts and keep every check exactly where it is.",
     },
     {
       slug: "capability-atlas",
       title: "Capability Atlas",
-      oneLiner:
-        "A discovery and publishing demo that makes a capability findable, readable, and safe to publish: templated pages, live samples, readiness checks, and a gated review workflow.",
-      role: "Product manager and AI-assisted builder",
-      status: "MVP built; live demo available",
-      context: [
-        "Teams rarely know what other teams can do for them, how to ask, or what to expect. The usual answer is a wiki, which fills with pages that are stale, inconsistent, or never reviewed.",
-        "Capability Atlas explores a different answer for a fictional grocery co-op: every capability is the same template, a page cannot be published until it passes explicit checks and a recorded review, and a reader can try a small live sample instead of reading a promise.",
+      headline: "The answer was in an old slide, a chat and somebody's goodbye interview.",
+      oneLiner: "Take what a team knows, scattered all over the place, and turn it into one page people can use.",
+      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      company: "Pillow Fort, made up. A site that reviews mattresses.",
+      status: "The first version is live, with an older example. The new design on this page is built and isn't live yet.",
+      demoLabel: "Open the first version",
+      short: {
+        problem: "Somebody wants to rebuild a page. The team that could tell them if it'll help has never written down what it knows in one place.",
+        did: "I built one page out of seven scraps. Every sentence remembers where it came from.",
+        soWhat: "When folks can't find the answer they stop asking. Then they start guessing.",
+      },
+      story: [
+        "I ran the numbers for a group of mattress review sites. Writers, designers, search folks and the stores that paid us all had a piece of the same page. Each of them knew something the others needed.",
+        "That's most companies. What people know is there. It's in a chat thread, a ticket, and the head of somebody whose last day was Friday. Document first, gain the knowledge, then accelerate.",
       ],
-      problem: [
-        "People cannot tell what exists, who owns it, how mature it is, or whether the page is still true.",
-        "Authors have no feedback on whether a page is good enough, and reviewers have no shared bar, so quality depends on who happens to look.",
-      ],
-      users: [
-        { user: "Someone looking for help from another team", job: "Find the right capability and know how to ask", pain: "Pages are inconsistent, undated, and hide limits" },
-        { user: "A team publishing a capability", job: "Get a page live that others can trust", pain: "No template, no feedback, unclear approval path" },
-        { user: "A reviewer or platform owner", job: "Keep the catalogue accurate", pain: "No way to see what is stale, missing, or deprecated" },
-      ],
-      goals: [
-        "Findable: search and filters whose counts are exact, with stale and deprecated pages labeled in words.",
-        "Trustworthy: 15 readiness checks, with failures that block and warnings that advise, each with a fix.",
-        "Safe to publish: separate author, reviewer, and admin steps; no self-review; every transition in an audit trail.",
-        "Honest about gaps: a view of domains with nothing stable and pages nobody has reviewed in 180 days.",
-      ],
-      nonGoals: [
-        "Real sign-in, a backend, or saved drafts. Roles are a labeled simulation and reload resets everything.",
-        "AI. The plain-language check is a transparent rule set, not a model.",
-        "Editing published pages (v1 only deprecates them).",
-      ],
-      decisions: [
-        { decision: "Wiki or workflow", options: "Free-form pages; guided template with gates", chosen: "Guided template with gates", why: "The product claim is that publishing is gated by checks and review", cost: "Less flexible than a wiki" },
-        { decision: "Quality checks", options: "An LLM grader; transparent rules", chosen: "Transparent rules, 15 coded checks", why: "Explainable, deterministic, testable, and every failure says how to fix it", cost: "Cannot judge meaning; a page can pass and still be vague" },
-        { decision: "What blocks", options: "Block on everything; block on the essentials, warn on the rest", chosen: "Failures block, warnings advise", why: "Blocking on everything teaches people to ignore the checks", cost: "Some weak pages can still be published" },
-        { decision: "Permission logic", options: "Checks scattered in the UI; one function that returns allowed and a reason", chosen: "One function, with the reason shown on the disabled control", why: "Buttons and rules cannot drift apart, and users learn why they are blocked", cost: "Roles prove the logic, not security" },
-        { decision: "Persistence", options: "Save to the browser; save nothing", chosen: "Save nothing", why: "A public demo that keeps visitors' text adds privacy and failure risk for no gain", cost: "Reload resets; stated in the footer" },
-        { decision: "Editing after approval", options: "Allow edits and re-check; only drafts are editable", chosen: "Only drafts are editable", why: "Approval is invalidated by construction, not by a rule someone could forget", cost: "A small fix needs a withdraw and resubmit" },
-      ],
-      built: [
-        "A pure, DOM-free core: data model, 15 readiness checks, a workflow state machine with a single permission function, ranked search with exact facet counts, three pure sample widgets, and a validating JSON import and export.",
-        "A synthetic company: 15 entries across 6 domains and 4 maturity levels, including a stale page, a deprecated page with a replacement, one in review, and one deliberately incomplete draft.",
-        "A thin interface: Discover, capability pages with live samples and audit trails, a Workbench, a template editor with live checks and a preview that uses the same renderer as the published page, and a Gaps view.",
-      ],
-      aiUse: {
-        where: [
-          "AI assisted the implementation: scaffolding, drafting tests, and drafting documentation, all reviewed and run before being kept.",
-          "The product itself uses no AI. That was a decision, not a gap: the checks have to be explainable to the person they block.",
-        ],
-        guardrails: [
-          "Acceptance criteria were written before code, and tests are named by criterion.",
-          "Every claim in the verification log points at a test or a measurement, and the log lists what was not done.",
-          "An accessibility audit was shown to fail on a real problem, so a clean result means something.",
-        ],
-        notTrusted: [
-          "I did not accept a clean automated accessibility result as the end. Real keystrokes in a browser found two bugs the audit could not.",
-          "I did not let the demo imply real security: roles are labeled as a simulation on every page.",
+      tryIt: {
+        title: "How many clicks does a fair test need?",
+        intro: "Two people on the same team wrote down two different numbers. Who do you believe?",
+        choices: [
+          { label: "The slide: 200", answer: "It's older, and it doesn't say why.", seen: "Slide deck, 2024.", note: "It looks official, because slides always do." },
+          { label: "The goodbye interview: 500", answer: "This one wins.", seen: "Interview with the head of page testing, 2026. \"Under 500 clicks I would not run it. You only catch the huge effects, and huge effects are rare.\"", note: "It's newer, it's from the person who did the work, and it gives a reason. The page says 500, and it still shows you the 200 it replaced." },
+          { label: "Split the difference: 350", answer: "Now you have a number nobody believes.", seen: "Nobody. That's the problem.", note: "This is what a smooth summary does when two sources disagree. It hides the argument. The page has it out in the open." },
         ],
       },
-      verified: {
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing seven scattered documents on the left and the single page they became on the right, with one sentence linked to its source.", caption: "The new design: pick a sentence and its source lights up. Made-up team, made-up documents." },
+      calls: [
+        { call: "Every sentence keeps its source.", why: "A nice page with no sources is a rumor in a good font.", passed: "A clean summary", cost: "Somebody has to do the reading" },
+        { call: "Say what's missing.", why: "Each topic lists one thing nobody has written down. That's the next conversation to have.", passed: "Filling the hole with something that sounds right", cost: "The page admits it isn't finished" },
+        { call: "Tell people when not to call.", why: "If a page gets too few clicks to test, it says so up front. Nobody has to book a meeting to hear no.", passed: "A list of services", cost: "Fewer requests" },
+        { call: "Quote it, don't make it up.", why: "Ask a question and you get a sentence somebody stands behind. If nobody wrote it down, you get told that.", passed: "A chatbot that always has something to say", cost: "Unusual wording can miss an answer that's there" },
+      ],
+      learned: [
+        { before: "I built the back office first.", after: "Forms, 15 checks, approvals, three different roles. All of it worked. The person with the question had to get past all of it to find an answer, so the new design starts with their question." },
+        { before: "My pages looked finished.", after: "You couldn't tell what we knew from what we hoped. Now you can see who said it, who disagreed, and what's still missing." },
+        { before: "I had a perfect accessibility score.", after: "Then I put the mouse down and used the keyboard, and found two bugs the score had missed. A clean report is where you start looking." },
+      ],
+      ai: {
+        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        kept: "Which source wins, and what to call missing.",
+        inside: "There's no AI model inside. The question box matches words and quotes sentences. The reading and sorting were done ahead of time, not by the app.",
+      },
+      proof: {
+        plain: "Pick any sentence on the page and you can see the document it came from. If two of them argued, you can see that too.",
         facts: [
-          "32 acceptance criteria were written before implementation, with the journey, exclusions, and approach.",
-          "94 automated tests pass: 62 on the core logic (checks at their boundaries, every workflow guard, search and facet counts, widgets, round-trip export) and 32 that drive the real interface through the whole journey.",
-          "An axe audit (WCAG 2.x A and AA plus best practices) reports zero violations in 14 states, and it found a real heading-order problem along the way.",
-          "Verification found four more real bugs, all fixed: the skip link broke the router, first load stole keyboard focus, hidden text widened a table to 475px at 320px wide, and search missed service-level text.",
-          "Measured contrast across 700 text elements in 8 views is 5.3:1 at minimum, and there is no horizontal scroll at 320px.",
-          "23 end-to-end tests drive the production build in real Chrome, in CI on every change: the whole author, reject, resubmit, approve and publish journey by keyboard, the Markdown and JSON downloads and an import round trip, browser history and deep links, axe with color contrast switched on, and no horizontal scroll at 320px. They found a layout bug that only showed on the CI machine's fonts (the role switcher overflowed at 320px), now fixed.",
+          "32 acceptance criteria were written before the first version was built.",
+          "94 automated tests cover the first version: its checks, its approvals and its search.",
+          "23 end-to-end tests go through it in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
+          "The new design has tests of its own.",
         ],
         gaps: [
-          "No testing with a real screen reader.",
-          "End-to-end tests run in Chrome only, not Firefox or Safari.",
-          "The checks cannot judge meaning, the widgets use invented rules, and there is one scripted scenario.",
+          "Tested in Chrome only: not Safari, not Firefox, and not on a real phone.",
+          "Nobody has gone through it with a real screen reader yet.",
+          "The checks can tell you a page is complete. They can't tell you it's any good.",
         ],
       },
-      outcome: {
-        worked: [
-          "Showing the reason on a disabled control made the guards understandable instead of mysterious.",
-          "Making failures block and warnings advise kept the checks credible.",
-        ],
-        didnt: [
-          "The demo can only show one fictional company, so breadth is asserted rather than shown.",
-          "The journey takes several role switches, which asks a lot of a first-time visitor.",
-        ],
-        next: [
-          "Test with a real screen reader, and run the end-to-end tests in Firefox and Safari too.",
-          "Add persistence and real roles behind the same state functions, and a way to revise a published page.",
-        ],
-      },
+      next: "Connect the two halves, so the person who knows the answer can fix the page the person asking just read.",
     },
   ],
 };
