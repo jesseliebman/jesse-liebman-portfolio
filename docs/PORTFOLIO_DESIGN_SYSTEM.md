@@ -77,6 +77,11 @@ Every surface has the same ink header, in the same order:
 
 - One main thing to press on each screen, already showing an example, so the page makes sense before anybody touches it.
 - Pressing it must change what you conclude. If nothing changes in the reader's head, remove it.
+- Whatever a press changes is on the screen when you press it. A button whose effect is further down the page reads as broken, and a test should hold this at phone and laptop size.
+- Every screen says what to do next without scrolling. Yellow marks it. When something has to be picked first, the same spot says so.
+- Nobody goes back up to go on. The next question or step is offered where the last one ended.
+- No page-wide display switches such as "Show sources". Put the detail beside the sentence it belongs to.
+- The test: somebody who has never seen it gets to the end with nobody in the room.
 - Targets are at least 44px tall. The selected item is filled, not only outlined.
 - Every control works by keyboard, with a 3px focus outline.
 - Motion explains a change or it goes. All of it stops when the visitor asks for reduced motion.
