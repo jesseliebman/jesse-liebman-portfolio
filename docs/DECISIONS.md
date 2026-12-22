@@ -19,5 +19,7 @@
 ## ADR-005: Case-study numbers must match the source repo
 - The case study quotes 30 criteria and 42 tests; a test asserts those strings so a change in QueryForge prompts a content update. (Manual sync; there is no cross-repo automation.)
 
+- Update (2026-12-22): QueryForge was rebuilt around a fictional media company. The case study now quotes 77 criteria, 99 automated and 30 end-to-end tests, and must be merged the same day as QueryForge PR 2. Until then the live demo is still the retail version.
+
 ## ADR-006: Light theme only, system fonts
 - Fast, private (no font requests), and consistent with QueryForge. Dark mode is a later enhancement.

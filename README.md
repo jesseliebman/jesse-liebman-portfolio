@@ -6,7 +6,7 @@ Personal site: professional introduction, project cards, a case study per built 
 
 | App | Purpose | Status |
 |---|---|---|
-| [QueryForge](https://github.com/jesseliebman/queryforge) | Governed analytics and trustworthy AI-assisted reporting | MVP built; [live demo](https://jesseliebman.github.io/queryforge/) |
+| [QueryForge](https://github.com/jesseliebman/queryforge) | Ask a business question, get an answer you can trust or a straight no | MVP built; [live demo](https://jesseliebman.github.io/queryforge/) |
 | [ProductFoundry AI](https://github.com/jesseliebman/productfoundry-ai) | Decision lab: ambiguous problem to traceable decision | MVP built; [live demo](https://jesseliebman.github.io/productfoundry-ai/) |
 | [Capability Atlas](https://github.com/jesseliebman/capability-atlas) | Capability discovery and documentation | MVP built; [live demo](https://jesseliebman.github.io/capability-atlas/) |
 

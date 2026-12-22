@@ -116,8 +116,8 @@ describe("content honesty and safety", () => {
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(qf).toContain("30 acceptance criteria");
-    expect(qf).toContain("60 automated tests");
+    expect(qf).toContain("77 acceptance criteria");
+    expect(qf).toContain("99 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("66 automated tests");
@@ -125,8 +125,13 @@ describe("content honesty and safety", () => {
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
   });
+  it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
+    const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
+    expect(all).toContain("Moosetail Media");
+    expect(all).not.toMatch(/lumen|retailer|orders/i);
+  });
   it("case studies state their end-to-end test counts and the Chrome-only limit", () => {
-    const counts: [string, string][] = [["queryforge", "18 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    const counts: [string, string][] = [["queryforge", "30 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
