@@ -2,68 +2,50 @@
 
 **Status: a proposal for review. Not published.** `npm run build` ignores `prototypes/`, and the page is marked `noindex`. To see it, open `prototypes/home/index.html` in a browser. No install needed.
 
-## The three directions, compared
+## Who it is for
 
-| | A: the builder | B: the systems thinker | C: the experience |
-|---|---|---|---|
-| Opens with | "I build what the problem needs." | "The information was already there. The capability wasn't." | "Different industries. Different problems. One way of working." |
-| Strongest at | Directness, and something working on the first screen | One idea made visible: scattered pieces become one answer | Making the person the subject. Four seats explain why the work looks the way it does |
-| Weakest at | The first screen is a product demo, so a fictional company introduces the person | Abstract until the button is pressed; little sense of who is speaking | The opening line fits many people; the strongest copy is hidden behind tabs |
+Recruiters and hiring managers. They are deciding in under a minute whether to talk to this person, so every block answers three things: what was the problem, what did Jesse do, and so what.
 
-All three share one problem: the previews carried so much detail that the invented companies took over the page.
+## What changed in this version
 
-## The proposal: four seats, one answer
+| Before | Now | Why |
+|---|---|---|
+| "The answer usually lives between the seats" | "It took 21 days to make one report. I got it down to 15 minutes." | The seats idea had to be explained. This one doesn't |
+| Four seats and a "Connect them" button about an invented gym | One report, 21 squares, one button | A true story, and a child can follow it |
+| A table of job functions | Mattresses, travel cards, textbooks, seller software, roofs | Real businesses. Each ends with the one thing it taught |
+| Family Quest as a sentence | A full block with its story and something to press | It shows the same instinct at home |
+| A book, and refereeing in the present | No book. Refereeing in the past tense | Accuracy |
+| Three unrelated looks | One family | See below |
 
-Take C's subject, B's gesture and A's voice.
+The line "I connect what others see separately, then build what becomes possible" survives in plainer words under the headline.
 
-- **The spine is C.** The page is about someone who has worked in four functions. The headline comes from C's own copy: the answer lives between them.
-- **The interaction is B's.** The four seats *are* the fragments. Each sees part of one problem; "Connect them" shows what none could see alone. That is the method, shown in one click.
-- **The voice is A's.** Short and plain. "I build what the problem needs" opens the work section, where it can be proved.
-- **The fictional companies step back.** The home page names none of them. Each project gets a problem, what it shows about the person, and one picture.
+## One family, one colour each
 
-Order: who I am, what each seat left me with, how I work, what I built, how I use AI, off the clock.
+The projects used to look like four companies. The audience is hiring one person, so everything now shares a typeface, a dark header with a small yellow square, off-white and yellow. Each product keeps one colour: QueryForge blue, ProductFoundry green, Capability Atlas red, Family Quest purple. Yellow always means "look here".
 
-| Must communicate | Where |
+## Functional and simulated
+
+| Part | What it is |
 |---|---|
-| Professional experience | The hero, then "What each seat left me with" |
-| Systems thinking | "Connect them", then the reporting-process story |
-| Technical execution | Three running apps, with links to each and to how it was decided |
-| Use of AI | What I hand it, what I keep, why I check |
-| Distinct value of each project | One problem and one trait each: refusing to guess, deciding in the open, keeping a page true |
+| Fix the report | Works. The two figures are Jesse's; the picture is an illustration |
+| QueryForge figure | Rounded from the rebuilt app: 60% and 34% |
+| ProductFoundry and Atlas figures | Taken from the design prototypes, which are not live yet |
+| Family Quest | A sketch with made-up jobs. It is not the real app |
 
-Without JavaScript, all four views and the answer show. The live site has no script; this adds about 20 lines.
+Without JavaScript, both figures and every job simply show.
 
-## Is the current site accurate?
+## Before this could be published
 
-Checked against each app's `main` branch, which is what is live.
+1. Jesse approves the words, the look and the personal details.
+2. The project links open the apps as they are live today. The page describes QueryForge after its PR 2 merges, and shows the ProductFoundry and Atlas prototypes, so those have to go live first or the figures have to change.
+3. Jesse decides whether Family Quest gets a demo link. No link and no family names are on the page now.
+4. ADR-004 keeps employers and years of experience off the site, so the page describes businesses by type. Changing that is Jesse's call.
+5. Decide whether this page replaces the generated home page or its words move into the existing generator.
 
-| Claim on the site | Result |
-|---|---|
-| QueryForge: 60 automated and 18 end-to-end tests | Correct today: ran, 60 and 18 pass |
-| ProductFoundry: 66 and 9 | Correct: ran, 66 and 9 pass |
-| Capability Atlas: 94 and 23 | Correct: ran, 94 and 23 pass |
-| QueryForge describes a fictional retailer, nine metrics and seven example questions | Correct today. **Wrong the moment QueryForge PR 2 merges** |
-| Thesis: "reliable, usable, and honest about its limits" | Not false, but any product manager could say it. The proposal drops it |
-
-### Text to use when QueryForge PR 2 merges
-
-Merge both on the same day. The case study needs a rewrite, not a patch: the company, dataset, questions and results all change. Facts to use, from that branch:
-
-- Summary: "Ask in plain words which channels bring in customers who stick around. It makes you choose what 'stick around' means, shows the answer with its checks, and says no when the data can't support one."
-- Fictional company: Quillbright, a language-learning subscription. 9,557 synthetic members.
-- 73 acceptance criteria, 93 automated tests, 29 end-to-end tests.
-- The tests in `tests/site.test.ts` that pin the old counts change with it.
-
-## Decisions needed
-
-1. Is "four seats" the right opening, or should a working demo lead?
-2. The reporting-process story says the 21 days came down, without saying to what. Which end figure should it use?
-3. Is naming Chicago, the book, refereeing and Family Quest on the public page right? The current site mentions none of them, and ADR-004 says to add personal history deliberately.
-4. Should Family Quest have a link?
-5. Is this page adopted as designed, or is its copy moved into the existing generator and look?
+The QueryForge case study is rewritten on its own branch, because it should go live on the same day as QueryForge and not wait for this page.
 
 ## Checked
 
-44 unit tests pass (38 existing, 6 for this page). In Chromium: no automated accessibility violations and no sideways scroll at 320, 375, 768, 1024 and 1440px, before and after connecting; the button works by keyboard; the page is complete without JavaScript. Not checked in other browsers, with a screen reader, or with real visitors.
+Unit tests pass. In Chromium: no automated accessibility violations and no sideways scroll at 320, 375, 768, 1024 and 1440px, before and after using both interactive parts by keyboard; the page is complete without JavaScript. Not checked in other browsers, with a screen reader, or with real visitors.
 
 Typeface: Archivo, bundled under the SIL Open Font License. No request leaves the page.

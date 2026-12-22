@@ -23,9 +23,15 @@ describe("homepage proposal", () => {
       expect(html).toContain(`/case-studies/${p.slug}/`);
     }
   });
-  it("puts experience before the projects, and labels the hero example as invented", () => {
-    expect(html.indexOf('id="seats"')).toBeLessThan(html.indexOf('id="work"'));
-    expect(text).toContain("An invented example.");
+  it("puts experience before the projects, and gives every project a plain so-what", () => {
+    expect(html.indexOf('id="where"')).toBeLessThan(html.indexOf('id="work"'));
+    for (const block of html.split("<article").slice(1)) expect(block).toContain("<b>So what?</b>");
+    expect(text).toContain("The companies inside are made up.");
+  });
+  it("keeps to what is true today: no book, refereeing in the past, no link to the private Family Quest", () => {
+    expect(text).not.toMatch(/painted tiger|\bbook on\b|author/i);
+    expect(text).toContain("I used to referee basketball");
+    expect(html).not.toMatch(/familia-quest|github\.com\/jesseliebman\/[^"]*quest/i);
   });
   it("has one h1, never skips a heading level, and every in-page link lands", () => {
     const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
