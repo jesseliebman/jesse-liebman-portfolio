@@ -10,7 +10,7 @@ Recruiters and hiring managers. They are deciding in under a minute whether to t
 
 | Before | Now | Why |
 |---|---|---|
-| "The answer usually lives between the seats" | "It took 21 days to make one report. I got it down to 15 minutes." | The seats idea had to be explained. This one doesn't |
+| "The answer usually lives between the seats" | "It took 21 days to make one report. I got it down to 3." | The seats idea had to be explained. This one doesn't |
 | Four seats and a "Connect them" button about an invented gym | One report, 21 squares, one button | A true story, and a child can follow it |
 | A table of job functions | Mattresses, travel cards, textbooks, seller software, roofs | Real businesses. Each ends with the one thing it taught |
 | Family Quest as a sentence | A full block with its story and something to press | It shows the same instinct at home |
