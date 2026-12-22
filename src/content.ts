@@ -242,7 +242,7 @@ export const site: Site = {
         { call: "Drop it from the plan, lose it from the demo.", why: "The phone on the page only does what you kept. Take a requirement away and that part is gone.", passed: "A pretty picture that never changes", cost: "It only knows three solutions" },
       ],
       learned: [
-        { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. The new design opens finished, and you change what you don't agree with." },
+        { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. Now you make one choice on the first screen, and it matters by the last one." },
         { before: "I made it about planning hikes.", after: "I've never worked in hiking. I have worked in the setup labyrinth, so that's the story now." },
         { before: "Later steps said done before anybody did them.", after: "The tests didn't notice. Going through it by hand did. It's fixed, and there's a test for it." },
       ],
@@ -294,7 +294,7 @@ export const site: Site = {
           { label: "Split the difference: 350", answer: "Now you have a number nobody believes.", seen: "Nobody. That's the problem.", note: "This is what a smooth summary does when two sources disagree. It hides the argument. The page has it out in the open." },
         ],
       },
-      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing seven scattered documents on the left and the single page they became on the right, with one sentence linked to its source.", caption: "The new design: pick a sentence and its source lights up. Made-up team, made-up documents." },
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing one sentence opened up to the two quotes behind it, beside the pile of seven documents, with the two it came from marked in yellow.", caption: "The new design: press a sentence and see who said it. Made-up team, made-up documents." },
       calls: [
         { call: "Every sentence keeps its source.", why: "A nice page with no sources is a rumor in a good font.", passed: "A clean summary", cost: "Somebody has to do the reading" },
         { call: "Say what's missing.", why: "Each topic lists one thing nobody has written down. That's the next conversation to have.", passed: "Filling the hole with something that sounds right", cost: "The page admits it isn't finished" },
@@ -304,7 +304,7 @@ export const site: Site = {
       learned: [
         { before: "I built the back office first.", after: "Forms, 15 checks, approvals, three different roles. All of it worked. The person with the question had to get past all of it to find an answer, so the new design starts with their question." },
         { before: "My pages looked finished.", after: "You couldn't tell what we knew from what we hoped. Now you can see who said it, who disagreed, and what's still missing." },
-        { before: "I had a perfect accessibility score.", after: "Then I put the mouse down and used the keyboard, and found two bugs the score had missed. A clean report is where you start looking." },
+        { before: "I put the buttons at the top and what they changed further down.", after: "When I tested it myself I thought the buttons were broken. They worked, but you couldn't see it. Now it goes one screen at a time, and whatever you press changes right where you pressed it." },
       ],
       ai: {
         helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
