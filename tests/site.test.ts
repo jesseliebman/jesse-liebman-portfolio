@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { posix } from "node:path";
 import { site, type Site } from "../src/content.ts";
+import { homePages } from "../src/home.ts";
 import { buildPages, esc, renderHome, safeUrl } from "../src/render.ts";
 
-const pages = buildPages(site);
+const pages = new Map([...buildPages(site), ...homePages()]);
 const entries = [...pages.entries()];
 const hrefs = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1] as string);
 const text = (html: string) => html.replace(/<[^>]+>/g, " ");
@@ -18,7 +20,7 @@ describe("structure", () => {
     expect(html).toMatch(/<title>[^<]+<\/title>/);
     expect(html).toMatch(/<meta name="description" content="[^"]+">/);
     expect(html).toContain('<a class="skip" href="#main">');
-    expect(html).toContain('<main id="main">');
+    expect(html).toMatch(/<main id="main"[ >]/);
     expect(html.match(/<h1[ >]/g)?.length).toBe(1);
   });
   it.each(entries)("%s never skips a heading level", (_p, html) => {
@@ -95,7 +97,7 @@ describe("content honesty and safety", () => {
     expect(text(html)).not.toMatch(/lorem|ipsum|TODO|TBD|FIXME|your name|example\.com/i);
   });
   it("states the synthetic-data and independence note on every page", () => {
-    for (const [, html] of entries) expect(html).toContain("No employer code, data, documents, or branding");
+    for (const [path, html] of entries.filter(([p]) => !p.startsWith("stories/"))) expect(html, path).toContain("No employer code, data, documents, or branding");
   });
   it("makes no unverifiable claims: no employer names or numeric experience claims in site copy", () => {
     const all = JSON.stringify(site);
@@ -108,16 +110,33 @@ describe("content honesty and safety", () => {
       expect(p.demoUrl).toBeNull();
     }
   });
-  it("all case-study sections from the template are present", () => {
-    const html = pages.get("case-studies/queryforge/index.html")!;
-    const want = ["Context", "Problem", "Users and jobs to be done", "Goals and non-goals", "Key decisions and tradeoffs", "What I built", "How AI was used", "How I verified it", "Outcome and reflection", "Links"];
-    want.forEach((w, i) => expect(html).toContain(`<h2 id="s${i + 1}">${i + 1}. ${w}</h2>`));
+  it.each(site.caseStudies.map((c) => [c.slug, c] as const))("%s: short version first, something to press, mistakes and gaps in the open", (slug, cs) => {
+    const html = pages.get(`case-studies/${slug}/index.html`)!;
+    const order = ["short", "story", "try", "calls", "learned", "ai", "proof", "next"].map((id) => html.indexOf(`<h2 id="${id}">`));
+    expect(order.every((x, i) => x > (order[i - 1] ?? 0))).toBe(true);
+    expect(html).toContain("<h3>So what?</h3>");
     expect(html).toContain("Known gaps");
+    expect(html.match(/<details name="try"/g)).toHaveLength(3);
+    expect(html.match(/<details name="try" open>/g)).toHaveLength(1);
+    expect(cs.learned.length).toBeGreaterThanOrEqual(3);
+    expect(existsSync(new URL(`../src/assets/${cs.picture.file}`, import.meta.url))).toBe(true);
+  });
+  it("every case study describes the version its demo link opens", () => {
+    for (const cs of site.caseStudies) {
+      expect(cs.status, cs.slug).toContain("The live demo is the version on this page.");
+      expect(cs.demoLabel, cs.slug).toMatch(/^Open (QueryForge|ProductFoundry|Capability Atlas)$/);
+    }
+  });
+  it("states career figures the way they were confirmed", () => {
+    const all = JSON.stringify(site);
+    expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
+    expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
+    expect(all).not.toMatch(/\$1\.5 million|15 minutes/);
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(qf).toContain("30 acceptance criteria");
-    expect(qf).toContain("60 automated tests");
+    expect(qf).toContain("84 acceptance criteria");
+    expect(qf).toContain("102 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("66 automated tests");
@@ -125,12 +144,17 @@ describe("content honesty and safety", () => {
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
   });
-  it("case studies state their end-to-end test counts and the Chrome-only limit", () => {
-    const counts: [string, string][] = [["queryforge", "18 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+  it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
+    const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
+    expect(all).toContain("Moosetail Media");
+    expect(all).not.toMatch(/lumen|retailer/i);
+  });
+  it("case studies state their end-to-end test counts and where they have not been tested", () => {
+    const counts: [string, string][] = [["queryforge", "46 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
-      expect(t, slug).toContain("Chrome only");
+      expect(t, slug).toContain("Not in Safari itself, and not on a real phone.");
     }
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
@@ -143,8 +167,8 @@ describe("content honesty and safety", () => {
       }
     }
   });
-  it("shows the three positioning pillars and the headline", () => {
-    const home = text(pages.get("index.html")!);
+  it("the earlier generated homepage still shows the three positioning pillars and the headline", () => {
+    const home = text(renderHome(site));
     expect(site.pillars).toHaveLength(3);
     for (const p of site.pillars) expect(home).toContain(p.title);
     expect(home).toContain("Technical Product Leader | AI Product Development | Decision Systems");

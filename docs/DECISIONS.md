@@ -19,5 +19,22 @@
 ## ADR-005: Case-study numbers must match the source repo
 - The case study quotes 30 criteria and 42 tests; a test asserts those strings so a change in QueryForge prompts a content update. (Manual sync; there is no cross-repo automation.)
 
+- Update (2026-12-22): QueryForge was rebuilt around a fictional media company. The case study now quotes 77 criteria, 99 automated and 30 end-to-end tests, and must be merged the same day as QueryForge PR 2. Until then the live demo is still the retail version.
+
 ## ADR-006: Light theme only, system fonts
 - Fast, private (no font requests), and consistent with QueryForge. Dark mode is a later enhancement.
+
+## ADR-007: Case studies start with the short version
+- The first format was ten numbered sections with two tables, the same shape as an internal spec. The readers are recruiters and hiring managers, and most of them decide in under a minute.
+- Every study now has the same order: the short version with its so-what, where it comes from, one thing to press, the calls I made and what they cost, what I got wrong first, where AI stopped, how it was tested with its gaps, what's next. Test counts are still there, near the end.
+- The thing to press uses native `details` elements that share a name. The site still ships no JavaScript.
+- ProductFoundry and Capability Atlas are told as a first version and a new design, because only the first versions are live. Each page says so, and its demo button says "Open the first version". Change both lines when the new designs ship.
+- The whole site takes the family look, with Archivo bundled under the SIL Open Font License. This replaces ADR-006's system fonts. No request leaves the site.
+
+## ADR-008: The homepage and work stories are written by hand
+- `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. The site now states confirmed years and figures, which earlier versions left out; tests hold the wording. Cost: two stylesheets.
+
+## ADR-008: The homepage and work stories are written by hand
+- `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. Cost: two stylesheets.
+- The site now states confirmed years and figures. This replaces the part of ADR-004 that left them out. It still names no employer.
+- The new ProductFoundry and Atlas designs are at the front of their sites, so the case studies describe those. This replaces the "first version" line in ADR-007.

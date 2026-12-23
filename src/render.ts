@@ -1,4 +1,4 @@
-import type { CaseStudy, Project, ProjectStatus, Site } from "./content.ts";
+import type { CaseStudy, Choice, Project, ProjectStatus, Site } from "./content.ts";
 
 /** Escapes text for HTML text and attribute contexts. All content passes through this. */
 export function esc(s: string): string {
@@ -16,7 +16,7 @@ export function safeUrl(u: string): string | null {
 }
 
 const STATUS: Record<ProjectStatus, { label: string; cls: string }> = {
-  "mvp-built": { label: "MVP built", cls: "ok" },
+  "mvp-built": { label: "Live", cls: "ok" },
   "in-progress": { label: "In progress", cls: "wip" },
   planned: { label: "Planned", cls: "plan" },
 };
@@ -42,7 +42,7 @@ function layout(site: Site, o: { title: string; description: string; root: strin
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="${o.root}index.html">${esc(site.name)}</a>
-<nav aria-label="Primary"><a href="${o.root}index.html#projects">Projects</a><a href="${o.root}index.html#approach">Approach</a><a href="${o.root}index.html#links">Links</a></nav>
+<nav aria-label="Primary">${o.root ? `<a href="${o.root}index.html#work">Systems I created</a><a href="${o.root}index.html#stories">Systems I scaled</a>` : `<a href="index.html#projects">Projects</a><a href="index.html#approach">Approach</a><a href="index.html#links">Links</a>`}</nav>
 </div></header>
 <main id="main">
 ${o.body}
@@ -91,30 +91,39 @@ export function renderHome(site: Site): string {
   return layout(site, { title: `${site.name} · ${site.title}`, description: site.description, root, body });
 }
 
+const tens = (t: { label: string; n: number }) =>
+  `<div class="ten"><p><b>${esc(t.label)}</b> ${t.n} of 10</p><div class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => (i < t.n ? '<i class="on"></i>' : "<i></i>")).join("")}</div></div>`;
+
+/** Native disclosure elements sharing a name: opening one closes the others, by mouse or keyboard, with no script. */
+const choice = (c: Choice, i: number) => `<details name="try"${i === 0 ? " open" : ""}><summary>${esc(c.label)}</summary>
+<div class="result"><p class="answer">${esc(c.answer)}</p>${(c.tens ?? []).map(tens).join("")}${c.seen ? `<p class="seen">${esc(c.seen)}</p>` : ""}<p>${esc(c.note)}</p></div></details>`;
+
 export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const root = "../../";
   const project = site.projects.find((p) => p.slug === cs.slug);
-  const h = (n: number, t: string) => `<h2 id="s${n}">${n}. ${esc(t)}</h2>`;
-  const links = project
-    ? [project.demoUrl ? `<li>${ext(project.demoUrl, "Live demo")}</li>` : `<li>Live demo: coming soon</li>`, `<li>${ext(project.repoUrl, "Source on GitHub")}</li>`].join("")
-    : "";
-  const body = `<article class="wrap case" style="--accent:${esc(project?.accent ?? "#0b5cd5")}">
-<p class="crumb"><a href="${root}index.html#projects">&larr; All projects</a></p>
-<p class="eyebrow">Case study</p>
-<h1>${esc(cs.title)}</h1>
+  const at = site.caseStudies.findIndex((c) => c.slug === cs.slug);
+  const following = site.caseStudies[(at + 1) % site.caseStudies.length] ?? cs;
+  const demo = project?.demoUrl ? ext(project.demoUrl, cs.demoLabel).replace("<a ", '<a class="btn" ') : `<span>Live demo: coming soon</span>`;
+  const repo = project ? ext(project.repoUrl, "See the code") : "";
+  const section = (id: string, title: string, inner: string, cls = "") => `<section class="${cls}" aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(title)}</h2>${inner}</div></section>`;
+  const body = `<article class="case" style="--accent:${esc(project?.accent ?? "#0a47ad")}">
+<div class="case-top"><div class="wrap">
+<p class="crumb"><a href="${root}index.html#work">All the systems I created</a></p>
+<p class="name">${esc(cs.title)}</p>
+<h1>${esc(cs.headline)}</h1>
 <p class="lede">${esc(cs.oneLiner)}</p>
-<dl class="meta"><div><dt>Role</dt><dd>${esc(cs.role)}</dd></div><div><dt>Status</dt><dd>${esc(cs.status)}</dd></div><div><dt>Data</dt><dd>Fictional scenario, synthetic data</dd></div></dl>
-
-<section>${h(1, "Context")}${paras(cs.context)}</section>
-<section>${h(2, "Problem")}${paras(cs.problem)}</section>
-<section>${h(3, "Users and jobs to be done")}<div class="table-wrap"><table><thead><tr><th scope="col">User</th><th scope="col">Job</th><th scope="col">Pain</th></tr></thead><tbody>${cs.users.map((u) => `<tr><td>${esc(u.user)}</td><td>${esc(u.job)}</td><td>${esc(u.pain)}</td></tr>`).join("")}</tbody></table></div></section>
-<section>${h(4, "Goals and non-goals")}<h3>Goals</h3>${list(cs.goals)}<h3>Non-goals</h3>${list(cs.nonGoals)}</section>
-<section>${h(5, "Key decisions and tradeoffs")}<div class="table-wrap"><table><thead><tr><th scope="col">Decision</th><th scope="col">Options</th><th scope="col">Chosen</th><th scope="col">Why</th><th scope="col">Cost accepted</th></tr></thead><tbody>${cs.decisions.map((d) => `<tr><td>${esc(d.decision)}</td><td>${esc(d.options)}</td><td>${esc(d.chosen)}</td><td>${esc(d.why)}</td><td>${esc(d.cost)}</td></tr>`).join("")}</tbody></table></div></section>
-<section>${h(6, "What I built")}${list(cs.built)}</section>
-<section>${h(7, "How AI was used")}<h3>Where</h3>${list(cs.aiUse.where)}<h3>Guardrails</h3>${list(cs.aiUse.guardrails)}<h3>What I did not trust AI to do</h3>${list(cs.aiUse.notTrusted)}</section>
-<section>${h(8, "How I verified it")}${list(cs.verified.facts)}<h3>Known gaps</h3>${list(cs.verified.gaps)}</section>
-<section>${h(9, "Outcome and reflection")}<h3>What worked</h3>${list(cs.outcome.worked)}<h3>What didn't</h3>${list(cs.outcome.didnt)}<h3>What I would do next</h3>${list(cs.outcome.next)}</section>
-<section>${h(10, "Links")}<ul>${links}</ul></section>
+<p class="actions">${demo}${repo}</p>
+<p class="stands">${esc(cs.status)}</p>
+</div></div>
+${section("short", "The short version", `<div class="grid three"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
+${section("story", "Where this comes from", `<div class="story">${paras(cs.story)}</div>`, "bone")}
+${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure>`)}
+${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><p class="trade"><b>I passed on:</b> ${esc(c.passed)}.<br><b>What it cost:</b> ${esc(c.cost)}.</p></li>`).join("")}</ul>`, "bone")}
+${section("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><h3>${esc(l.before)}</h3><p>${esc(l.after)}</p></li>`).join("")}</ol>`, "sun")}
+${section("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
+${section("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Known gaps</h3>${list(cs.proof.gaps)}</div></div>
+<dl class="meta"><div><dt>My part</dt><dd>${esc(cs.role)}</dd></div><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${esc(cs.status)}</dd></div></dl>`, "bone")}
+${section("next", "What I'd do next", `<p class="lede">${esc(cs.next)}</p><p class="actions"><a class="btn" href="${root}case-studies/${esc(following.slug)}/index.html">Next: ${esc(following.title)}</a></p>`)}
 </article>`;
   return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body });
 }
