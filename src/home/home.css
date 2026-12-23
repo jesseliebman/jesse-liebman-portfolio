@@ -85,3 +85,4 @@ section:target h2 { text-decoration: underline; text-decoration-color: var(--sun
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; } .two div { background: var(--bone); border-radius: 8px; padding: 20px; } .two b { display: block; font-size: 34px; font-weight: 850; font-stretch: 88%; line-height: 1.05; } @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
 .read .point { font-weight: 700; font-size: 22px; line-height: 1.35; }
 main > section > .read > h2.h { font-size: 28px !important; margin-top: 40px; }
+.hero .who { font-size: 18px; font-weight: 600; margin: 18px 0 0; } .hero .who + .sub { margin-top: 6px; } @media (max-width: 900px) { .hero .who { font-size: 16px; margin-top: 14px; } }

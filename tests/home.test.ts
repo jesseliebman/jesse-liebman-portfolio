@@ -11,6 +11,16 @@ describe("homepage and work stories", () => {
   it("opens with the approved line", () => {
     expect(plain(/<h1>(.*?)<\/h1>/s.exec(home)![1]!).trim()).toBe("I am a systems creator. Then I scale them.");
   });
+  it("leads from each story to the next, in the order the homepage shows them", () => {
+    const order = ["best-ad", "no-onboarding", "five-emails", "no-ai"];
+    const at = order.map((s) => home.indexOf(`href="stories/${s}/index.html"`));
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    order.slice(1).forEach((next, i) => {
+      const from = pages.get(`stories/${order[i]}/index.html`)!, h1 = /<h1[^>]*>(.*?)<\/h1>/s.exec(pages.get(`stories/${next}/index.html`)!)![1]!;
+      const label = new RegExp(`href="\\.\\./${next}/index\\.html"[^>]*>(.*?)</a>`, "s").exec(from)?.[1];
+      expect(plain(label ?? "").trim()).toBe(`Next: ${plain(h1).trim()}`);
+    });
+  });
   it("links every story, and opens every app and its case study", () => {
     for (const p of pages.keys()) if (p !== "index.html") expect(home).toContain(`href="${p}"`);
     for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) {
