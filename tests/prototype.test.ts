@@ -17,6 +17,9 @@ describe("homepage proposal", () => {
     expect(html).not.toMatch(/mailto:|tel:/);
     expect(text).toContain("No employer code, data, documents, or branding is used.");
   });
+  it("leaves out career figures that are not settled for public use", () => {
+    expect(text).not.toMatch(/nine in ten|\b9\d%|\$2\.5|\b20 (\w+ )?sites/i);
+  });
   it("shows every built project with its live link and case study", () => {
     for (const p of site.projects) {
       expect(html).toContain(`href="${p.demoUrl}"`);

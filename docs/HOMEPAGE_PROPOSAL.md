@@ -36,7 +36,7 @@ Without JavaScript, both figures and every job simply show.
 
 ## Before this could be published
 
-1. Jesse approves the words, the look and the personal details.
+1. Jesse approves the words, the look and the personal details. Three career figures are left out of this public draft until their wording is settled.
 2. The project links open the apps as they are live today. The page describes QueryForge after its PR 2 merges, and shows the ProductFoundry and Atlas prototypes, so those have to go live first or the figures have to change.
 3. Family Quest links to its public demo, at Jesse's request. The repo stays private and no family names are on the page. Open the demo once before publishing: it has not been opened from the build environment, whose network blocks it.
 4. ADR-004 keeps employers and years of experience off the site, so the page describes businesses by type. Changing that is Jesse's call.
