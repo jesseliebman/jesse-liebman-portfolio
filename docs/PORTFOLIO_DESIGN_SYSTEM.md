@@ -4,7 +4,7 @@ One person made all of this, and a visitor should be able to tell. They should a
 
 This covers the portfolio site, its case studies, QueryForge, Capability Atlas, ProductFoundry AI and the Family Quest section. The Family Quest app keeps its own look, because its users are a family and not a hiring manager.
 
-**Status:** the standard. The pages do not fully meet it yet; the last section lists where they fall short.
+**Status:** the standard. The pages do not fully meet it yet; the backlog lists where they fall short.
 
 ## 1. Who it is for
 
@@ -127,15 +127,4 @@ The last two have not been done on any product yet.
 
 ## 10. Where things fall short today
 
-Measured on the current branches at 1280px, December 2026.
-
-| Rule | QueryForge | Capability Atlas | ProductFoundry | Portfolio pages |
-|---|---|---|---|---|
-| Own product name in the header | Yes | No, shows the fictional company | No name at all | Yes |
-| Link back to Jesse | No | No | No | Yes |
-| Link to its case study | No | No | No | Yes |
-| Body 18px | 16px | 17px | 17px | Yes |
-| Nothing under 15px | Many, down to 11.84px | A few at 14px | A few at 14px | Yes |
-| Up to nine sizes | 20 | 13 | 13 | Case studies 9, homepage 16 |
-| Accent on the opening screen | Only the button and chart | Yes | Yes | Yes |
-| Corners 6 and 8px, no pills | Pills and 10px panels | Close | Yes | Yes |
+See [BACKLOG.md](BACKLOG.md).
