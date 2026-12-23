@@ -17,8 +17,9 @@ describe("homepage proposal", () => {
     expect(html).not.toMatch(/mailto:|tel:/);
     expect(text).toContain("No employer code, data, documents, or branding is used.");
   });
-  it("leaves out career figures that are not settled for public use", () => {
-    expect(text).not.toMatch(/nine in ten|\b9\d%|\$2\.5|\b20 (\w+ )?sites/i);
+  it("states career figures the way they were confirmed", () => {
+    for (const s of ["about 20 sites", "that could cost $2.5 million to run", "of the folks who finished the free trial and the setup, more than nine in ten", "a working tool in six months"]) expect(text).toContain(s);
+    expect(text).not.toMatch(/\$1\.5 million|15 minutes/);
   });
   it("shows every built project with its live link and case study", () => {
     for (const p of site.projects) {
