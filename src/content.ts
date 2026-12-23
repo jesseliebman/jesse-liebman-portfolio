@@ -297,6 +297,7 @@ export const site: Site = {
       picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing one sentence opened up to the quote behind it, who said it, and a note that an older slide disagreed.", caption: "Press a sentence and see who said it. Made-up team, made-up documents." },
       calls: [
         { call: "Every sentence keeps its source.", why: "A nice page with no sources is a rumor in a good font.", passed: "A clean summary", cost: "Somebody has to do the reading" },
+        { call: "Write it down once.", why: "The page, the question box and the file an AI gets all read the same facts. That file has the quotes, what the words mean, what's missing, and what the slider shows, in words. Fix a fact and it's fixed everywhere.", passed: "A nice page for people and a second copy for software", cost: "Every fact has to be pulled apart and sourced before anybody sees it" },
         { call: "Say what's missing.", why: "Each topic lists one thing nobody has written down. That's the next conversation to have.", passed: "Filling the hole with something that sounds right", cost: "The page admits it isn't finished" },
         { call: "Tell people when not to call.", why: "If a page gets too few clicks to test, it says so up front. Nobody has to book a meeting to hear no.", passed: "A list of services", cost: "Fewer requests" },
         { call: "Quote it, don't make it up.", why: "Ask a question and you get a sentence somebody stands behind. If nobody wrote it down, you get told that.", passed: "A chatbot that always has something to say", cost: "Unusual wording can miss an answer that's there" },
@@ -317,7 +318,7 @@ export const site: Site = {
           "32 acceptance criteria were written before the first version was built.",
           "94 automated tests cover the first version: its checks, its approvals and its search.",
           "23 end-to-end tests go through the first version in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
-          "The new design has 31 automated and 29 end-to-end tests of its own.",
+          "The new design has 34 automated and 30 end-to-end tests of its own.",
         ],
         gaps: [
           "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
