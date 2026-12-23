@@ -323,6 +323,7 @@ export const site: Site = {
         gaps: [
           "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
+          "The slider shows how sturdy a finding is if the two groups of readers weren't alike. It can't tell you what the new page caused.",
           "The checks can tell you a page is complete. They can't tell you it's any good.",
         ],
       },
