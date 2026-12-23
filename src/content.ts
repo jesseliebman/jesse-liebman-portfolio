@@ -161,7 +161,7 @@ export const site: Site = {
         soWhat: "Pay to bring in the wrong players and they're gone by Friday. So is the budget.",
       },
       story: [
-        "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that would cost a fortune, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
+        "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
         "AI gives that same button to everybody in the company. Type a question, get a confident number, put it in the slide. QueryForge is my answer to what should happen between the question and the slide.",
       ],
       tryIt: {
@@ -186,7 +186,7 @@ export const site: Site = {
         { before: "I made it about an online store.", after: "Nobody asks a store which cartoon sends the best players. The question has to be one somebody would lose sleep over, so the company changed." },
       ],
       ai: {
-        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        helped: "It drafted the code, the tests and the write-ups. It let me try an idea before I committed to it, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "What a number means. That belongs to a person with their name on it.",
         inside: "There's no AI model inside. The part that reads your question is a set of written rules, and the page says so. The point is the checks: they'd be the same ones I'd put in front of a real model.",
       },
@@ -222,7 +222,7 @@ export const site: Site = {
         soWhat: "AI will write you a beautiful plan for the wrong problem. Then somebody has to pay to build it.",
       },
       story: [
-        "I once worked on software for people who sell online. Setup was a labyrinth.",
+        "I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
         "So it's a fair question: when somebody quits, is it the product or the maze in front of it? You can't answer that from a conference room. You have to go look.",
       ],
       tryIt: {
@@ -242,12 +242,12 @@ export const site: Site = {
         { call: "Drop it from the plan, lose it from the demo.", why: "The phone on the page only does what you kept. Take a requirement away and that part is gone.", passed: "A pretty picture that never changes", cost: "It only knows three solutions" },
       ],
       learned: [
-        { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. Now you make one choice on the first screen, and it matters by the last one." },
+        { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. Now you make one choice on the first screen, and on the last one you can change your mind and watch the plan change." },
         { before: "I made it about planning hikes.", after: "I've never worked in hiking. I have worked in the setup labyrinth, so that's the story now." },
         { before: "Later steps said done before anybody did them.", after: "The tests didn't notice. Going through it by hand did. It's fixed, and there's a test for it." },
       ],
       ai: {
-        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        helped: "It drafted the code, the tests and the write-ups. It let me try an idea before I committed to it, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "The problem, the choice and the reason. If a person didn't decide it, it isn't decided.",
         inside: "The AI in the app is simulated. Its drafts were written in advance, and every one of them is labeled.",
       },
@@ -307,7 +307,7 @@ export const site: Site = {
         { before: "I put the buttons at the top and what they changed further down.", after: "When I tested it myself I thought the buttons were broken. They worked, but you couldn't see it. Now it goes one screen at a time, and whatever you press changes right where you pressed it." },
       ],
       ai: {
-        helped: "First drafts of the code, the tests and the write-ups. Nothing stayed until it had been run and checked.",
+        helped: "It drafted the code, the tests and the write-ups. It let me try an idea before I committed to it, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "Which source wins, and what to call missing.",
         inside: "There's no AI model inside. The question box matches words and quotes sentences. The reading and sorting were done ahead of time, not by the app.",
       },
