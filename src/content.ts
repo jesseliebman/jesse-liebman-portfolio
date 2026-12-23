@@ -161,7 +161,7 @@ export const site: Site = {
         soWhat: "Pay to bring in the wrong players and they're gone by Friday. So is the budget.",
       },
       story: [
-        "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that would be $2.5 million, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
+        "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that would cost a fortune, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
         "AI gives that same button to everybody in the company. Type a question, get a confident number, put it in the slide. QueryForge is my answer to what should happen between the question and the slide.",
       ],
       tryIt: {

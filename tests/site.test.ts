@@ -126,8 +126,8 @@ describe("content honesty and safety", () => {
       expect(cs.demoLabel, cs.slug).toMatch(/^Open (QueryForge|ProductFoundry|Capability Atlas)$/);
     }
   });
-  it("leaves out career figures that have not been cleared", () => {
-    expect(JSON.stringify(site)).not.toMatch(/nine in ten|\b9\d%/i);
+  it("leaves out career figures that are not settled for public use", () => {
+    expect(JSON.stringify(site)).not.toMatch(/nine in ten|\b9\d%|\$2\.5|\b20 (\w+ )?sites/i);
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
