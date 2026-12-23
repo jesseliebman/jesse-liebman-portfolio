@@ -30,3 +30,11 @@
 - The thing to press uses native `details` elements that share a name. The site still ships no JavaScript.
 - ProductFoundry and Capability Atlas are told as a first version and a new design, because only the first versions are live. Each page says so, and its demo button says "Open the first version". Change both lines when the new designs ship.
 - The whole site takes the family look, with Archivo bundled under the SIL Open Font License. This replaces ADR-006's system fonts. No request leaves the site.
+
+## ADR-008: The homepage and work stories are written by hand
+- `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. The site now states confirmed years and figures, which earlier versions left out; tests hold the wording. Cost: two stylesheets.
+
+## ADR-008: The homepage and work stories are written by hand
+- `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. Cost: two stylesheets.
+- The site now states confirmed years and figures. This replaces the part of ADR-004 that left them out. It still names no employer.
+- The new ProductFoundry and Atlas designs are at the front of their sites, so the case studies describe those. This replaces the "first version" line in ADR-007.

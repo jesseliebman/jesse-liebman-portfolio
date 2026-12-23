@@ -42,7 +42,7 @@ function layout(site: Site, o: { title: string; description: string; root: strin
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="${o.root}index.html">${esc(site.name)}</a>
-<nav aria-label="Primary"><a href="${o.root}index.html#projects">Projects</a><a href="${o.root}index.html#approach">Approach</a><a href="${o.root}index.html#links">Links</a></nav>
+<nav aria-label="Primary">${o.root ? `<a href="${o.root}index.html#work">Systems I created</a><a href="${o.root}index.html#stories">Systems I scaled</a>` : `<a href="index.html#projects">Projects</a><a href="index.html#approach">Approach</a><a href="index.html#links">Links</a>`}</nav>
 </div></header>
 <main id="main">
 ${o.body}
@@ -108,7 +108,7 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const section = (id: string, title: string, inner: string, cls = "") => `<section class="${cls}" aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(title)}</h2>${inner}</div></section>`;
   const body = `<article class="case" style="--accent:${esc(project?.accent ?? "#0a47ad")}">
 <div class="case-top"><div class="wrap">
-<p class="crumb"><a href="${root}index.html#projects">All projects</a></p>
+<p class="crumb"><a href="${root}index.html#work">All the systems I created</a></p>
 <p class="name">${esc(cs.title)}</p>
 <h1>${esc(cs.headline)}</h1>
 <p class="lede">${esc(cs.oneLiner)}</p>

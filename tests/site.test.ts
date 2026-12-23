@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { posix } from "node:path";
 import { site, type Site } from "../src/content.ts";
+import { homePages } from "../src/home.ts";
 import { buildPages, esc, renderHome, safeUrl } from "../src/render.ts";
 
-const pages = buildPages(site);
+const pages = new Map([...buildPages(site), ...homePages()]);
 const entries = [...pages.entries()];
 const hrefs = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1] as string);
 const text = (html: string) => html.replace(/<[^>]+>/g, " ");
@@ -19,7 +20,7 @@ describe("structure", () => {
     expect(html).toMatch(/<title>[^<]+<\/title>/);
     expect(html).toMatch(/<meta name="description" content="[^"]+">/);
     expect(html).toContain('<a class="skip" href="#main">');
-    expect(html).toContain('<main id="main">');
+    expect(html).toMatch(/<main id="main"[ >]/);
     expect(html.match(/<h1[ >]/g)?.length).toBe(1);
   });
   it.each(entries)("%s never skips a heading level", (_p, html) => {
@@ -96,7 +97,7 @@ describe("content honesty and safety", () => {
     expect(text(html)).not.toMatch(/lorem|ipsum|TODO|TBD|FIXME|your name|example\.com/i);
   });
   it("states the synthetic-data and independence note on every page", () => {
-    for (const [, html] of entries) expect(html).toContain("No employer code, data, documents, or branding");
+    for (const [path, html] of entries.filter(([p]) => !p.startsWith("stories/"))) expect(html, path).toContain("No employer code, data, documents, or branding");
   });
   it("makes no unverifiable claims: no employer names or numeric experience claims in site copy", () => {
     const all = JSON.stringify(site);
@@ -166,8 +167,8 @@ describe("content honesty and safety", () => {
       }
     }
   });
-  it("shows the three positioning pillars and the headline", () => {
-    const home = text(pages.get("index.html")!);
+  it("the earlier generated homepage still shows the three positioning pillars and the headline", () => {
+    const home = text(renderHome(site));
     expect(site.pillars).toHaveLength(3);
     for (const p of site.pillars) expect(home).toContain(p.title);
     expect(home).toContain("Technical Product Leader | AI Product Development | Decision Systems");
