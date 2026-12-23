@@ -49,4 +49,3 @@ GitHub Pages via `.github/workflows/deploy.yml` (set Pages source to "GitHub Act
 - Content is escaped on output; only `http(s)` URLs become links; external links use `rel="noopener noreferrer"`.
 - No cookies, analytics, third-party scripts, fonts, or network calls.
 - Tests assert that site copy contains no employer names and no numeric experience claims.
-- Before you make this public: confirm your employment agreement allows personal projects, and that every statement on the site is one you can stand behind.

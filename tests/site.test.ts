@@ -120,17 +120,19 @@ describe("content honesty and safety", () => {
     expect(cs.learned.length).toBeGreaterThanOrEqual(3);
     expect(existsSync(new URL(`../src/assets/${cs.picture.file}`, import.meta.url))).toBe(true);
   });
-  it("a case study that shows a design which is not live says so, and labels its demo link", () => {
-    for (const slug of ["productfoundry-ai", "capability-atlas"]) {
-      const t = text(pages.get(`case-studies/${slug}/index.html`)!);
-      expect(t).toContain("isn&#39;t live yet");
-      expect(t).toContain("Open the first version");
+  it("every case study describes the version its demo link opens", () => {
+    for (const cs of site.caseStudies) {
+      expect(cs.status, cs.slug).toContain("The live demo is the version on this page.");
+      expect(cs.demoLabel, cs.slug).toMatch(/^Open (QueryForge|ProductFoundry|Capability Atlas)$/);
     }
+  });
+  it("leaves out career figures that have not been cleared", () => {
+    expect(JSON.stringify(site)).not.toMatch(/nine in ten|\b9\d%/i);
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(qf).toContain("77 acceptance criteria");
-    expect(qf).toContain("99 automated tests");
+    expect(qf).toContain("84 acceptance criteria");
+    expect(qf).toContain("102 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("66 automated tests");
@@ -143,12 +145,12 @@ describe("content honesty and safety", () => {
     expect(all).toContain("Moosetail Media");
     expect(all).not.toMatch(/lumen|retailer/i);
   });
-  it("case studies state their end-to-end test counts and the Chrome-only limit", () => {
-    const counts: [string, string][] = [["queryforge", "30 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+  it("case studies state their end-to-end test counts and where they have not been tested", () => {
+    const counts: [string, string][] = [["queryforge", "46 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
-      expect(t, slug).toContain("Chrome only");
+      expect(t, slug).toContain("Not in Safari itself, and not on a real phone.");
     }
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
