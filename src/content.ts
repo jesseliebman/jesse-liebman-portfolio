@@ -194,8 +194,8 @@ export const site: Site = {
         plain: "Every answer has to add up to the total, come from enough players, and come from players old enough to count. If it doesn't, the page says so.",
         facts: [
           "84 acceptance criteria say what it has to do. Each one is numbered and testable.",
-          "102 automated tests check the numbers, the refusals and accessibility.",
-          "46 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
+          "101 automated tests check the numbers, the refusals and accessibility.",
+          "39 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
           "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
           "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
@@ -234,7 +234,7 @@ export const site: Site = {
           { label: "They never see it work", answer: "Put one product up for sale on day one.", seen: "22% of trials end before a single product is up for sale.", note: "One sale first. The rest of setup after that. Three reasons, three different things to build: pick the wrong reason and you build the wrong thing really well." },
         ],
       },
-      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry showing three possible problems side by side, each with what was actually seen, and one chosen.", caption: "Three problems, and what somebody really saw for each. Made-up company, made-up numbers." },
+      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry showing three possible problems side by side, each with one thing somebody counted, and one chosen.", caption: "Three problems, and something somebody really counted for each. Made-up company, made-up numbers." },
       calls: [
         { call: "Hearing it a lot isn't proof.", why: "\"Setup takes too long\" came up in three leadership meetings. Nobody had measured it. The AI calls it evidence, and it's wrong on purpose.", passed: "Trusting the AI's label", cost: "You have to stop and think about it" },
         { call: "No plan until there's a problem.", why: "You can't write what to build until you've said what's wrong and picked a way to fix it.", passed: "One button that writes the whole document", cost: "It's slower than typing a prompt" },
@@ -257,7 +257,7 @@ export const site: Site = {
           "35 acceptance criteria were written before the first version was built.",
           "66 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
           "9 end-to-end tests go through the first version in a real browser, including the whole trip by keyboard.",
-          "The new design runs on the same rules, with 12 automated and 29 end-to-end tests of its own.",
+          "The new design runs on the same rules, with 12 automated and 22 end-to-end tests of its own.",
         ],
         gaps: [
           "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
@@ -294,7 +294,7 @@ export const site: Site = {
           { label: "Split the difference: 350", answer: "Now you have a number nobody believes.", seen: "Nobody. That's the problem.", note: "This is what a smooth summary does when two sources disagree. It hides the argument. The page has it out in the open." },
         ],
       },
-      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing one sentence opened up to the two quotes behind it, beside the pile of seven documents, with the two it came from marked in yellow.", caption: "Press a sentence and see who said it. Made-up team, made-up documents." },
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing one sentence opened up to the quote behind it, who said it, and a note that an older slide disagreed.", caption: "Press a sentence and see who said it. Made-up team, made-up documents." },
       calls: [
         { call: "Every sentence keeps its source.", why: "A nice page with no sources is a rumor in a good font.", passed: "A clean summary", cost: "Somebody has to do the reading" },
         { call: "Say what's missing.", why: "Each topic lists one thing nobody has written down. That's the next conversation to have.", passed: "Filling the hole with something that sounds right", cost: "The page admits it isn't finished" },
@@ -317,7 +317,7 @@ export const site: Site = {
           "32 acceptance criteria were written before the first version was built.",
           "94 automated tests cover the first version: its checks, its approvals and its search.",
           "23 end-to-end tests go through the first version in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
-          "The new design has 25 automated and 32 end-to-end tests of its own.",
+          "The new design has 19 automated and 21 end-to-end tests of its own.",
         ],
         gaps: [
           "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",

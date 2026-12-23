@@ -66,14 +66,20 @@ Rules for accents:
 Every surface has the same ink header, in the same order:
 
 1. Yellow square and the product's own name, such as **Capability Atlas**. The fictional company is never in this spot.
-2. That product's sections or controls.
-3. **By Jesse Liebman**, linking to the portfolio.
+2. **By Jesse Liebman**, linking to the portfolio.
 
 - A line near the top says the company is made up.
 - Every app links to its case study, and every case study links to its app. Nobody reaches a dead end.
 - A button says where it goes. If it opens an older version, it says that.
 
 ## 6. Interaction
+
+**Less comes first.** Before adding something, take something out.
+
+- The homepage is at most five sections and about 400 words. A test holds this. Longer stories get their own page.
+- An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
+- A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
+- One way to save, one way back.
 
 - One main thing to press on each screen, already showing an example, so the page makes sense before anybody touches it.
 - Pressing it must change what you conclude. If nothing changes in the reader's head, remove it.

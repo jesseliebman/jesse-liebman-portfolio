@@ -29,9 +29,15 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["about 20 sites", "Before: 21 days.", "After: 3 days.", "a working tool in six months", "of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(text).toContain(s);
+    for (const s of ["about 20 sites", "Before: 21 days.", "After: 3 days.", "a working tool in six months"]) expect(text).toContain(s);
+    for (const s of ["of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
     expect(all).toContain("It took me three months to piece it together.");
+  });
+  it("stays short: one idea a section, and the longer stories one press away", () => {
+    const words = plain(/<main.*<\/main>/s.exec(home)![0]).trim().split(" ").length;
+    expect(words).toBeLessThanOrEqual(420);
+    expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
     expect(home).toContain('href="https://familia-quest-demo.web.app"');
