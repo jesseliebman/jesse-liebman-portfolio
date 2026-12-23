@@ -317,7 +317,7 @@ export const site: Site = {
           "32 acceptance criteria were written before the first version was built.",
           "94 automated tests cover the first version: its checks, its approvals and its search.",
           "23 end-to-end tests go through the first version in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
-          "The new design has 19 automated and 21 end-to-end tests of its own.",
+          "The new design has 31 automated and 29 end-to-end tests of its own.",
         ],
         gaps: [
           "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
