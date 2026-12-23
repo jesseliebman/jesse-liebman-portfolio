@@ -136,7 +136,7 @@ describe("content honesty and safety", () => {
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
     expect(qf).toContain("84 acceptance criteria");
-    expect(qf).toContain("102 automated tests");
+    expect(qf).toContain("101 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("66 automated tests");
@@ -150,7 +150,7 @@ describe("content honesty and safety", () => {
     expect(all).not.toMatch(/lumen|retailer/i);
   });
   it("case studies state their end-to-end test counts and where they have not been tested", () => {
-    const counts: [string, string][] = [["queryforge", "46 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    const counts: [string, string][] = [["queryforge", "39 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);

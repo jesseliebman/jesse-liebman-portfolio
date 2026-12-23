@@ -32,9 +32,13 @@
 - The whole site takes the family look, with Archivo bundled under the SIL Open Font License. This replaces ADR-006's system fonts. No request leaves the site.
 
 ## ADR-008: The homepage and work stories are written by hand
-- `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. The site now states confirmed years and figures, which earlier versions left out; tests hold the wording. Cost: two stylesheets.
-
-## ADR-008: The homepage and work stories are written by hand
 - `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. Cost: two stylesheets.
 - The site now states confirmed years and figures. This replaces the part of ADR-004 that left them out. It still names no employer.
 - The new ProductFoundry and Atlas designs are at the front of their sites, so the case studies describe those. This replaces the "first version" line in ADR-007.
+
+## ADR-009: The homepage is five sections, not eight
+- On the owner's phone it was 18 screens long and 1,227 words, and the owner wondered if there was a bottom. Now it is about 7 screens.
+- The three questions stay, as one card each. Past work is a list of links, because each story already has a page. "How I learned", the sandbox, where AI fits and refereeing moved, in full, to `stories/how-i-learned`.
+- Family Quest shows a real screen from its public demo instead of a toy that ended on "Get your skates!". What the page says about it was checked against the app.
+- The closing line "Got a report that takes 21 days?" is gone. It only made sense to somebody who remembered the card at the top.
+- The menu of apps in the opening is gone too, because the apps are now the next thing on the page.
