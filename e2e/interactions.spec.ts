@@ -43,10 +43,10 @@ test.describe("the report card on the homepage", () => {
   });
 });
 
-test("on a laptop, no heading or lead line on the homepage breaks onto a second line", async ({ page }) => {
-  await page.setViewportSize({ width: 1362, height: 800 });
+for (const width of [390, 1362]) test(`no line on the homepage breaks onto a second line at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
   await open(page, "index.html");
-  const broken = await page.evaluate(() => [...document.querySelectorAll("h1 span, h2, h3, .sub, .rows p, .rules p, .points li")].filter((e) => {
+  const broken = await page.evaluate(() => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
     const r = document.createRange();
     r.selectNodeContents(e);
     return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;

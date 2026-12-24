@@ -7,7 +7,7 @@ let fixed = false;
 const show = () => {
   report.classList.toggle("fixed", fixed);
   fix.textContent = fixed ? "Show the 21 days again" : "See how I got it to 3 days";
-  result.replaceChildren(line("big", fixed ? "3 days." : "21 days."), line("", fixed ? "I pasted the data into one sheet and let one formula look up the rest." : "Every square is a day a client waited. Somebody filled in the sheet by hand."));
+  result.replaceChildren(line("big", fixed ? "3 days." : "21 days."), line("", fixed ? "One sheet. One formula." : "One square is one day of waiting."));
 };
 fix.hidden = false;
 fix.addEventListener("click", () => { fixed = !fixed; show(); });
