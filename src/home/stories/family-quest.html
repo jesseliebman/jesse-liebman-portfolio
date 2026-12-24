@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try the system my family uses · Jesse Liebman</title>
-<meta name="description" content="Family Quest, live on the page, one step at a time.">
+<meta name="description" content="Family Quest, live, in four steps.">
 <link rel="canonical" href="https://jesseliebman.github.io/jesse-liebman-portfolio/stories/family-quest/">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Try the system my family uses · Jesse Liebman">
-<meta property="og:description" content="Family Quest, live on the page, one step at a time.">
+<meta property="og:description" content="Family Quest, live, in four steps.">
 <meta property="og:url" content="https://jesseliebman.github.io/jesse-liebman-portfolio/stories/family-quest/">
 <meta property="og:image" content="https://jesseliebman.github.io/jesse-liebman-portfolio/assets/share-home.png">
 <meta property="og:image:alt" content="Jesse Liebman, Sr. Technical Product Manager">
@@ -20,19 +20,20 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in"><a class="me" href="../../index.html">Jesse Liebman</a><nav aria-label="Primary"><a href="../../index.html#family-quest">Family Quest</a></nav></div></header>
-<main id="main" tabindex="-1" class="story fq"><section class="open"><div class="in read"><h1>Try the system <mark>my family uses.</mark></h1><p class="point">The chore app I first saw only worked on iPhones.</p><p class="point">So I built one that works on Android too.</p></div></section>
-<section><div class="in tour" id="tour">
-<div class="guide"><ol class="tour-steps" id="steps">
-<li><h2>Start bedtime</h2><p class="press"><i>Press</i> <b>Start Bedtime now</b></p><p>One job at a time, with a countdown.</p><p class="so">The app gives the warnings: 5 minutes, then 2.</p></li>
-<li><h2>Finish a job</h2><p class="press"><i>Press</i> <b>Toys picked up</b></p><p>A star, confetti, and a line to say out loud.</p><p class="so">It gives you words for what the kid did well.</p></li>
-<li><h2>See the prizes</h2><p class="press"><i>Press</i> <b>Encores</b></p><p>Mia has over 150 stars saved up.</p><p class="so">Stars carry over, so there's something to save for.</p></li>
-<li><h2>Calm down together</h2><p class="press"><i>Press</i> <b>Today, then Big feelings</b></p><p>Five slow breaths, following the sun.</p><p class="so">It's for a grown-up and a kid to do together.</p></li>
-<li><h2>Hand the kids over</h2><p class="press"><i>Press</i> <b>✕, then See what Nana's phone shows</b></p><p>Nana sees her shift. The rest is look only.</p><p class="so">She leaves a note, so the next grown-up knows how it went.</p></li>
+<main id="main" tabindex="-1" class="story fq"><section class="open"><div class="in read"><h1>Try the system <mark>my family uses.</mark></h1><p class="point">The chore app I first saw only worked on iPhones.</p><p class="point">So I built one that works on Android too.</p><p class="acts"><a class="btn" id="start" href="https://familia-quest-demo.web.app" rel="noopener noreferrer">Start the demo</a></p><p class="note">Real app, made-up family. What you press stays on your device.</p></div></section>
+<section><div class="in tour">
+<ol class="tour-steps" id="list">
+<li data-go="today"><h2>Run bedtime</h2><p class="press">Press <b>Start Bedtime now</b>. Then scroll down and press <b>Toys picked up</b>.</p><p>One job at a time, with a countdown. Each one earns a star.</p><p class="so">It gives you words for what the kid did well.</p></li>
+<li data-go="rewards"><h2>See the prizes</h2><p class="press alone">Press <b>Prizes</b>.</p><p>Mia has over 150 stars saved up.</p><p class="so">Stars carry over, so there's something to save for.</p></li>
+<li data-go="calm"><h2>Calm down together</h2><p class="press alone">Press <b>Today</b>, then <b>Big feelings</b>.</p><p>Five slow breaths, following the sun.</p><p class="so">It's for a grown-up and a kid to do together.</p></li>
+<li data-go="today"><h2>Hand the kids over</h2><p class="press">Scroll to <b>See what Nana's phone shows</b> and press it.</p><p>Nana sees her shift. The rest is look only.</p><p class="so">She leaves a note, so the next grown-up knows how it went.</p></li>
 </ol>
-<div class="tour-nav" id="tour-nav" hidden><button type="button" class="quietbtn" id="tour-back">Back</button><p id="tour-count" role="status"></p><button type="button" class="btn" id="tour-next">Next step</button></div>
-<p class="acts" id="tour-end"><a class="btn" href="../../index.html#work">See the three apps I built</a></p></div>
-<div class="device" id="device"><img src="../../assets/family-quest.jpg" width="780" height="1280" alt="A child's screen in Family Quest: a ring that lights up as jobs get done, 152 stars, 4 kind acts, and a popcorn party they are saving for."><a class="btn" id="start" href="https://familia-quest-demo.web.app" rel="noopener noreferrer">Start the demo</a></div>
+<figure><img src="../../assets/family-quest.jpg" width="780" height="1280" alt="A child's screen in Family Quest: a ring that lights up as jobs get done, 152 stars, 4 kind acts, and a popcorn party they are saving for."></figure>
 </div></section>
-<section><div class="in read"><p class="note">Real app, made-up family. What you press stays on your device.</p></div></section></main>
+<dialog class="demo" id="demo" aria-label="Family Quest demo"><div class="guide">
+<div class="demo-top"><p id="tour-count" role="status"></p><button type="button" class="quietbtn" id="tour-close">Close</button></div>
+<ol class="tour-steps" id="steps"></ol>
+<div class="tour-nav"><button type="button" class="quietbtn" id="tour-back">Back</button><button type="button" class="btn" id="tour-next">Next step</button><a class="btn" id="tour-end" href="../../index.html#work">See the three apps I built</a></div>
+</div><div class="screen" id="screen"></div></dialog></main>
 </body>
 </html>
