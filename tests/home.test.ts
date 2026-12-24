@@ -7,6 +7,8 @@ const home = pages.get("index.html")!;
 const plain = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#39;/g, "'").replace(/\s+/g, " ");
 const text = plain(home), all = plain([...pages.values()].join(" "));
 
+const section = (id: string) => new RegExp(`<section[^>]* id="${id}".*?</section>`, "s").exec(home)![0];
+
 describe("homepage and work stories", () => {
   it("opens with the approved line", () => {
     expect(plain(/<h1>(.*?)<\/h1>/s.exec(home)![1]!).trim()).toBe("I am a systems creator. Then I scale them.");
@@ -20,6 +22,46 @@ describe("homepage and work stories", () => {
       const label = new RegExp(`href="\\.\\./${next}/index\\.html"[^>]*>(.*?)</a>`, "s").exec(from)?.[1];
       expect(plain(label ?? "").trim()).toBe(`Next: ${plain(h1).trim()}`);
     });
+  });
+  it("lists only systems that were built under Systems I scaled, and the interview under How I work", () => {
+    const under = (id: string) => [...section(id).matchAll(/href="stories\/([^/]+)\//g)].map((m) => m[1]);
+    expect(under("stories")).toEqual(["best-ad", "no-onboarding", "five-emails"]);
+    expect(under("how")).toEqual(["no-ai", "how-i-learned"]);
+    for (const id of ["stories", "how"]) for (const s of under(id)) expect(pages.get(`stories/${s}/index.html`), s).toMatch(new RegExp(`<nav[^>]*><a href="\\.\\./\\.\\./index\\.html#${id}">`));
+  });
+  it("names each place in the menu the way the place names itself", () => {
+    const menu = [...home.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]).filter(([id]) => id !== "main");
+    expect(menu).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
+    for (const [id, label] of menu) if (id !== "family-quest") expect(section(id!)).toContain(`<h2>${label}</h2>`);
+    expect(plain(/<p class="sub">(.*?)<\/p>/s.exec(section("family-quest"))![1]!)).toMatch(/^Family Quest /);
+  });
+  it("asks a question QueryForge can answer, and shows a described result from each app", () => {
+    expect(section("work")).toContain("<h3>Which channels bring customers who stick around?</h3>");
+    expect(section("work")).not.toMatch(/worth paying|which ads/i);
+    for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) expect(section("work")).toMatch(new RegExp(`<img src="assets/${s}\\.jpg" width="1800" height="1125" loading="lazy" alt="[^"]{40,}">`));
+    expect(plain(section("work"))).toContain("Real apps, made-up numbers.");
+  });
+  it("shows what came of each system, and says which figure is an estimate", () => {
+    const t = plain(section("stories"));
+    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "I built one set of numbers for about 20 sites."]) expect(t).toContain(s);
+    expect(section("stories").match(/<li>/g)).toHaveLength(5);
+  });
+  it("says when the contact button opens LinkedIn", () => {
+    for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
+    expect(home).not.toMatch(/mailto:|tel:|<form/);
+  });
+  it.each([...pages])("%s has its share tags, its own address and an icon", (path, html) => {
+    const base = "https://jesseliebman.github.io/jesse-liebman-portfolio/", url = base + path.replace(/index\.html$/, "");
+    const meta = (k: string) => new RegExp(`<meta (?:property|name)="${k}" content="([^"]+)">`).exec(html)?.[1];
+    expect(html).toContain(`<link rel="canonical" href="${url}">`);
+    expect(html).toContain(`<link rel="icon" href="${path === "index.html" ? "" : "../../"}assets/icon.svg" type="image/svg+xml">`);
+    expect(meta("og:url")).toBe(url);
+    expect(meta("og:title")).toBe(/<title>(.*?)<\/title>/.exec(html)![1]);
+    expect(meta("og:description")).toBe(meta("description"));
+    expect(meta("og:type")).toBe(path === "index.html" ? "website" : "article");
+    expect(meta("og:image")).toBe(`${base}assets/share-home.png`);
+    expect(meta("og:image:alt")).toBeTruthy();
+    expect(meta("twitter:card")).toBe("summary_large_image");
   });
   it("links every story, and opens every app and its case study", () => {
     for (const p of pages.keys()) if (p !== "index.html") expect(home).toContain(`href="${p}"`);
