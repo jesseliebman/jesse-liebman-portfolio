@@ -81,4 +81,4 @@
 - "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
 - The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
-- Family Quest says how it is used at home. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 440.
+- Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455.

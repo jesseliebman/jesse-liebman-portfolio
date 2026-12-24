@@ -85,7 +85,7 @@ describe("homepage and work stories", () => {
   });
   it("tells the four-site story in the approved words, and credits the revenue to nobody", () => {
     const html = pages.get("stories/four-sites/index.html") ?? "", t = plain(html);
-    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "affiliate revenue finished up 530% on the year before.", "The next spring I hired five people, and all five were up and running in three months.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
+    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "affiliate revenue finished up 530% on the year before.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
     // The team was hired the spring after, so the figure comes first, once, and never as a multiple.
     expect(t.match(/530%/g)).toHaveLength(1);
     expect(t.indexOf("530%")).toBeLessThan(t.indexOf("I hired five people"));
@@ -102,7 +102,7 @@ describe("homepage and work stories", () => {
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
   });
   it("says how Family Quest is used at home, right under what it does", () => {
-    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. The song does the talking I don't ask my kids to get ready anymore. They hear the song and they start. They want to help, too. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works.");
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. The song does the talking I don't ask my kids to get ready anymore. They hear the song and they start. They want to help, too. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works. I chose what it does and how it looks, down to the colors. AI built the code.");
   });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
@@ -138,8 +138,9 @@ describe("homepage and work stories", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
     // It was 335. Five lines only made sense if you knew the story, and "they didn't need AI" got its own row.
     // Then it was 375. What the budget tool changed, and how Family Quest is used at home, are told in approved sentences.
+    // Then it was 440. The approved line on who chose what in Family Quest, and that AI built the code, is 15 more.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(440);
+    expect(words).toBeLessThanOrEqual(455);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
