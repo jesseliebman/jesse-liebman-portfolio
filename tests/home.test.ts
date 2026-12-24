@@ -11,7 +11,7 @@ const section = (id: string) => new RegExp(`<section[^>]* id="${id}".*?</section
 
 describe("homepage and work stories", () => {
   it("opens with the approved line", () => {
-    expect(plain(/<h1>(.*?)<\/h1>/s.exec(home)![1]!).trim()).toBe("I am a systems creator. Then I scale them.");
+    expect(plain(/<h1>(.*?)<\/h1>/s.exec(home)![1]!).trim()).toBe("I create systems. Then I scale them.");
   });
   it("leads from each story to the next, in the order the homepage shows them", () => {
     const order = ["best-ad", "no-onboarding", "five-emails", "no-ai"];
@@ -65,7 +65,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["About 2 minutes an ad, my estimate.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "I built it for about 20 partners.", "Then the team I built ran it without me."]) expect(t).toContain(s);
+    for (const s of ["About 2 minutes an ad, my estimate.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("says when the contact button opens LinkedIn", () => {
@@ -93,7 +93,7 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["about 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
+    for (const s of ["About 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
     for (const s of ["of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
     expect(all).toContain("It took me three months to piece it together.");
