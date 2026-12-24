@@ -16,13 +16,16 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 
 | Role | Size | Weight and width |
 |---|---|---|
-| Page headline | `clamp(37px, 5vw, 66px)`, line height 1.02 | 850, 88% |
-| Section headline | `clamp(30px, 3.6vw, 46px)`, line height 1.02 | 850, 88% |
-| Small headline | 22 to 25px, line height 1.2 | 800, 92% |
-| Lead paragraph | `clamp(19px, 1.7vw, 23px)`, line height 1.42 | 400 |
+| Page headline | `clamp(26px, 4vw, 44px)`, line height 1.2 | 600 |
+| Section headline | `clamp(26px, 3vw, 34px)`, line height 1.25 | 600 |
+| Small headline | 20 to 22px, line height 1.25 | 600 |
+| Lead paragraph | `clamp(18px, 1.6vw, 20px)`, line height 1.45 | 400 |
 | Body | 18px, line height 1.55 | 400 |
-| Notes, captions, labels | 16px. Never below 15px | 400 to 700 |
+| Notes, captions, labels | 16px. Never below 15px | 400 |
 
+- Nothing on this site is heavier than 600, and only headings use it. Heavy type in quantity gives people a headache. The apps still use the older, heavier type.
+- On a laptop, a heading or lead line fits on one line. A test holds this on the homepage.
+- Long text is dark on light. White text is for short labels.
 - Up to nine sizes on a page.
 - Lines of text stop at about 60 characters.
 - Sentence case. No all-caps labels.
@@ -50,7 +53,7 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 Rules for accents:
 
 - A product uses its own accent and nobody else's. A new product gets a new one.
-- The accent fills the opening screen or a result. It never colors body text.
+- On this site the accent colors buttons and marks, and a pale tint of it sits behind a result. It never colors body text.
 - Red is Atlas's color, so it never means "error" anywhere. Say what is wrong in words, with an icon.
 - Text needs 4.5:1. Yellow on red just clears it, so use it there at 24px and up. Yellow text on white is 1.5:1: never.
 
@@ -70,13 +73,15 @@ Every surface has the same ink header, in the same order:
 
 - A line near the top says the company is made up.
 - Every app links to its case study, and every case study links to its app. Nobody reaches a dead end.
+- A button has a box and a link has an underline. The menu is made of buttons.
+- A picture on a card has to be readable at the size it shows. If it isn't, write the result out.
 - A button says where it goes. If it opens an older version, it says that.
 
 ## 6. Interaction
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and 445 words. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 445 words, not counting the three app results. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.

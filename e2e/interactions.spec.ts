@@ -43,6 +43,17 @@ test.describe("the report card on the homepage", () => {
   });
 });
 
+test("on a laptop, no heading or lead line on the homepage breaks onto a second line", async ({ page }) => {
+  await page.setViewportSize({ width: 1362, height: 800 });
+  await open(page, "index.html");
+  const broken = await page.evaluate(() => [...document.querySelectorAll("h1 span, h2, h3, .sub, .rows p, .rules p, .points li")].filter((e) => {
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+  }).map((e) => e.textContent));
+  expect(broken).toEqual([]);
+});
+
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
 
 for (const path of caseStudies) {

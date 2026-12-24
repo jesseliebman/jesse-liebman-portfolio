@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { homePages } from "../src/home.ts";
 
@@ -35,21 +35,34 @@ describe("homepage and work stories", () => {
     for (const [id, label] of menu) if (id !== "family-quest") expect(section(id!)).toContain(`<h2>${label}</h2>`);
     expect(plain(/<p class="sub">(.*?)<\/p>/s.exec(section("family-quest"))![1]!)).toMatch(/^Family Quest /);
   });
-  it("asks a question QueryForge can answer, and shows a described result from each app", () => {
-    expect(section("work")).toContain("<h3>Which channels bring customers who stick around?</h3>");
-    expect(section("work")).not.toMatch(/worth paying|which ads/i);
-    for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) expect(section("work")).toMatch(new RegExp(`<img src="assets/card-${s}\\.webp" width="960" height="480" loading="lazy" alt="[^"]{40,}">`));
-    expect(plain(section("work"))).toContain("Real apps, made-up numbers.");
+  it("asks a question QueryForge can answer, and shows one real result from each app as text", () => {
+    const work = section("work"), t = plain(work);
+    expect(work).toContain("<h3>Which channels bring customers who stick around?</h3>");
+    expect(work).not.toMatch(/worth paying|which ads/i);
+    // A shrunk screenshot can't be read on a card, so there are none.
+    expect(work).not.toContain("<img");
+    for (const s of ["Players still playing after 90 days", "Nobody can see how much is left.", "Build the setup map.", "Fewer than 500 clicks is too small to test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
+    expect(t).toMatch(/TV Show\s+60%\s+Social Ads\s+34%/);
+    expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([6, 3]);
   });
-  it("loads the font early, and only pictures cut to the size of a card", () => {
+  it("loads the font early", () => {
     expect(home).toContain('<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');
-    const pictures = [...section("work").matchAll(/<img src="([^"]+)"/g)].map((m) => statSync(new URL(`../src/${m[1]}`, import.meta.url)).size);
-    expect(pictures).toHaveLength(3);
-    expect(pictures.reduce((a, b) => a + b)).toBeLessThan(150_000);
+  });
+  it("keeps heavy type off the page, so nothing is louder than a heading", () => {
+    for (const f of ["home/home.css", "style.css"]) {
+      const css = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").replace(/@font-face[^}]*}/, "");
+      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(600);
+    }
+  });
+  it("gives every rule under How I work a plain sentence that says where it came from", () => {
+    const rules = [...section("how").matchAll(/<li><h3>(.*?)<\/h3><p>(.*?)<\/p><\/li>/g)];
+    expect(rules).toHaveLength(4);
+    const learned = pages.get("stories/how-i-learned/index.html")!;
+    for (const [, rule] of rules) expect(plain(learned)).toContain(plain(rule!).replace(/\.$/, ""));
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "I built one set of numbers for four sites and about 20 partners. Then my team ran it without me."]) expect(t).toContain(s);
+    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "One set of numbers for four sites and about 20 partners", "I built it. Then my team ran it without me."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("says when the contact button opens LinkedIn", () => {
@@ -83,7 +96,8 @@ describe("homepage and work stories", () => {
     expect(all).toContain("It took me three months to piece it together.");
   });
   it("stays short: one idea a section, and the longer stories one press away", () => {
-    const words = plain(/<main.*<\/main>/s.exec(home)![0]).trim().split(" ").length;
+    // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
+    const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
     expect(words).toBeLessThanOrEqual(445);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
