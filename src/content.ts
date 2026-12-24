@@ -38,6 +38,8 @@ export interface CaseStudy {
   slug: string;
   title: string;
   headline: string;
+  /** The part of the headline that is knocked out in the project's colour. */
+  payoff: string;
   oneLiner: string;
   role: string;
   company: string;
@@ -152,6 +154,7 @@ export const site: Site = {
       slug: "queryforge",
       title: "QueryForge",
       headline: "Same question. Three answers. Nobody told you.",
+      payoff: "Nobody told you.",
       oneLiner: "Ask in plain words. Get an answer, or a straight no.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Moosetail Media, made up. A cartoon, a movie and a game about a space dog.",
@@ -163,7 +166,8 @@ export const site: Site = {
         soWhat: "Pay to bring in the wrong players and they're gone by Friday. So is the budget.",
       },
       story: [
-        "The first time I had SQL credentials, my very first query was SELECT *. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a LIMIT. The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
+        "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`.",
+        "> The computer was going to do exactly what I asked. It had no idea I was asking for the wrong thing.",
         "AI gives that same button to everybody in the company. Type a question, get a confident number, put it in the slide. QueryForge is my answer to what should happen between the question and the slide.",
       ],
       tryIt: {
@@ -213,6 +217,7 @@ export const site: Site = {
       slug: "productfoundry-ai",
       title: "ProductFoundry",
       headline: "Everybody knew why people quit. Nobody had checked.",
+      payoff: "Nobody had checked.",
       oneLiner: "Find the real problem before you pay to fix the wrong one.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Shelfmate, made up. A tool that helps small shops sell online.",
@@ -226,7 +231,8 @@ export const site: Site = {
       },
       story: [
         "I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
-        "So it's a fair question: when somebody quits, is it the product or the maze in front of it? You can't answer that from a conference room. You have to go look.",
+        "So it's a fair question: when somebody quits, is it the product or the maze in front of it?",
+        "> You can't answer that from a conference room. You have to go look.",
       ],
       tryIt: {
         title: "Why do people quit setup?",
@@ -275,6 +281,7 @@ export const site: Site = {
       slug: "capability-atlas",
       title: "Capability Atlas",
       headline: "The answer was in somebody's goodbye interview.",
+      payoff: "goodbye interview.",
       oneLiner: "Turn what a team knows into one page people can use.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Pillow Fort, made up. A site that reviews mattresses.",
@@ -288,7 +295,8 @@ export const site: Site = {
       },
       story: [
         "I ran the numbers for a group of mattress review sites. Writers, designers, search folks and the stores that paid us all had a piece of the same page. Each of them knew something the others needed.",
-        "That's most companies. What people know is there. It's in a chat thread, a ticket, and the head of somebody whose last day was Friday. Document first, gain the knowledge, then accelerate.",
+        "That's most companies. What people know is there. It's in a chat thread, a ticket, and the head of somebody whose last day was Friday.",
+        "> Document first, gain the knowledge, then accelerate.",
       ],
       tryIt: {
         title: "How many clicks does a fair test need?",

@@ -73,3 +73,12 @@ test("every address in the sitemap opens", async ({ page, baseURL }) => {
   expect(listed).toHaveLength(pages.length);
   for (const u of listed) expect((await page.request.get(u.replace(SITE_URL, baseURL!))).status(), u).toBe(200);
 });
+
+test("a changed style, script or picture gets a new address, so a browser never pairs a new page with old styles", async ({ page }) => {
+  for (const path of pages) {
+    await open(page, path);
+    const files = await page.evaluate(() => [...document.querySelectorAll("link[rel=stylesheet], script[src], img")].map((e) => e.getAttribute("href") ?? e.getAttribute("src")));
+    expect(files.length, path).toBeGreaterThan(0);
+    for (const f of files) expect(f, path).toMatch(/\?v=[0-9a-f]{10}$/);
+  }
+});

@@ -12,7 +12,11 @@ Recruiters and hiring managers, often on a phone, often with under a minute. Whe
 
 ## 2. Type
 
-One typeface, Overpass, bundled with each site under the SIL Open Font License. Nothing loads from another host.
+Two typefaces, bundled under the SIL Open Font License. Nothing loads from another host. Each has its own job:
+
+- **Overpass** is for headings, reading and buttons.
+- **Source Serif italic** is the voice: the line to remember in the accent, and quiet lines and labels in gray. Never a heading or a button.
+- **Knocked out**, white on the accent with square corners, is for the few words in a headline that carry the point. Once a page.
 
 | Role | Size | Weight and width |
 |---|---|---|
@@ -23,7 +27,7 @@ One typeface, Overpass, bundled with each site under the SIL Open Font License. 
 | Body | 18px, line height 1.55 | 400 |
 | Notes, captions, labels | 16px. Never below 15px | 400 |
 
-- Overpass has one width and looks a little lighter than it is. Headings are 650, and nothing else goes past 600. Only the homepage headline is 700, so it stays the strongest thing on the page.
+- Overpass has one width and looks a little lighter than it is. Headings are 650, and nothing else goes past 600. Page headlines and the big numbers are 700.
 - The font rule moves the letters down slightly (`ascent-override`), because Overpass sits high in a button. Safari ignores that, and the letters there sit about a pixel higher.
 - Heavy type in quantity gives people a headache. The apps follow the same rule.
 - Different kinds of line have to look different. A label is the accent, the line to remember is larger and in the accent, before is gray and after is solid accent, and the lesson sits on pale yellow (`#fff3c4`).
