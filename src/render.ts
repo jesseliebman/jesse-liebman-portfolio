@@ -31,6 +31,10 @@ const out = (url: string, label: string, cls = "") => {
   return u ? `<a${cls && ` class="${cls}"`} href="${esc(u)}" rel="noopener noreferrer">${esc(label)}</a>` : "";
 };
 const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+/** A story paragraph that starts with "> " is the line to remember, and `backticks` are code. */
+const told = (items: string[]) => items.map((p) => { const pull = p.startsWith("> "); return `<p${pull ? ' class="pull"' : ""}>${esc(pull ? p.slice(2) : p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`; }).join("");
+/** The last sentence or words of a headline are knocked out of a block of the project's colour. */
+const knockout = (cs: CaseStudy) => esc(cs.headline).replace(esc(cs.payoff), (s) => `<mark>${s}</mark>`);
 const paras = (items: string[]) => items.map((p) => `<p>${esc(p)}</p>`).join("");
 
 /** Where the site is served. Share tags need whole addresses. */
@@ -135,12 +139,12 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const body = `<article class="case" style="--accent:${esc(project?.accent ?? "#0a47ad")}">
 <div class="case-top"><div class="wrap">
 <p class="name">${esc(cs.title)}</p>
-<h1>${esc(cs.headline)}</h1>
+<h1>${knockout(cs)}</h1>
 <p class="lede">${esc(cs.oneLiner)}</p>
 <p class="actions">${demo}${repo}</p>
 </div></div>
 ${section("short", "The short version", `<div class="brief"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div class="did"><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
-${fold("story", "Where this comes from", `<div class="story">${paras(cs.story)}</div>`, "bone")}
+${fold("story", "Where this comes from", `<div class="story">${told(cs.story)}</div>`, "bone")}
 ${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><p class="made-up">The company and everything in it are made up.</p><details class="look"><summary>See what the app looks like</summary><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure></details>`)}
 ${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><dl class="trade"><div><dt>Instead of</dt><dd>${esc(c.passed)}</dd></div><div><dt>What it cost</dt><dd>${esc(c.cost)}</dd></div></dl></li>`).join("")}</ul>`, "bone")}
 ${fold("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><div><b>First</b><h3>${esc(l.before)}</h3></div><div class="now"><b>What happened</b><p>${esc(l.after)}</p></div></li>`).join("")}</ol>`)}

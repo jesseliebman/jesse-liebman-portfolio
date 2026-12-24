@@ -68,4 +68,4 @@ All links are relative, so it works at a project-site path such as `/jesse-liebm
 ## Copyright
 © 2026 Jesse Liebman. All rights reserved. This is a portfolio project, not open source: you're welcome to try the demo and read the code, but not to reuse it. See [LICENSE](LICENSE).
 
-The Overpass font has [its own license](src/assets/OVERPASS-LICENSE.txt).
+The [Overpass](src/assets/OVERPASS-LICENSE.txt) and [Source Serif](src/assets/SOURCE-SERIF-LICENSE.txt) fonts keep their own licenses.

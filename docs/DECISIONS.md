@@ -59,4 +59,11 @@
 ## ADR-012: All rights reserved, not open source
 - The apps and this site are here to show the work, not to be reused. No open-source license is offered in any of the four repositories.
 - `LICENSE` says so, and `package.json` says `UNLICENSED`, npm's word for no license granted.
-- The Overpass font and the npm libraries keep their own licenses.
+- The Overpass and Source Serif fonts and the npm libraries keep their own licenses.
+
+## Type with three jobs, a walkthrough, and fresh files
+
+- Overpass is for reading and pressing. Source Serif italic is for quiet lines and the line to remember. White on the project's colour marks the words in a headline that carry the point. One font for everything read as flat.
+- Every style, script and picture has a stamp of its contents in its address. GitHub Pages lets a browser keep a file for ten minutes, so a new page could be shown with old styles. A test holds this.
+- Family Quest runs inside a page here, with a walkthrough beside it. It is the only thing on the site from another host, and nothing is asked of that host until the visitor presses "Start the demo". A test holds that too. Without scripts, the button opens the demo at its own address.
+- Each app ends with the other two apps, by the question each one answers, and a way back to this site.

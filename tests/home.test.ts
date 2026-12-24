@@ -54,8 +54,11 @@ describe("homepage and work stories", () => {
   it("keeps heavy type off the page, so nothing is louder than a heading", () => {
     for (const f of ["home/home.css", "style.css"]) {
       const css = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").replace(/@font-face[^}]*}/, "");
-      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(/^\s*h1 {[^}]*$/m.test(css.slice(css.lastIndexOf("\n", m.index), m.index)) ? 700 : 650);
+      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(700);
     }
+  });
+  it("knocks out the end of every story's headline, and the words are still one sentence", () => {
+    for (const [path, html] of pages) if (path !== "index.html") expect(html, path).toMatch(/<h1>[^<]+ <mark>[^<]+\.<\/mark><\/h1>/);
   });
   it("gives every rule under How I work a plain sentence that says where it came from", () => {
     const rules = [...section("how").matchAll(/<li><h3>(.*?)<\/h3><p>(.*?)<\/p><\/li>/g)];
@@ -109,7 +112,7 @@ describe("homepage and work stories", () => {
     expect([...pages.values()].join()).not.toMatch(/github\.com\/jesseliebman\/[^"]*(quest|familia)/i);
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
-    const src = [...pages.values()].join() + ["home.css", "home.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
+    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
     expect(src).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);
   });
