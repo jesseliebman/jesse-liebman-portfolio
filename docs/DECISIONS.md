@@ -75,3 +75,10 @@
 - Each case study says near the top what I chose, what AI drafted, and that the app is rule-based. It used to be inside a closed section.
 - The QueryForge study used to stop at "Now the ads win." The app goes on to say that a Season Pass is paid up front, so paying isn't the same as playing. The page now does too, and the live-app test checks all three results.
 - On a phone the menu is one row of four, two short lines each. It took 169px and now takes less than 110, with every link still showing.
+
+## Two stories told on the homepage, and one on its own page
+
+- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
+- Its picture is a drawing with no values in it, and says so.
+- The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
+- Family Quest says how it is used at home. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 440.

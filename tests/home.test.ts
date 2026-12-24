@@ -14,7 +14,7 @@ describe("homepage and work stories", () => {
     expect(plain(/<h1>(.*?)<\/h1>/s.exec(home)![1]!).trim()).toBe("I create systems. Then I scale them.");
   });
   it("leads from each story to the next, in the order the homepage shows them", () => {
-    const order = ["best-ad", "no-onboarding", "five-emails", "no-ai"];
+    const order = ["four-sites", "best-ad", "no-onboarding", "five-emails", "no-ai"];
     const at = order.map((s) => home.indexOf(`href="stories/${s}/index.html"`));
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     order.slice(1).forEach((next, i) => {
@@ -25,7 +25,7 @@ describe("homepage and work stories", () => {
   });
   it("lists only systems that were built under Systems I scaled, and the interview under How I work", () => {
     const under = (id: string) => [...section(id).matchAll(/href="stories\/([^/]+)\//g)].map((m) => m[1]);
-    expect(under("stories")).toEqual(["best-ad", "no-onboarding", "five-emails"]);
+    expect(under("stories")).toEqual(["four-sites", "best-ad", "no-onboarding", "five-emails"]);
     expect(under("how")).toEqual(["no-ai", "how-i-learned"]);
     for (const id of ["stories", "how"]) for (const s of under(id)) expect(pages.get(`stories/${s}/index.html`), s).toMatch(new RegExp(`<nav[^>]*><a href="\\.\\./\\.\\./index\\.html#${id}">`));
   });
@@ -83,6 +83,27 @@ describe("homepage and work stories", () => {
     expect(plain(row)).toMatch(/Fintech company.*\bAI\b/);
     expect(section("stories")).not.toContain("no-ai");
   });
+  it("tells the four-site story in the approved words, and credits the revenue to nobody", () => {
+    const html = pages.get("stories/four-sites/index.html") ?? "", t = plain(html);
+    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "affiliate revenue finished up 530% on the year before.", "The next spring I hired five people, and all five were up and running in three months.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
+    // The team was hired the spring after, so the figure comes first, once, and never as a multiple.
+    expect(t.match(/530%/g)).toHaveLength(1);
+    expect(t.indexOf("530%")).toBeLessThan(t.indexOf("I hired five people"));
+    expect(t).not.toMatch(/\d(\.\d)?x\b|times (more|as)|\bCEO\b|\bVP\b/i);
+    // The picture has the same partners on both sides, and no values.
+    const [before, after] = [...html.matchAll(/<svg.*?<\/svg>/gs)].map((m) => m[0]);
+    for (const side of [before, after]) expect(side?.match(/<circle/g)).toHaveLength(20);
+    expect(before!.match(/>\?</g)).toHaveLength(20);
+    expect(after).not.toMatch(/<text/);
+  });
+  it("says what the ad budget tool changed, without claiming its product decisions", () => {
+    const row = plain(/<li><p class="where">A much bigger company.*?<\/li>/s.exec(section("stories"))![0]);
+    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used every Monday, then checked every quarter.");
+    expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
+  });
+  it("says how Family Quest is used at home, right under what it does", () => {
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. The song does the talking I don't ask my kids to get ready anymore. They hear the song and they start. They want to help, too. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works.");
+  });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
     expect(home).not.toMatch(/mailto:|tel:|<form/);
@@ -116,8 +137,9 @@ describe("homepage and work stories", () => {
   it("stays short: one idea a section, and the longer stories one press away", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
     // It was 335. Five lines only made sense if you knew the story, and "they didn't need AI" got its own row.
+    // Then it was 375. What the budget tool changed, and how Family Quest is used at home, are told in approved sentences.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(375);
+    expect(words).toBeLessThanOrEqual(440);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
