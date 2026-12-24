@@ -1,13 +1,13 @@
 /* The family look. Every app shares the typeface, ink, bone and yellow, and keeps one colour of its own. */
-@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Overpass; src: url(overpass.woff2) format("woff2"); font-weight: 100 900; font-display: swap; ascent-override: 97.5%; descent-override: 29%; }
 :root { --ink: #141311; --bone: #f4f3ee; --sun: #ffcf1a; --soft: #55524a; --line: #dedbd1; --qf: #0a47ad; --pf: #12382b; --ca: #a82e18; --fq: #40267a; }
 * { box-sizing: border-box; min-width: 0; } [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.55 Archivo, Arial, sans-serif; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.55 Overpass, Arial, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } a { color: inherit; } button { font: inherit; cursor: pointer; }
 /* Calm on purpose: one medium weight for headings, everything else regular. Heavy type is hard to read in quantity. */
-h1, h2, h3, .big { font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
-h1 { font-size: clamp(26px, 4vw, 44px); line-height: 1.2; } h1 span { display: block; } h2 { font-size: clamp(26px, 3vw, 34px); } h3 { font-size: 20px; }
+h1, h2, h3, .big { font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(30px, 4.6vw, 54px); font-weight: 700; line-height: 1.15; } h1 span { display: block; } h2 { font-size: clamp(26px, 3vw, 34px); } h3 { font-size: 20px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; } main:focus { outline: none; } .top :focus-visible { outline-color: var(--sun); }
 .skip { position: absolute; left: 12px; top: -80px; background: var(--sun); color: var(--ink); padding: 10px 16px; z-index: 9; } .skip:focus { top: 8px; }
 .in { max-width: 1160px; margin: 0 auto; padding-inline: max(4vw, 18px); } section > .in { padding-block: clamp(40px, 5.6vw, 76px); }
@@ -51,13 +51,13 @@ footer { background: var(--bone); border-top: 1px solid var(--line); } footer .i
 
 /* a story page: its own colour, and each kind of line looks like what it is (the line to remember, before and after, the lesson) */
 .story.fq { background: none; --tint: #f1edf8; } .story .open { background: var(--tint); } .story.fq .in { display: block; } .in.read { max-width: 780px; } .open > .in.read { padding-block: clamp(26px, 4vw, 48px); } .open + section > .in.read { padding-top: clamp(20px, 3vw, 34px); }
-.read h1 { font-size: clamp(25px, 3vw, 34px); text-wrap: balance; } .read p { margin-top: 14px; } .read .point { font-size: clamp(18px, 2vw, 21px); line-height: 1.4; color: var(--own); margin-top: 10px; }
+.read h1 { font-weight: 650; font-size: clamp(25px, 3vw, 34px); text-wrap: balance; } .read p { margin-top: 14px; } .read .point { font-size: clamp(18px, 2vw, 21px); line-height: 1.4; color: var(--own); margin-top: 10px; }
 .read .h { font-size: 22px; margin-top: 34px; } .read .h + p { margin-top: 6px; } .read .say { font-size: clamp(20px, 2.4vw, 25px); font-weight: 500; line-height: 1.3; color: var(--own); margin-block: 20px; text-wrap: balance; } .read .acts { margin-top: 28px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; } .two > div { background: var(--bone); border-radius: 8px; padding: 18px 20px; } .two > .now { background: var(--own); color: #fff; } .two i { display: block; font-style: normal; font-size: 16px; } .two b { display: block; font-size: clamp(23px, 3vw, 30px); font-weight: 600; line-height: 1.25; margin-top: 2px; } .two > div:not(.now) { color: var(--soft); } .two p { font-size: 17px; line-height: 1.4; }
 .chain { margin-top: 10px; display: grid; gap: 22px; } .chain li { position: relative; background: #fff; color: var(--ink); border-radius: 6px; padding: 8px 12px; font-size: 17px; line-height: 1.3; } .chain li + li::before { content: "\2193"; position: absolute; left: 12px; top: -23px; color: var(--soft); }
 .steps { counter-reset: s; margin-top: 14px; display: grid; gap: 8px; } .steps li, .rulecards li { counter-increment: s; position: relative; padding-left: 42px; } .steps li::before, .rulecards li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--own); color: #fff; font-size: 16px; line-height: 28px; text-align: center; }
 .kinds { margin-top: 16px; display: grid; gap: 8px; } .kinds li { background: var(--tint); border-radius: 6px; padding: 12px 16px; line-height: 1.4; } .kinds b { display: block; font-weight: 500; color: var(--own); }
-.rulecards { counter-reset: s; display: grid; gap: 26px; } .rulecards h2 { font-size: 21px; line-height: 28px; color: var(--own); } .rulecards p { margin-top: 4px; }
+.rulecards { counter-reset: s; display: grid; gap: 26px; } .rulecards h2 { font-size: 21px; letter-spacing: -.02em; line-height: 28px; color: var(--own); } .rulecards p { margin-top: 4px; }
 .learn { background: #fff3c4; border-radius: 8px; padding: 20px 22px; margin-top: 34px; } .learn h2 { font-size: 21px; } .learn p { margin-top: 6px; } .learn .say { color: var(--ink); margin-block: 12px 0; } .story .btn { line-height: 1.3; text-wrap: balance; }
 
 @media (max-width: 1000px) { .hero .in, .apps li, .two { grid-template-columns: minmax(0, 1fr); } .rows li { grid-template-columns: minmax(0, 1fr); } .rows .more { justify-self: start; } }
@@ -65,6 +65,6 @@ footer { background: var(--bone); border-top: 1px solid var(--line); } footer .i
 /* a phone: the menu is four even buttons, and the squares sit beside the number */
 @media (max-width: 480px) { body, .sub { font-size: 17px; } h2 { font-size: 24px; } h3, .apps h3 { font-size: 19px; } .ai span { display: block; } .shows:not(dl) { padding: 16px; } .shows:is(dl) > div { padding: 12px 16px; } .apps { margin-top: 20px; } .apps li { gap: 18px; padding: 18px; } .apps .acts { margin-top: 14px; gap: 2px 20px; } .rows li { padding: 14px 0; } nav[aria-label="On this page"] { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; } nav a { padding: 6px 8px; } .top .in { gap: 4px; } .hero .in { padding-block: 20px 28px; gap: 22px; } .who { margin-top: 10px; } .hero .acts { margin-top: 16px; } .report { padding: 16px; } .report-h { margin-bottom: 10px; }
  .report .btn { margin-top: 8px; }
-  .days { float: right; width: 27vw; max-width: 126px; gap: 3px; margin-left: 12px; } .result { margin-top: 0; min-height: 92px; } .result .big { font-size: clamp(20px, 6.2vw, 26px); } .result p:not(.big) { clear: both; padding-top: 6px; } .rules li { padding-left: 42px; }
+  .rulecards h2 { font-size: 20px; } .days { float: right; width: 27vw; max-width: 126px; gap: 3px; margin-left: 12px; } .result { margin-top: 0; min-height: 92px; } .result .big { font-size: clamp(20px, 6.2vw, 26px); } .result p:not(.big) { clear: both; padding-top: 6px; } .rules li { padding-left: 42px; }
   .bar { grid-template-columns: 1fr auto; gap: 6px 12px; } .bar b { grid-area: 1 / 2; } .ten { grid-column: 1 / 3; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

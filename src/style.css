@@ -1,11 +1,11 @@
-/* The family look, shared with the three apps: Archivo, ink, bone and yellow. Each project keeps one colour of its own. */
-@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+/* The family look, shared with the three apps: Overpass, ink, bone and yellow. Each project keeps one colour of its own. */
+@font-face { font-family: Overpass; src: url(overpass.woff2) format("woff2"); font-weight: 100 900; font-display: swap; ascent-override: 97.5%; descent-override: 29%; }
 :root { --ink: #141311; --bone: #f4f3ee; --sun: #ffcf1a; --muted: #55524a; --line: #dedbd1; --accent: #0a47ad; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.55 Archivo, Arial, sans-serif; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.55 Overpass, Arial, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } p + p { margin-top: 12px; }
-h1, h2 { font-weight: 600; letter-spacing: -.01em; line-height: 1.22; text-wrap: balance; }
-h1 { font-size: clamp(28px, 4vw, 44px); max-width: 26ch; } h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 26px; } h3 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
+h1, h2 { font-weight: 650; letter-spacing: -.01em; line-height: 1.22; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 44px); max-width: 26ch; } h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 26px; } h3 { font-size: 22px; font-weight: 650; line-height: 1.2; margin-bottom: 6px; }
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; } .top :focus-visible, .hero :focus-visible { outline-color: var(--sun); }
 .wrap { max-width: 1160px; margin: 0 auto; padding-inline: max(4vw, 18px); } section.wrap, section > .wrap { padding-block: clamp(44px, 5.6vw, 80px); }
@@ -41,7 +41,7 @@ nav { display: flex; flex-wrap: wrap; gap: 10px; } nav a { display: inline-flex;
 .fold summary::-webkit-details-marker, .look summary::-webkit-details-marker { display: none; } .fold summary::after, .look summary::after { content: "+"; font-weight: 600; font-size: 28px; line-height: 1; } .fold [open] > summary::after, .look[open] summary::after { content: "\2212"; }
 figure { margin-top: 14px; } figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; } figcaption { font-size: 16px; color: var(--muted); margin-top: 10px; }
 .calls, .learned { list-style: none; padding: 0; } .calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; } .calls li, .learned li { margin: 0; } .calls li { background: #fff; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; } .calls h3 { font-size: 22px; color: var(--accent); }
-.trade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: auto; padding-top: 16px; line-height: 1.35; } .trade dt, .learned b { font-size: 16px; font-weight: 400; color: var(--muted); } .trade div + div { border-left: 1px solid var(--line); padding-left: 16px; } .calls p { margin-bottom: 0; }
+.trade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; letter-spacing: -.01em; margin-top: auto; padding-top: 16px; line-height: 1.35; } .trade dt, .learned b { font-size: 16px; font-weight: 400; color: var(--muted); } .trade div + div { border-left: 1px solid var(--line); padding-left: 14px; } .calls p { margin-bottom: 0; }
 .learned { display: grid; gap: 14px; } .learned li { display: grid; grid-template-columns: 1fr 1.5fr; border-radius: 8px; overflow: hidden; } .learned li > div { background: var(--bone); padding: 18px 22px; } .learned li > .now { background: color-mix(in srgb, var(--accent) 9%, #fff); } .learned h3 { font-size: 21px; margin: 2px 0 0; } .learned b { display: block; } .learned .now b { color: var(--accent); }
 .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px 56px; margin-top: 30px; } .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 44px; margin-top: 40px; padding-top: 26px; border-top: 2px solid var(--ink); } .meta dt { font-weight: 600; }
 

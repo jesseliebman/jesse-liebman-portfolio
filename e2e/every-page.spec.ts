@@ -10,7 +10,7 @@ test("there are pages to test", () => {
 
 for (const path of pages) {
   test.describe(path, () => {
-    for (const width of [320, 345, 820, 1440]) {
+    for (const width of [320, 345, 375, 820, 1280, 1440]) {
       test(`no sideways scroll at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 740 });
         await open(page, path);

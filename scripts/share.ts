@@ -11,7 +11,7 @@ import { homePages } from "../src/home.ts";
 import { esc } from "../src/render.ts";
 
 const assets = new URL("../src/assets/", import.meta.url);
-const font = readFileSync(new URL("archivo.woff2", assets)).toString("base64");
+const font = readFileSync(new URL("overpass.woff2", assets)).toString("base64");
 const homeHeadline = /<h1[^>]*>(.*?)<\/h1>/s.exec(homePages().get("index.html")!)![1]!;
 
 interface Card { file: string; color: string; name: string; headline: string; foot: string }
@@ -28,11 +28,11 @@ const cards: Card[] = [
 ];
 
 const html = (c: Card) => `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: Archivo; src: url(data:font/woff2;base64,${font}) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: Overpass; src: url(data:font/woff2;base64,${font}) format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; padding: 64px 72px; background: ${c.color}; color: #fff; font: 600 32px/1.3 Archivo; display: flex; flex-direction: column; justify-content: space-between; }
+body { width: 1200px; height: 630px; padding: 64px 72px; background: ${c.color}; color: #fff; font: 600 32px/1.3 Overpass; display: flex; flex-direction: column; justify-content: space-between; }
 .name { font-weight: 600; font-size: 44px; } .name::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .4em; background: #ffcf1a; }
-h1 { font-weight: 600; font-size: 96px; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; } h1 span { display: block; }
+h1 { font-weight: 700; font-size: 96px; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; } h1 span { display: block; }
 </style><p class="name">${esc(c.name)}</p><h1>${c.headline}</h1><p>${esc(c.foot)}</p>`;
 
 const browser = await chromium.launch();

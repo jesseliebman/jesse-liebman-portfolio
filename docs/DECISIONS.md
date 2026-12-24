@@ -31,7 +31,7 @@
 - Every study now has the same order: the short version with its so-what, where it comes from, one thing to press, the calls I made and what they cost, what I got wrong first, where AI stopped, how it was tested with its gaps, what's next. Test counts are still there, near the end.
 - The thing to press uses native `details` elements that share a name. The site still ships no JavaScript.
 - ProductFoundry and Capability Atlas are told as a first version and a new design, because only the first versions are live. Each page says so, and its demo button says "Open the first version". Change both lines when the new designs ship.
-- The whole site takes the family look, with Archivo bundled under the SIL Open Font License. This replaces ADR-006's system fonts. No request leaves the site.
+- The whole site takes the family look, with Overpass bundled under the SIL Open Font License. This replaces ADR-006's system fonts. No request leaves the site.
 
 ## ADR-008: The homepage and work stories are written by hand
 - `src/home/` holds them as plain HTML, and the build puts them in place of the generated homepage. Rejected: fitting them into the generator, which would have needed a template used once. Case studies are still generated. Cost: two stylesheets.
@@ -59,4 +59,4 @@
 ## ADR-012: All rights reserved, not open source
 - The apps and this site are here to show the work, not to be reused. No open-source license is offered in any of the four repositories.
 - `LICENSE` says so, and `package.json` says `UNLICENSED`, npm's word for no license granted.
-- The Archivo font and the npm libraries keep their own licenses.
+- The Overpass font and the npm libraries keep their own licenses.

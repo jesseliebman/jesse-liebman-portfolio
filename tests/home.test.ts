@@ -49,12 +49,12 @@ describe("homepage and work stories", () => {
     for (const [name, html] of homePages()) for (const m of html.matchAll(/(\S+) technical product manager/gi)) expect(m[1]!.replace(/^.*[">]/, ""), name).toBe("Sr.");
   });
   it("loads the font early", () => {
-    expect(home).toContain('<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');
+    expect(home).toContain('<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>');
   });
   it("keeps heavy type off the page, so nothing is louder than a heading", () => {
     for (const f of ["home/home.css", "style.css"]) {
       const css = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").replace(/@font-face[^}]*}/, "");
-      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(600);
+      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(/^\s*h1 {[^}]*$/m.test(css.slice(css.lastIndexOf("\n", m.index), m.index)) ? 700 : 650);
     }
   });
   it("gives every rule under How I work a plain sentence that says where it came from", () => {

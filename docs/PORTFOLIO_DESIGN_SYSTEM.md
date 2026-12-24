@@ -12,7 +12,7 @@ Recruiters and hiring managers, often on a phone, often with under a minute. Whe
 
 ## 2. Type
 
-One typeface, Archivo, bundled with each site under the SIL Open Font License. Nothing loads from another host.
+One typeface, Overpass, bundled with each site under the SIL Open Font License. Nothing loads from another host.
 
 | Role | Size | Weight and width |
 |---|---|---|
@@ -23,7 +23,9 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 | Body | 18px, line height 1.55 | 400 |
 | Notes, captions, labels | 16px. Never below 15px | 400 |
 
-- Nothing on this site is heavier than 600, and only headings use it. Heavy type in quantity gives people a headache. The apps follow the same rule.
+- Overpass has one width and looks a little lighter than it is. Headings are 650, and nothing else goes past 600. Only the homepage headline is 700, so it stays the strongest thing on the page.
+- The font rule moves the letters down slightly (`ascent-override`), because Overpass sits high in a button. Safari ignores that, and the letters there sit about a pixel higher.
+- Heavy type in quantity gives people a headache. The apps follow the same rule.
 - Different kinds of line have to look different. A label is the accent, the line to remember is larger and in the accent, before is gray and after is solid accent, and the lesson sits on pale yellow (`#fff3c4`).
 - Bright yellow is for one button or a small mark, never a whole section.
 - In the apps, a good choice and a weak one never look or read alike: a check on green, a cross on red, a dash on pale yellow, always with a word.
