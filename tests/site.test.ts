@@ -229,6 +229,6 @@ describe("content honesty and safety", () => {
     expect(site.pillars).toHaveLength(3);
     for (const p of site.pillars) expect(home).toContain(p.title);
     expect(home).toContain("Technical Product Leader | AI Product Development | Decision Systems");
-    expect(home).toContain("Senior Technical Product Manager and AI Product Manager");
+    expect(home).toContain("Sr. Technical Product Manager");
   });
 });

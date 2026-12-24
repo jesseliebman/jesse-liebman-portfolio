@@ -16,7 +16,7 @@ const homeHeadline = /<h1[^>]*>(.*?)<\/h1>/s.exec(homePages().get("index.html")!
 
 interface Card { file: string; color: string; name: string; headline: string; foot: string }
 const cards: Card[] = [
-  { file: "share-home.png", color: "#141311", name: "Jesse Liebman", headline: homeHeadline, foot: "Technical Product Manager" },
+  { file: "share-home.png", color: "#141311", name: "Jesse Liebman", headline: homeHeadline, foot: "Sr. Technical Product Manager" },
   ...site.caseStudies.map((cs) => ({
     file: `share-${cs.slug}.png`,
     color: site.projects.find((p) => p.slug === cs.slug)!.accent,
