@@ -37,7 +37,7 @@ describe("homepage and work stories", () => {
   });
   it("asks a question QueryForge can answer, and shows one real result from each app as text", () => {
     const work = section("work"), t = plain(work);
-    expect(work).toContain("<h3>Which customers stick around?</h3>");
+    expect(work).toContain("<h3>Which channels bring customers who stick around?</h3>");
     expect(work).not.toMatch(/worth paying|which ads/i);
     // A shrunk screenshot can't be read on a card, so there are none.
     expect(work).not.toContain("<img");

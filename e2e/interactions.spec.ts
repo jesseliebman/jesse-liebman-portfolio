@@ -46,11 +46,12 @@ test.describe("the report card on the homepage", () => {
 for (const width of [390, 1362]) test(`no line on the homepage breaks onto a second line at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await open(page, "index.html");
-  const broken = await page.evaluate(() => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
+  // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and nothing else does.
+  const broken = await page.evaluate((phone) => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
     const r = document.createRange();
     r.selectNodeContents(e);
-    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
-  }).map((e) => e.textContent));
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (phone && e.matches(".qf h3") ? 2 : 1);
+  }).map((e) => e.textContent), width === 390);
   expect(broken).toEqual([]);
 });
 
