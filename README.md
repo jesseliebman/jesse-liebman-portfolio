@@ -37,6 +37,8 @@ In `src/content.ts`:
 
 **Share pictures:** `src/assets/share-*.png` use the headlines on the site. After a headline changes, run `npm run share`, look at the four pictures, and commit them.
 
+**Card pictures:** `src/assets/card-*.webp` are cut from the full app pictures. After an app picture changes, run `npm run cards`, look at the three files, and commit them.
+
 **Sitemap:** the build writes `sitemap.xml` from the pages it made. A new page is added by itself.
 
 ## Layout
@@ -46,7 +48,7 @@ src/content.ts   typed content for the case studies
 src/render.ts    pure functions: content -> HTML pages (escapes everything)
 src/style.css    styles (copied to dist/assets)
 src/assets/      pictures, the icon and the font
-scripts/         build.ts (writes dist/), serve.ts (local preview), sitemap.ts, share.ts (draws the share pictures)
+scripts/         build.ts (writes dist/), serve.ts (local preview), sitemap.ts, share.ts (draws the share pictures), cards.ts (cuts the card pictures)
 tests/           Vitest suite
 e2e/             Playwright suite: sideways scroll, axe, internal links, and the things a visitor can press, on every built page
 docs/            BACKLOG, PORTFOLIO_DESIGN_SYSTEM, MASTER_SPEC, IMPLEMENTATION_PLAN, CASE_STUDY_TEMPLATE, ARCHITECTURE, DECISIONS
@@ -68,6 +70,6 @@ All links are relative, so it works at a project-site path such as `/jesse-liebm
 ## License
 The code is under the [MIT License](LICENSE). The license covers the code only.
 
-The stories, case studies, pictures and career text are © 2026 Jesse Liebman, all rights reserved. That includes the text inside `src/home/` and `src/content.ts`, and the pictures in `src/assets/`.
+The stories, case studies, pictures and career text are © 2026 Jesse Liebman, all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says which is which, including in files that hold both.
 
 The Archivo font has [its own license](src/assets/ARCHIVO-LICENSE.txt).

@@ -11,13 +11,14 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
     "test": "vitest run",
     "e2e": "playwright test",
-    "share": "node scripts/share.ts"
+    "share": "node scripts/share.ts",
+    "cards": "node scripts/cards.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^24.0.0",
     "typescript": "^5.6.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }

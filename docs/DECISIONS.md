@@ -58,4 +58,4 @@
 
 ## ADR-012: MIT for the code, all rights reserved for the rest
 - Anybody can reuse the generator, the tests and the styles.
-- The stories, case studies, pictures and career text are one person's history, so the license doesn't cover them. The README says so, and `LICENSE` holds only the standard text so tools can recognize it.
+- The stories, case studies, pictures and career text are one person's history, so the license doesn't cover them. The README and `LICENSE-CONTENT.md` say so, and `LICENSE` holds only the standard text so tools can recognize it.

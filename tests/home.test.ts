@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { homePages } from "../src/home.ts";
 
@@ -38,8 +38,14 @@ describe("homepage and work stories", () => {
   it("asks a question QueryForge can answer, and shows a described result from each app", () => {
     expect(section("work")).toContain("<h3>Which channels bring customers who stick around?</h3>");
     expect(section("work")).not.toMatch(/worth paying|which ads/i);
-    for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) expect(section("work")).toMatch(new RegExp(`<img src="assets/${s}\\.jpg" width="1800" height="1125" loading="lazy" alt="[^"]{40,}">`));
+    for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) expect(section("work")).toMatch(new RegExp(`<img src="assets/card-${s}\\.webp" width="960" height="480" loading="lazy" alt="[^"]{40,}">`));
     expect(plain(section("work"))).toContain("Real apps, made-up numbers.");
+  });
+  it("loads the font early, and only pictures cut to the size of a card", () => {
+    expect(home).toContain('<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');
+    const pictures = [...section("work").matchAll(/<img src="([^"]+)"/g)].map((m) => statSync(new URL(`../src/${m[1]}`, import.meta.url)).size);
+    expect(pictures).toHaveLength(3);
+    expect(pictures.reduce((a, b) => a + b)).toBeLessThan(150_000);
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
