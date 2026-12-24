@@ -89,3 +89,14 @@ for (const path of caseStudies) {
     });
   });
 }
+
+for (const width of [320, 345, 390, 430]) {
+  test(`the title, the opening lines and the first system each fit one line at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("index.html");
+    const wrapped = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".who, .result .big")]
+      .filter((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1; })
+      .map((e) => e.innerText));
+    expect(wrapped).toEqual([]);
+  });
+}

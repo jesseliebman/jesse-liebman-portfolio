@@ -81,7 +81,7 @@ Every surface has the same ink header, in the same order:
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and 325 words, not counting the three app results. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 335 words, not counting the three app results. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.
