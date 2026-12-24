@@ -113,7 +113,8 @@ describe("homepage and work stories", () => {
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
     const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
-    expect(src).not.toMatch(/noindex|preview|data-open|base64/i);
+    // "Stop preview" is a button in the Family Quest demo.
+    expect(src.replaceAll("<b>Stop preview</b>", "")).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);
   });
 });
