@@ -139,7 +139,7 @@ for (const width of [320, 390, 1280])
   test(`the Family Quest walkthrough goes one step at a time, and asks nothing of the demo until it's started, at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     const asked: string[] = [];
-    await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1>" }); });
+    await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1><div style='height: 3000px'></div>" }); });
     await page.goto("stories/family-quest/index.html");
     expect(asked).toEqual([]);
     const start = page.getByRole("link", { name: "Start the demo" });
@@ -162,8 +162,14 @@ for (const width of [320, 390, 1280])
       expect(Math.abs(count.y + count.height / 2 - close.y - close.height / 2)).toBeLessThan(6);
       await expect.poll(at).toBe(screen);
     }
+    // A screen starts at its top, however far down somebody was on the one before.
+    const down = () => page.frames()[1]!.evaluate(() => scrollY);
+    await page.frames()[1]!.evaluate(() => scrollTo(0, 900));
+    expect(await down()).toBe(900);
     await page.getByRole("button", { name: "Back" }).click();
     await expect.poll(at).toBe("calm");
+    await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
+    expect(await down()).toBe(0);
     await page.getByRole("button", { name: "Next step" }).click();
     await expect(page.getByRole("button", { name: "Next step" })).toBeHidden();
     await expect(page.getByRole("link", { name: "See the three apps I built" })).toBeInViewport({ ratio: 1 });

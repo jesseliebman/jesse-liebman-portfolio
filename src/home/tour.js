@@ -1,7 +1,7 @@
 // Without this script the page lists every step, and the button opens the demo at its own address.
 const $ = (id) => document.getElementById(id);
 const start = $("start"), demo = $("demo");
-let steps = [], frame, at = 0;
+let steps = [], at = 0;
 const show = (to) => {
   at = to;
   steps.forEach((s, i) => { s.hidden = i !== at; });
@@ -9,8 +9,15 @@ const show = (to) => {
   $("tour-back").hidden = at === 0;
   $("tour-next").hidden = at === steps.length - 1;
   $("tour-end").hidden = !$("tour-next").hidden;
-  // Each step opens its own screen, so nobody has to find it. "replace" keeps the browser's Back button for this page.
-  frame.contentWindow.location.replace(`${start.href}#/${steps[at].dataset.go}`);
+  // Each step opens its own screen, so nobody has to find it. A new frame each time starts it at the top.
+  // The demo remembers what was pressed, and the browser's Back button stays with this page.
+  const frame = document.createElement("iframe");
+  frame.title = "Family Quest demo";
+  frame.allow = "autoplay";
+  frame.referrerPolicy = "no-referrer";
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads");
+  frame.src = `${start.href}#/${steps[at].dataset.go}`;
+  $("screen").replaceChildren(frame);
   const h = steps[at].querySelector("h2");
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
@@ -25,12 +32,6 @@ start.addEventListener("click", (e) => {
   e.preventDefault();
   $("steps").replaceChildren(...$("list").cloneNode(true).children);
   steps = [...$("steps").children];
-  frame = document.createElement("iframe");
-  frame.title = "Family Quest demo";
-  frame.allow = "autoplay";
-  frame.referrerPolicy = "no-referrer";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads");
-  $("screen").replaceChildren(frame);
   demo.showModal();
   show(0);
 });
