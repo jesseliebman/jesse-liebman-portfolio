@@ -183,14 +183,16 @@ describe("content honesty and safety", () => {
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(qf).toContain("84 acceptance criteria");
-    expect(qf).toContain("101 automated tests");
+    expect(qf).toContain("92 acceptance criteria");
+    expect(qf).toContain("113 automated tests");
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
-    expect(pf).toContain("66 automated tests");
+    expect(pf).toContain("68 automated tests");
+    expect(pf).toContain("60 automated and 46 end-to-end tests of its own");
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
+    expect(ca).toContain("164 automated and 38 end-to-end tests of its own");
   });
   it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
@@ -198,7 +200,7 @@ describe("content honesty and safety", () => {
     expect(all).not.toMatch(/lumen|retailer/i);
   });
   it("case studies state their end-to-end test counts and where they have not been tested", () => {
-    const counts: [string, string][] = [["queryforge", "39 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    const counts: [string, string][] = [["queryforge", "55 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
@@ -207,10 +209,9 @@ describe("content honesty and safety", () => {
   });
   it("case studies name only the browsers each app's verification log records", () => {
     const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
-    expect(t("queryforge")).toContain("This version is tested in Chrome. An earlier version was also checked in Firefox and in the engine Safari is built on.");
+    expect(t("queryforge")).toContain("Tested in Chrome, in Firefox, and in the engine Safari is built on.");
     for (const slug of ["productfoundry-ai", "capability-atlas"]) {
-      expect(t(slug), slug).toContain("Tested in Chrome only.");
-      expect(t(slug), slug).not.toMatch(/Firefox|engine Safari/);
+      expect(t(slug), slug).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
     }
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {

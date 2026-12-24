@@ -37,7 +37,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 24px; } nav a { text-decoration: no
 .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; } .apps li { background: var(--own); color: #fff; border-radius: 8px; padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; } .apps h3 + p { margin: 10px 0 0; line-height: 1.4; } .apps .acts { margin-top: 0; padding-top: 18px; gap: 4px 20px; }
 /* one real result from each app, close enough to read. --x and --y are the corner of the 1800x1125 picture to start from, and --w is how much of its width shows */
 .apps h3 + p { padding-bottom: 18px; } .shot { margin-top: auto; aspect-ratio: 2; overflow: hidden; border-radius: 6px; } .shot img { display: block; height: auto; width: calc(1800 / var(--w) * 100%); margin: calc(var(--y) / var(--w) * -100%) 0 0 calc(var(--x) / var(--w) * -100%); }
-.qf { --x: 270; --y: 345; --w: 1260; } .pf { --x: 70; --y: 170; --w: 1110; } .ca { --x: 85; --y: 325; --w: 1325; } .note { margin-top: 14px; font-size: 16px; color: var(--soft); }
+.qf { --x: 270; --y: 345; --w: 1260; } .pf { --x: 70; --y: 258; --w: 1110; } .ca { --x: 85; --y: 325; --w: 1325; } .note { margin-top: 14px; font-size: 16px; color: var(--soft); }
 .qf { --own: var(--qf); } .pf { --own: var(--pf); } .ca { --own: var(--ca); }
 
 /* past work: what it was, then what came of it. Where there is a story, the whole row is the link */
