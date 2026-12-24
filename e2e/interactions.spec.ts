@@ -1,0 +1,80 @@
+import { expect, test } from "@playwright/test";
+import { caseStudies, open } from "./site.ts";
+
+const sizes = [{ width: 345, height: 740 }, { width: 1440, height: 900 }];
+
+test.describe("the report card on the homepage", () => {
+  for (const viewport of sizes) {
+    test(`pressing the button changes the result where you can see it, at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await open(page, "index.html");
+      const button = page.locator("#fix"), result = page.locator("#result");
+      const before = await result.innerText(), label = await button.innerText();
+
+      await button.click();
+      await expect(result).not.toHaveText(before, { useInnerText: true });
+      await expect(button).not.toHaveText(label);
+      await expect(result).toBeInViewport({ ratio: 1 });
+      await expect(button).toBeInViewport({ ratio: 1 });
+
+      await button.click();
+      await expect(result).toHaveText(before, { useInnerText: true });
+      await expect(button).toHaveText(label);
+    });
+  }
+
+  test("works from the keyboard", async ({ page }) => {
+    await open(page, "index.html");
+    const button = page.locator("#fix"), result = page.locator("#result");
+    const before = await result.innerText();
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(result).not.toHaveText(before, { useInnerText: true });
+    await expect(button).toBeFocused();
+  });
+
+  test.describe("with no script", () => {
+    test.use({ javaScriptEnabled: false });
+    test("shows the result and no dead button", async ({ page }) => {
+      await page.goto("index.html");
+      await expect(page.locator("#fix")).toBeHidden();
+      await expect(page.locator("#result")).toHaveText(/\S/);
+    });
+  });
+});
+
+test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
+
+for (const path of caseStudies) {
+  test.describe(path, () => {
+    test("each choice opens its own answer and closes the others", async ({ page }) => {
+      await open(page, path);
+      const choices = page.locator('details[name="try"]');
+      const n = await choices.count();
+      expect(n).toBeGreaterThan(1);
+      const answers = new Set<string>();
+      // Backwards, because the first one is already open.
+      for (let i = n - 1; i >= 0; i--) {
+        await choices.nth(i).locator("summary").click();
+        for (let j = 0; j < n; j++) await expect(choices.nth(j)).toHaveJSProperty("open", j === i);
+        const answer = choices.nth(i).locator(":scope > :not(summary)").first();
+        await expect(answer).toBeVisible();
+        answers.add(await answer.innerText());
+      }
+      expect(answers.size).toBe(n);
+    });
+
+    test("the choices work from the keyboard", async ({ page }) => {
+      await open(page, path);
+      const choices = page.locator('details[name="try"]');
+      await choices.first().locator("summary").focus();
+      // Close the first one, so the next Tab goes to the next choice and not into the answer.
+      await page.keyboard.press("Enter");
+      await expect(choices.first()).toHaveJSProperty("open", false);
+      await page.keyboard.press("Tab");
+      await expect(choices.nth(1).locator("summary")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(choices.nth(1)).toHaveJSProperty("open", true);
+    });
+  });
+}

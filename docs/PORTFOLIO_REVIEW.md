@@ -1,5 +1,7 @@
 # Portfolio Review (2026-12-21)
 
+> **A snapshot of that day.** The apps have been redesigned since, so the counts are out of date. This site now has its own browser tests, and every repository says all rights reserved.
+
 A review of all four repositories together, after the three apps were built and deployed. Scope: IP and secrets, dependencies, consistency, and whether the public claims match the evidence.
 
 ## Results

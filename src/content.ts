@@ -42,6 +42,8 @@ export interface CaseStudy {
   role: string;
   company: string;
   status: string;
+  /** Where the earlier version still runs, and the sentence that links to it. */
+  earlier?: { text: string; url: string };
   demoLabel: string;
   short: { problem: string; did: string; soWhat: string };
   story: string[];
@@ -114,7 +116,7 @@ export const site: Site = {
     },
     {
       slug: "productfoundry-ai",
-      name: "ProductFoundry AI",
+      name: "ProductFoundry",
       tagline: "Find the real problem before you pay to fix the wrong one.",
       summary:
         "Leadership hands you one vague sentence. Sort what people saw from what people say, pick the problem, pick the fix, and write down why. A simulated AI drafts along the way. You decide.",
@@ -144,7 +146,7 @@ export const site: Site = {
     { label: "Portfolio source", url: "https://github.com/jesseliebman/jesse-liebman-portfolio" },
   ],
   dataNote:
-    "Every project here uses a fictional scenario and synthetic data, and was built independently. No employer code, data, documents, or branding is used.",
+    "Every project here uses a fictional scenario and synthetic data, and was built from scratch. No employer code, data, documents, or branding is used. These are demonstrations, not products offered or endorsed by my employers.",
   caseStudies: [
     {
       slug: "queryforge",
@@ -193,9 +195,9 @@ export const site: Site = {
       proof: {
         plain: "Every answer has to add up to the total, come from enough players, and come from players old enough to count. If it doesn't, the page says so.",
         facts: [
-          "84 acceptance criteria say what it has to do. Each one is numbered and testable.",
-          "101 automated tests check the numbers, the refusals and accessibility.",
-          "39 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
+          "92 acceptance criteria say what it has to do. Each one is numbered and testable.",
+          "113 automated tests check the numbers, the refusals and accessibility.",
+          "55 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
           "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
           "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
@@ -209,12 +211,13 @@ export const site: Site = {
     },
     {
       slug: "productfoundry-ai",
-      title: "ProductFoundry AI",
+      title: "ProductFoundry",
       headline: "Everybody knew why people quit. Nobody had checked.",
       oneLiner: "Find the real problem before you pay to fix the wrong one.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Shelfmate, made up. A tool that helps small shops sell online.",
-      status: "The live demo is the version on this page. The first version is still there too.",
+      status: "The live demo is the version on this page.",
+      earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/first-version/" },
       demoLabel: "Open ProductFoundry",
       short: {
         problem: "Leadership says: too many people quit before they finish setup, fix it. Everybody in the meeting already knows why.",
@@ -238,8 +241,8 @@ export const site: Site = {
       calls: [
         { call: "Hearing it a lot isn't proof.", why: "\"Setup takes too long\" came up in three leadership meetings. Nobody had measured it. The AI calls it evidence, and it's wrong on purpose.", passed: "Trusting the AI's label", cost: "You have to stop and think about it" },
         { call: "No plan until there's a problem.", why: "You can't write what to build until you've said what's wrong and picked a way to fix it.", passed: "One button that writes the whole document", cost: "It's slower than typing a prompt" },
-        { call: "Go against the AI, but say why.", why: "Turn down its pick and everything waits until you write a reason. The reason stays with the plan.", passed: "A quiet override nobody finds out about", cost: "You can't wave it through" },
-        { call: "Drop it from the plan, lose it from the demo.", why: "The phone on the page only does what you kept. Take a requirement away and that part is gone.", passed: "A pretty picture that never changes", cost: "It only knows three solutions" },
+        { call: "Go against the AI, but say why.", why: "Turn down its pick and everything waits until you give a reason. The reason stays with the plan.", passed: "A quiet override nobody finds out about", cost: "You can't wave it through" },
+        { call: "Drop it from the plan, lose it from the demo.", why: "The phone on the page only does what you kept. Take a requirement away and that part is gone.", passed: "A pretty picture that never changes", cost: "It only knows four solutions" },
       ],
       learned: [
         { before: "I made you do all the work first.", after: "Six steps before there was anything to see, about three minutes. Nobody has three minutes. Now you make one choice on the first screen, and on the last one you can change your mind and watch the plan change." },
@@ -249,18 +252,18 @@ export const site: Site = {
       ai: {
         helped: "It drafted the code, the tests and the write-ups. It let me try an idea before I committed to it, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "The problem, the choice and the reason. If a person didn't decide it, it isn't decided.",
-        inside: "The AI in the app is simulated. Its drafts were written in advance, and every one of them is labeled.",
+        inside: "The AI in the app is simulated, and the page says so. Its drafts were written in advance.",
       },
       proof: {
-        plain: "Point at anything in the plan and you can follow it back: what it has to do, what we decided, what the problem was, and who really saw it.",
+        plain: "Point at anything the plan has to do and you can follow it back: what we decided, what the problem was, and who really saw it.",
         facts: [
           "35 acceptance criteria were written before the first version was built.",
-          "66 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
+          "68 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
           "9 end-to-end tests go through the first version in a real browser, including the whole trip by keyboard.",
-          "The new design runs on the same rules, with 12 automated and 23 end-to-end tests of its own.",
+          "The new design runs on the same rules, with 60 automated and 46 end-to-end tests of its own.",
         ],
         gaps: [
-          "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
+          "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "One example company. The simulated AI can't answer something new.",
         ],
@@ -274,7 +277,8 @@ export const site: Site = {
       oneLiner: "Take what a team knows, scattered all over the place, and turn it into one page people can use.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Pillow Fort, made up. A site that reviews mattresses.",
-      status: "The live demo is the version on this page. The first version is still there too.",
+      status: "The live demo is the version on this page.",
+      earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/capability-atlas/first-version/" },
       demoLabel: "Open Capability Atlas",
       short: {
         problem: "Somebody wants to rebuild a page. The team that could tell them if it'll help has never written down what it knows in one place.",
@@ -299,7 +303,7 @@ export const site: Site = {
         { call: "Every sentence keeps its source.", why: "A nice page with no sources is a rumor in a good font.", passed: "A clean summary", cost: "Somebody has to do the reading" },
         { call: "Write it down once.", why: "The page, the question box and the file an AI gets all read the same facts. That file has the quotes, what the words mean, what's missing, and what the slider shows, in words. Fix a fact and it's fixed everywhere.", passed: "A nice page for people and a second copy for software", cost: "Every fact has to be pulled apart and sourced before anybody sees it" },
         { call: "Say what's missing.", why: "Each topic lists one thing nobody has written down. That's the next conversation to have.", passed: "Filling the hole with something that sounds right", cost: "The page admits it isn't finished" },
-        { call: "Tell people when not to call.", why: "If a page gets too few clicks to test, it says so up front. Nobody has to book a meeting to hear no.", passed: "A list of services", cost: "Fewer requests" },
+        { call: "Tell people when not to call.", why: "If a page gets too few clicks to test, it says so. Nobody has to book a meeting to hear no.", passed: "A list of services", cost: "Fewer requests" },
         { call: "Quote it, don't make it up.", why: "Ask a question and you get a sentence somebody stands behind. If nobody wrote it down, you get told that.", passed: "A chatbot that always has something to say", cost: "Unusual wording can miss an answer that's there" },
       ],
       learned: [
@@ -318,10 +322,10 @@ export const site: Site = {
           "32 acceptance criteria were written before the first version was built.",
           "94 automated tests cover the first version: its checks, its approvals and its search.",
           "23 end-to-end tests go through the first version in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
-          "The new design has 34 automated and 30 end-to-end tests of its own.",
+          "The new design has 164 automated and 38 end-to-end tests of its own.",
         ],
         gaps: [
-          "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
+          "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "The slider shows how sturdy a finding is if the two groups of readers weren't alike. It can't tell you what the new page caused.",
           "The checks can tell you a page is complete. They can't tell you it's any good.",

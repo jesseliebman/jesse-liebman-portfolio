@@ -2,7 +2,7 @@
 
 One person made all of this, and a visitor should be able to tell. They should also know which product they are in.
 
-This covers the portfolio site, its case studies, QueryForge, Capability Atlas, ProductFoundry AI and the Family Quest section. The Family Quest app keeps its own look, because its users are a family and not a hiring manager.
+This covers the portfolio site, its case studies, QueryForge, Capability Atlas, ProductFoundry and the Family Quest section. The Family Quest app keeps its own look, because its users are a family and not a hiring manager.
 
 **Status:** the standard. The pages do not fully meet it yet; the backlog lists where they fall short.
 
@@ -43,7 +43,7 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 | Product | Accent | White on it | Yellow on it |
 |---|---|---|---|
 | QueryForge | Blue `#0a47ad` | 8.3:1 | 5.6:1 |
-| ProductFoundry AI | Green `#12382b` | 12.9:1 | 8.7:1 |
+| ProductFoundry | Green `#12382b` | 12.9:1 | 8.7:1 |
 | Capability Atlas | Red `#a82e18` | 6.8:1 | 4.6:1 |
 | Family Quest section | Purple `#40267a` | 11.8:1 | 8.0:1 |
 
@@ -76,7 +76,7 @@ Every surface has the same ink header, in the same order:
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and about 400 words. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 445 words. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.

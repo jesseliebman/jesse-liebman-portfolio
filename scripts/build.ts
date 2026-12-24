@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { site } from "../src/content.ts";
 import { homePages } from "../src/home.ts";
 import { buildPages } from "../src/render.ts";
+import { sitemap } from "./sitemap.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -21,6 +22,7 @@ for (const [path, html] of pages) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
 }
+writeFileSync(join(dist, "sitemap.xml"), sitemap(pages.keys()));
 // GitHub Pages: skip Jekyll processing.
 writeFileSync(join(dist, ".nojekyll"), "");
 console.log(`Built ${pages.size} pages to dist/`);
