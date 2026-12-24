@@ -74,12 +74,12 @@ export const site: Site = {
   name: "Jesse Liebman",
   title: "Technical Product Leader | AI Product Development | Decision Systems",
   description:
-    "Portfolio of Jesse Liebman, Senior Technical Product Manager and AI Product Manager. Three independent demo apps built with synthetic data, plus case studies.",
+    "Portfolio of Jesse Liebman, Sr. Technical Product Manager. Three independent demo apps built with synthetic data, plus case studies.",
   thesis:
     "Strong product judgment plus AI-assisted technical execution produces software that is reliable, usable, and honest about its limits.",
   intro: [
     "I build products that turn complex problems into clear decisions and practical solutions. My work combines product strategy, technical execution, and AI-assisted development to move ideas from discovery through working software.",
-    "I'm a Senior Technical Product Manager and AI Product Manager. This portfolio is three small applications that I specified, built with AI assistance, tested, and documented. Each one is a working demo, not a mockup, and each is built so you can inspect how it was decided as well as how it looks.",
+    "I'm a Sr. Technical Product Manager. This portfolio is three small applications that I specified, built with AI assistance, tested, and documented. Each one is a working demo, not a mockup, and each is built so you can inspect how it was decided as well as how it looks.",
   ],
   pillars: [
     { title: "Product leadership", body: "Turning ambiguous business problems into clear product direction." },
