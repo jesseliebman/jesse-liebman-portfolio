@@ -25,10 +25,32 @@ const ext = (url: string, label: string) => {
   const u = safeUrl(url);
   return u ? `<a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(label)}<span class="sr"> (opens in a new tab)</span></a>` : "";
 };
+/** Apps, their code and earlier versions open in the same tab, as they do from the homepage, so Back works. */
+const out = (url: string, label: string, cls = "") => {
+  const u = safeUrl(url);
+  return u ? `<a${cls && ` class="${cls}"`} href="${esc(u)}" rel="noopener noreferrer">${esc(label)}</a>` : "";
+};
 const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const paras = (items: string[]) => items.map((p) => `<p>${esc(p)}</p>`).join("");
 
-function layout(site: Site, o: { title: string; description: string; root: string; body: string }): string {
+/** Where the site is served. Share tags need whole addresses. */
+export const SITE_URL = "https://jesseliebman.github.io/jesse-liebman-portfolio/";
+/** What a shared link shows. `image` is a file in assets/, 1200x630. */
+interface Share { path: string; image: string; alt: string }
+
+const shareTags = (o: { title: string; description: string; share: Share }) => {
+  const url = esc(SITE_URL + o.share.path), og = (k: string, v: string) => `<meta property="og:${k}" content="${v}">`;
+  return [
+    `<link rel="canonical" href="${url}">`,
+    og("title", esc(o.title)), og("description", esc(o.description)), og("type", "article"), og("url", url),
+    og("image", esc(`${SITE_URL}assets/${o.share.image}`)), og("image:width", "1200"), og("image:height", "630"), og("image:alt", esc(o.share.alt)),
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].join("\n");
+};
+
+const NAV: [string, string][] = [["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]];
+
+function layout(site: Site, o: { title: string; description: string; root: string; body: string; share?: Share }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -36,13 +58,14 @@ function layout(site: Site, o: { title: string; description: string; root: strin
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
-<link rel="stylesheet" href="${o.root}assets/style.css">
+<link rel="icon" href="${o.root}assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${o.root}assets/style.css">${o.share ? `\n${shareTags({ ...o, share: o.share })}` : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="${o.root}index.html">${esc(site.name)}</a>
-<nav aria-label="Primary">${o.root ? `<a href="${o.root}index.html#work">Systems I created</a><a href="${o.root}index.html#stories">Systems I scaled</a>` : `<a href="index.html#projects">Projects</a><a href="index.html#approach">Approach</a><a href="index.html#links">Links</a>`}</nav>
+<nav aria-label="Primary">${o.root ? NAV.map(([id, label]) => `<a href="${o.root}index.html#${id}">${label}</a>`).join("") : `<a href="index.html#projects">Projects</a><a href="index.html#approach">Approach</a><a href="index.html#links">Links</a>`}</nav>
 </div></header>
 <main id="main">
 ${o.body}
@@ -103,29 +126,31 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const project = site.projects.find((p) => p.slug === cs.slug);
   const at = site.caseStudies.findIndex((c) => c.slug === cs.slug);
   const following = site.caseStudies[(at + 1) % site.caseStudies.length] ?? cs;
-  const demo = project?.demoUrl ? ext(project.demoUrl, cs.demoLabel).replace("<a ", '<a class="btn" ') : `<span>Live demo: coming soon</span>`;
-  const repo = project ? ext(project.repoUrl, "See the code") : "";
+  const demo = project?.demoUrl ? out(project.demoUrl, cs.demoLabel, "btn") : `<span>Live demo: coming soon</span>`;
+  const repo = project ? out(project.repoUrl, "See the code") : "";
   const section = (id: string, title: string, inner: string, cls = "") => `<section class="${cls}" aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(title)}</h2>${inner}</div></section>`;
+  /** Closed until somebody wants it. The label is the heading, so a link to it always lands on something visible. */
+  const fold = (id: string, title: string, inner: string, cls = "", also = "") => `<section class="fold ${cls}" aria-labelledby="${id}"><div class="wrap"><details><summary><h2 id="${id}">${esc(title)}</h2>${also && ` <span class="also">${esc(also)}</span>`}</summary><div class="inside">${inner}</div></details></div></section>`;
+  const stands = `${esc(cs.status)}${cs.earlier ? ` ${out(cs.earlier.url, cs.earlier.text)}` : ""}`;
   const body = `<article class="case" style="--accent:${esc(project?.accent ?? "#0a47ad")}">
 <div class="case-top"><div class="wrap">
-<p class="crumb"><a href="${root}index.html#work">All the systems I created</a></p>
 <p class="name">${esc(cs.title)}</p>
 <h1>${esc(cs.headline)}</h1>
 <p class="lede">${esc(cs.oneLiner)}</p>
 <p class="actions">${demo}${repo}</p>
-<p class="stands">${esc(cs.status)}</p>
 </div></div>
 ${section("short", "The short version", `<div class="grid three"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
-${section("story", "Where this comes from", `<div class="story">${paras(cs.story)}</div>`, "bone")}
-${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure>`)}
+${fold("story", "Where this comes from", `<div class="story">${paras(cs.story)}</div>`, "bone")}
+${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><p class="made-up">The company and everything in it are made up.</p><details class="look"><summary>See what the app looks like</summary><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure></details>`)}
 ${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><p class="trade"><b>I passed on:</b> ${esc(c.passed)}.<br><b>What it cost:</b> ${esc(c.cost)}.</p></li>`).join("")}</ul>`, "bone")}
-${section("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><h3>${esc(l.before)}</h3><p>${esc(l.after)}</p></li>`).join("")}</ol>`, "sun")}
-${section("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
-${section("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Known gaps</h3>${list(cs.proof.gaps)}</div></div>
-<dl class="meta"><div><dt>My part</dt><dd>${esc(cs.role)}</dd></div><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${esc(cs.status)}</dd></div></dl>`, "bone")}
-${section("next", "What I'd do next", `<p class="lede">${esc(cs.next)}</p><p class="actions"><a class="btn" href="${root}case-studies/${esc(following.slug)}/index.html">Next: ${esc(following.title)}</a></p>`)}
+${fold("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><h3>${esc(l.before)}</h3><p>${esc(l.after)}</p></li>`).join("")}</ol>`, "sun")}
+${fold("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
+${fold("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Known gaps</h3>${list(cs.proof.gaps)}</div></div>
+<dl class="meta"><div><dt>My part</dt><dd>${esc(cs.role)}</dd></div><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${stands}</dd></div></dl>`, "bone", "Known gaps, too")}
+${section("next", "What I'd do next", `<p class="lede">${esc(cs.next)}</p><p class="actions"><a class="btn" href="${root}case-studies/${esc(following.slug)}/index.html">Next: ${esc(following.title)}</a><a href="${root}index.html#work">All the systems I created</a></p>`)}
 </article>`;
-  return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body });
+  return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body,
+    share: { path: `case-studies/${cs.slug}/`, image: `share-${cs.slug}.png`, alt: `${cs.title}, a case study by ${site.name}: ${cs.headline}` } });
 }
 
 /** Pure: returns every output file as path -> contents. The build script only writes this to disk. */
