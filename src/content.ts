@@ -199,7 +199,7 @@ export const site: Site = {
       proof: {
         plain: "If the numbers don't add up, or too few players were counted, it says so.",
         facts: [
-          "92 acceptance criteria say what it has to do. Each one is numbered and testable.",
+          "93 acceptance criteria say what it has to do. Each one is numbered and testable.",
           "113 automated tests check the numbers, the refusals and accessibility.",
           "56 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
           "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
@@ -262,7 +262,7 @@ export const site: Site = {
         inside: "The AI in the app is simulated, and the page says so. Its drafts were written in advance.",
       },
       proof: {
-        plain: "Point at anything in the plan and you can follow it back to who really saw it.",
+        plain: "Follow a requirement back to the problem, evidence, and decision behind it.",
         facts: [
           "35 acceptance criteria were written before the first version was built.",
           "68 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",

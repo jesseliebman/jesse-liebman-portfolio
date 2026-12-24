@@ -24,3 +24,5 @@ jobs:
       - run: npm run e2e -- --trace off
         env:
           E2E_BROWSER: ${{ matrix.browser }}
+          # Also checks the QueryForge card against the live app. Not in CI or deploy, so the app being down can't stop a release.
+          LIVE_APPS: "1"
