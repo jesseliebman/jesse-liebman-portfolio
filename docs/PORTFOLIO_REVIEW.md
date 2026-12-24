@@ -1,5 +1,7 @@
 # Portfolio Review (2026-12-21)
 
+> **A snapshot of that day.** The apps have been redesigned since, so the counts are out of date. The code now has an MIT license, and this site has its own browser tests.
+
 A review of all four repositories together, after the three apps were built and deployed. Scope: IP and secrets, dependencies, consistency, and whether the public claims match the evidence.
 
 ## Results

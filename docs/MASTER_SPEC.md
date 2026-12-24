@@ -2,6 +2,14 @@
 
 Status: v0.1 (2026-12-21) · Owner: Jesse Liebman
 
+> **This is the plan the first release was built from.** Where a newer document disagrees, the newer one is right. What has changed since:
+>
+> - **Look and type:** [PORTFOLIO_DESIGN_SYSTEM.md](PORTFOLIO_DESIGN_SYSTEM.md) replaces the visual language in section 2. The font is Archivo, not system fonts.
+> - **The apps:** all three were redesigned, so the hero flows in section 3 describe the first versions. QueryForge's made-up company is now Moosetail Media, not Lumen Outfitters.
+> - **Case studies:** [ADR-007](DECISIONS.md) replaces the format in section 9.
+> - **Testing:** every site has automated browser tests, and this one won't deploy unless they pass.
+> - **License:** decided. The code is MIT; the writing and pictures are not. See the [README](../README.md#license).
+
 ## 1. Product positioning and audience
 
 **Thesis.** A product manager with strong judgment plus AI-assisted technical execution can ship software that is reliable, usable, and honest about its limits.

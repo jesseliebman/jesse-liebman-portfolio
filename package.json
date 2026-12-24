@@ -2,6 +2,7 @@
   "name": "jesse-liebman-portfolio",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Personal portfolio site: static pages generated from typed content",
   "scripts": {

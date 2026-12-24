@@ -1,5 +1,7 @@
 # Case Study: <Project name>
 
+> **From the first release (2026-12-21).** The case studies on the site no longer follow this. Their order is in [ADR-007](DECISIONS.md), and the fields to fill in are the `CaseStudy` type in `src/content.ts`.
+
 > One-line summary: what it is and who it helps.
 
 **Role:** Product manager and AI-assisted builder · **Timeframe:** · **Status:** Live / In progress
