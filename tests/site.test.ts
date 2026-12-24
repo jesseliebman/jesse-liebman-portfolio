@@ -188,11 +188,11 @@ describe("content honesty and safety", () => {
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("68 automated tests");
-    expect(pf).toContain("60 automated and 46 end-to-end tests of its own");
+    expect(pf).toContain("60 automated and 50 end-to-end tests of its own");
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
-    expect(ca).toContain("164 automated and 38 end-to-end tests of its own");
+    expect(ca).toContain("164 automated and 42 end-to-end tests of its own");
   });
   it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
@@ -200,7 +200,7 @@ describe("content honesty and safety", () => {
     expect(all).not.toMatch(/lumen|retailer/i);
   });
   it("case studies state their end-to-end test counts and where they have not been tested", () => {
-    const counts: [string, string][] = [["queryforge", "55 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    const counts: [string, string][] = [["queryforge", "56 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
     for (const [slug, claim] of counts) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
@@ -229,7 +229,7 @@ describe("content honesty and safety", () => {
     expect(site.pillars).toHaveLength(3);
     for (const p of site.pillars) expect(home).toContain(p.title);
     expect(home).toContain("Technical Product Leader | AI Product Development | Decision Systems");
-    expect(home).toContain("Senior Technical Product Manager");
+    expect(home).toContain("Sr. Technical Product Manager");
     expect(home).not.toContain("AI Product Manager");
   });
 });

@@ -100,3 +100,19 @@ for (const width of [320, 345, 390, 430]) {
     expect(wrapped).toEqual([]);
   });
 }
+
+const reading = [...caseStudies, ...["best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned"].map((s) => `stories/${s}/index.html`)];
+for (const path of reading)
+  test(`${path}: headings and labels hold one line on a laptop, and no big block is bright yellow`, async ({ page }) => {
+    await page.setViewportSize({ width: 1362, height: 800 });
+    await open(page, path);
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    const bad = await page.evaluate(() => {
+      const lines = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+      return [
+        ...[...document.querySelectorAll("h2, h3, .lede, .point, .trade dd, .steps li, .btn")].filter((e) => !e.closest("#proof *, .fold .inside > .lede") && lines(e) > 1).map((e) => `wraps: ${e.textContent}`),
+        ...[...document.querySelectorAll("main *")].filter((e) => getComputedStyle(e).backgroundColor === "rgb(255, 207, 26)" && e.getBoundingClientRect().height > 80).map((e) => `bright yellow: ${e.className}`),
+      ];
+    });
+    expect(bad).toEqual([]);
+  });

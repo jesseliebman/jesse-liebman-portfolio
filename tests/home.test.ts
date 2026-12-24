@@ -46,7 +46,7 @@ describe("homepage and work stories", () => {
     expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([6, 3]);
   });
   it("gives the full title everywhere it names the job", () => {
-    for (const [name, html] of homePages()) for (const m of html.matchAll(/(\w+) technical product manager/gi)) expect(m[1]!.toLowerCase(), name).toBe("senior");
+    for (const [name, html] of homePages()) for (const m of html.matchAll(/(\S+) technical product manager/gi)) expect(m[1]!.replace(/^.*[">]/, ""), name).toBe("Sr.");
   });
   it("loads the font early", () => {
     expect(home).toContain('<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');

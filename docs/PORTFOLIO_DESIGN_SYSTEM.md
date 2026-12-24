@@ -23,7 +23,10 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 | Body | 18px, line height 1.55 | 400 |
 | Notes, captions, labels | 16px. Never below 15px | 400 |
 
-- Nothing on this site is heavier than 600, and only headings use it. Heavy type in quantity gives people a headache. The apps still use the older, heavier type.
+- Nothing on this site is heavier than 600, and only headings use it. Heavy type in quantity gives people a headache. The apps follow the same rule.
+- Different kinds of line have to look different. A label is the accent, the line to remember is larger and in the accent, before is gray and after is solid accent, and the lesson sits on pale yellow (`#fff3c4`).
+- Bright yellow is for one button or a small mark, never a whole section.
+- In the apps, a good choice and a weak one never look or read alike: a check on green, a cross on red, a dash on pale yellow, always with a word.
 - Say less. Every homepage line, apart from the footer, fits on one line on a laptop and on a 390px phone. A test holds this.
 - Long text is dark on light. White text is for short labels.
 - Up to nine sizes on a page.
