@@ -139,11 +139,11 @@ for (const width of [320, 390, 1280])
   test(`the Family Quest walkthrough goes one step at a time, and asks nothing of the demo until it's started, at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     const asked: string[] = [];
-    await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1>" }); });
+    await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1><p></p><script>const t = () => (document.querySelector('p').textContent = location.hash); t(); addEventListener('hashchange', t)</script>" }); });
     await page.goto("stories/family-quest/index.html");
     const step = page.locator("#steps > li:visible");
     await expect(step).toHaveCount(1);
-    await expect(step).toContainText("Start Bedtime now");
+    await expect(step).toContainText("See the prizes");
     expect(asked).toEqual([]);
     await page.getByRole("link", { name: "Start the demo" }).press("Enter");
     await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
@@ -151,7 +151,19 @@ for (const width of [320, 390, 1280])
     await page.locator(".tour").evaluate((e) => e.scrollIntoView({ block: "start", behavior: "instant" }));
     await expect(step.getByRole("heading")).toBeInViewport({ ratio: 1 });
     expect(await page.locator("iframe").evaluate((e) => Math.min(innerHeight, e.getBoundingClientRect().bottom) - e.getBoundingClientRect().top)).toBeGreaterThan(400);
-    for (let i = 2; i <= 5; i++) { await page.getByRole("button", { name: "Next step" }).click(); await expect(page.locator("#tour-count")).toHaveText(`Step ${i} of 5`); await expect(step.getByRole("heading")).toBeFocused(); }
+    // Each step puts the phone on its own screen, also after somebody has wandered off in the demo.
+    const at = page.frameLocator("iframe").locator("p");
+    await expect(at).toHaveText("#/rewards");
+    for (const [i, screen] of [[2, "calm"], [3, "today"], [4, "today"]] as const) {
+      await page.getByRole("button", { name: "Next step" }).click();
+      await expect(page.locator("#tour-count")).toHaveText(`Step ${i} of 4`);
+      await expect(step.getByRole("heading")).toBeFocused();
+      await expect(at).toHaveText(`#/${screen}`);
+      await at.evaluate(() => { location.hash = "#/elsewhere"; });
+      await expect(at).toHaveText("#/elsewhere");
+    }
+    await step.getByRole("link", { name: "Take me to this screen" }).click();
+    await expect(at).toHaveText("#/today");
     await expect(page.getByRole("button", { name: "Next step" })).toBeHidden();
     await expect(page.getByRole("link", { name: "See the three apps I built" })).toBeVisible();
     await expect(page.locator("iframe")).toHaveCount(1);
