@@ -46,11 +46,12 @@ test.describe("the report card on the homepage", () => {
 for (const width of [390, 1362]) test(`no line on the homepage breaks onto a second line at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await open(page, "index.html");
-  // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and nothing else does.
+  // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and so does
+  // the sentence under a heading, because cut to one line some of them only made sense if you knew the story.
   const broken = await page.evaluate((phone) => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
     const r = document.createRange();
     r.selectNodeContents(e);
-    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (phone && e.matches(".qf h3") ? 2 : 1);
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (phone && e.matches(".qf h3, .hero .sub, .rows h3 + p, .rules h3 + p") ? 2 : 1);
   }).map((e) => e.textContent), width === 390);
   expect(broken).toEqual([]);
 });
@@ -71,6 +72,22 @@ for (const width of [320, 345, 375, 390, 430]) test(`the QueryForge question rea
   });
   expect(lines).toEqual(["Which channels bring", "customers who stick around?"]);
 });
+
+for (const path of ["index.html", ...caseStudies]) for (const width of [320, 345, 390])
+  test(`${path}: the menu is short, every link in it shows, and each is big enough to press, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await open(page, path);
+    expect((await page.locator("header").boundingBox())!.height).toBeLessThanOrEqual(110);
+    const links = page.locator("header a");
+    await expect(links).toHaveText(["Jesse Liebman", "Systems I created", "Systems I scaled", "Family Quest", "How I work"]);
+    for (const link of await links.all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+      const box = (await link.boundingBox())!;
+      expect(Math.min(box.width, box.height), await link.innerText()).toBeGreaterThanOrEqual(44);
+      // Nothing spills out of its box.
+      expect(await link.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
 
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
 

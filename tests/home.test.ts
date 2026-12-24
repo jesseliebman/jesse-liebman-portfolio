@@ -68,8 +68,20 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["About 2 minutes an ad, my estimate.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
+  });
+  it("says enough in each line for somebody who doesn't know the story, using only what the stories say", () => {
+    for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams"]) expect(text).not.toContain(s);
+    expect(plain(section("how"))).toMatch(/score from 1 to 10.*trial and setup became customers/);
+    expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
+    expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
+  });
+  it("gives the advice not to use AI its own row under How I work", () => {
+    const row = /<ul class="rows">.*?<\/ul>/s.exec(section("how"))?.[0] ?? "";
+    expect(row).toContain('href="stories/no-ai/index.html"');
+    expect(plain(row)).toMatch(/Fintech company.*\bAI\b/);
+    expect(section("stories")).not.toContain("no-ai");
   });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
@@ -103,8 +115,9 @@ describe("homepage and work stories", () => {
   });
   it("stays short: one idea a section, and the longer stories one press away", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
+    // It was 335. Five lines only made sense if you knew the story, and "they didn't need AI" got its own row.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(335);
+    expect(words).toBeLessThanOrEqual(375);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
