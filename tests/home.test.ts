@@ -37,11 +37,11 @@ describe("homepage and work stories", () => {
   });
   it("asks a question QueryForge can answer, and shows one real result from each app as text", () => {
     const work = section("work"), t = plain(work);
-    expect(work).toContain("<h3>Which channels bring customers who stick around?</h3>");
+    expect(work).toContain("<h3>Which customers stick around?</h3>");
     expect(work).not.toMatch(/worth paying|which ads/i);
     // A shrunk screenshot can't be read on a card, so there are none.
     expect(work).not.toContain("<img");
-    for (const s of ["Players still playing after 90 days", "Nobody can see how much is left.", "Build the setup map.", "Fewer than 500 clicks is too small to test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
+    for (const s of ["Still playing after 90 days", "Nobody can see how much is left.", "Build the setup map.", "Under 500 clicks, don't test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
     expect(t).toMatch(/TV Show\s+60%\s+Social Ads\s+34%/);
     expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([6, 3]);
   });
@@ -62,7 +62,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "One set of numbers for four sites and about 20 partners", "I built it. Then my team ran it without me."]) expect(t).toContain(s);
+    for (const s of ["About 2 minutes an ad, my estimate.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. My team ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("says when the contact button opens LinkedIn", () => {
@@ -90,7 +90,7 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["four sites and about 20 partners", "Before: 21 days.", "After: 3 days.", "a working tool in six months"]) expect(text).toContain(s);
+    for (const s of ["About 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
     for (const s of ["of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
     expect(all).toContain("It took me three months to piece it together.");
@@ -98,7 +98,7 @@ describe("homepage and work stories", () => {
   it("stays short: one idea a section, and the longer stories one press away", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(445);
+    expect(words).toBeLessThanOrEqual(325);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {

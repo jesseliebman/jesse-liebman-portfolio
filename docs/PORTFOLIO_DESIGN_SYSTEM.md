@@ -24,7 +24,7 @@ One typeface, Archivo, bundled with each site under the SIL Open Font License. N
 | Notes, captions, labels | 16px. Never below 15px | 400 |
 
 - Nothing on this site is heavier than 600, and only headings use it. Heavy type in quantity gives people a headache. The apps still use the older, heavier type.
-- On a laptop, a heading or lead line fits on one line. A test holds this on the homepage.
+- Say less. Every homepage line, apart from the footer, fits on one line on a laptop and on a 390px phone. A test holds this.
 - Long text is dark on light. White text is for short labels.
 - Up to nine sizes on a page.
 - Lines of text stop at about 60 characters.
@@ -81,7 +81,7 @@ Every surface has the same ink header, in the same order:
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and 445 words, not counting the three app results. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 325 words, not counting the three app results. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.
