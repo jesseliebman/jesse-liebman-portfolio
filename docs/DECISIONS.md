@@ -56,6 +56,7 @@
 - A screenshot of an app is out of date as soon as the app changes. The headline and the product's color last longer.
 - `npm run share` draws them from the headlines on the site. It is run by hand and the pictures are committed, so the build stays the same on every machine.
 
-## ADR-012: MIT for the code, all rights reserved for the rest
-- Anybody can reuse the generator, the tests and the styles.
-- The stories, case studies, pictures and career text are one person's history, so the license doesn't cover them. `LICENSE` opens with that scope, above the standard MIT text, so nobody reads it as covering everything. The cost is that tools may no longer label the repository MIT. The README and `LICENSE-CONTENT.md` say the same, and the three app repositories work the same way.
+## ADR-012: All rights reserved, not open source
+- The apps and this site are here to show the work, not to be reused. No open-source license is offered in any of the four repositories.
+- `LICENSE` says so, and `package.json` says `UNLICENSED`, npm's word for no license granted.
+- The Archivo font and the npm libraries keep their own licenses.

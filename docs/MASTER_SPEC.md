@@ -8,7 +8,7 @@ Status: v0.1 (2026-12-21) · Owner: Jesse Liebman
 > - **The apps:** all three were redesigned, so the hero flows in section 3 describe the first versions. QueryForge's made-up company is now Moosetail Media, not Lumen Outfitters.
 > - **Case studies:** [ADR-007](DECISIONS.md) replaces the format in section 9.
 > - **Testing:** every site has automated browser tests, and this one won't deploy unless they pass.
-> - **License:** decided. The code is MIT; the writing and pictures are not. See the [README](../README.md#license).
+> - **License:** decided. All rights reserved, not open source. See the [README](../README.md#copyright).
 
 ## 1. Product positioning and audience
 
@@ -130,7 +130,7 @@ See `CASE_STUDY_TEMPLATE.md`. Every case study is one page and follows: Context,
 
 | # | Decision | Default |
 |---|---|---|
-| 1 | License | MIT, unless employer policy says otherwise |
+| 1 | License | None. All rights reserved ([ADR-012](DECISIONS.md)) |
 | 2 | Hosting | GitHub Pages |
 | 3 | Custom domain | None in MVP |
 | 4 | LLM-backed planner | Post-MVP, behind the same interface |

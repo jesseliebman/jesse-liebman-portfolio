@@ -67,7 +67,7 @@ All links are relative, so it works at a project-site path such as `/jesse-liebm
 - No cookies, analytics, third-party scripts, fonts, or network calls.
 - Career figures on the site were confirmed by Jesse, and tests hold their exact wording.
 
-## License
-The source code is under the [MIT License](LICENSE). Original written content, case studies, demonstration narratives, screenshots and visual assets are © 2026 Jesse Liebman, all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says which is which, including in files that hold both.
+## Copyright
+© 2026 Jesse Liebman. All rights reserved. This is a portfolio project, not open source: you're welcome to try the demo and read the code, but not to reuse it. See [LICENSE](LICENSE).
 
 The Archivo font has [its own license](src/assets/ARCHIVO-LICENSE.txt).
