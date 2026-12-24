@@ -164,6 +164,14 @@ describe("content honesty and safety", () => {
       expect(t, slug).toContain("Not in Safari itself, and not on a real phone.");
     }
   });
+  it("case studies name only the browsers each app's verification log records", () => {
+    const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
+    expect(t("queryforge")).toContain("This version is tested in Chrome. An earlier version was also checked in Firefox and in the engine Safari is built on.");
+    for (const slug of ["productfoundry-ai", "capability-atlas"]) {
+      expect(t(slug), slug).toContain("Tested in Chrome only.");
+      expect(t(slug), slug).not.toMatch(/Firefox|engine Safari/);
+    }
+  });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
     for (const p of site.projects) {
       if (p.status === "mvp-built") {

@@ -200,7 +200,7 @@ export const site: Site = {
           "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
         gaps: [
-          "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
+          "This version is tested in Chrome. An earlier version was also checked in Firefox and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "It can't leave a group out, name a top three, or work out an average. It says so instead of trying.",
         ],
@@ -260,7 +260,7 @@ export const site: Site = {
           "The new design runs on the same rules, with 12 automated and 23 end-to-end tests of its own.",
         ],
         gaps: [
-          "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
+          "Tested in Chrome only. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "One example company. The simulated AI can't answer something new.",
         ],
@@ -321,7 +321,7 @@ export const site: Site = {
           "The new design has 34 automated and 30 end-to-end tests of its own.",
         ],
         gaps: [
-          "Tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
+          "Tested in Chrome only. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "The slider shows how sturdy a finding is if the two groups of readers weren't alike. It can't tell you what the new page caused.",
           "The checks can tell you a page is complete. They can't tell you it's any good.",
