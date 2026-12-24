@@ -139,11 +139,11 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
 <p class="lede">${esc(cs.oneLiner)}</p>
 <p class="actions">${demo}${repo}</p>
 </div></div>
-${section("short", "The short version", `<div class="grid three"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
+${section("short", "The short version", `<div class="brief"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div class="did"><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
 ${fold("story", "Where this comes from", `<div class="story">${paras(cs.story)}</div>`, "bone")}
 ${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><p class="made-up">The company and everything in it are made up.</p><details class="look"><summary>See what the app looks like</summary><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure></details>`)}
-${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><p class="trade"><b>I passed on:</b> ${esc(c.passed)}.<br><b>What it cost:</b> ${esc(c.cost)}.</p></li>`).join("")}</ul>`, "bone")}
-${fold("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><h3>${esc(l.before)}</h3><p>${esc(l.after)}</p></li>`).join("")}</ol>`, "sun")}
+${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><dl class="trade"><div><dt>Instead of</dt><dd>${esc(c.passed)}</dd></div><div><dt>What it cost</dt><dd>${esc(c.cost)}</dd></div></dl></li>`).join("")}</ul>`, "bone")}
+${fold("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><div><b>First</b><h3>${esc(l.before)}</h3></div><div class="now"><b>What happened</b><p>${esc(l.after)}</p></div></li>`).join("")}</ol>`)}
 ${fold("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
 ${fold("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Known gaps</h3>${list(cs.proof.gaps)}</div></div>
 <dl class="meta"><div><dt>My part</dt><dd>${esc(cs.role)}</dd></div><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${stands}</dd></div></dl>`, "bone", "Known gaps, too")}

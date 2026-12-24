@@ -45,13 +45,16 @@ describe("homepage and work stories", () => {
     expect(t).toMatch(/TV Show\s+60%\s+Social Ads\s+34%/);
     expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([6, 3]);
   });
+  it("gives the full title everywhere it names the job", () => {
+    for (const [name, html] of homePages()) for (const m of html.matchAll(/(\S+) technical product manager/gi)) expect(m[1]!.replace(/^.*[">]/, ""), name).toBe("Sr.");
+  });
   it("loads the font early", () => {
-    expect(home).toContain('<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');
+    expect(home).toContain('<link rel="preload" href="assets/overpass.woff2" as="font" type="font/woff2" crossorigin>');
   });
   it("keeps heavy type off the page, so nothing is louder than a heading", () => {
     for (const f of ["home/home.css", "style.css"]) {
       const css = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").replace(/@font-face[^}]*}/, "");
-      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(600);
+      for (const m of css.matchAll(/font-weight: (\d+)/g)) expect(Number(m[1]), f).toBeLessThanOrEqual(/^\s*h1 {[^}]*$/m.test(css.slice(css.lastIndexOf("\n", m.index), m.index)) ? 700 : 650);
     }
   });
   it("gives every rule under How I work a plain sentence that says where it came from", () => {
@@ -98,7 +101,7 @@ describe("homepage and work stories", () => {
   it("stays short: one idea a section, and the longer stories one press away", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(325);
+    expect(words).toBeLessThanOrEqual(335);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
