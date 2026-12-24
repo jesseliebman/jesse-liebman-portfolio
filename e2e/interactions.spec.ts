@@ -141,19 +141,32 @@ for (const width of [320, 390, 1280])
     const asked: string[] = [];
     await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1>" }); });
     await page.goto("stories/family-quest/index.html");
-    const step = page.locator("#steps > li:visible");
-    await expect(step).toHaveCount(1);
-    await expect(step).toContainText("Start Bedtime now");
     expect(asked).toEqual([]);
-    await page.getByRole("link", { name: "Start the demo" }).press("Enter");
+    const start = page.getByRole("link", { name: "Start the demo" });
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await start.press("Enter");
     await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
-    // The step and the phone are on the screen together, so nobody has to scroll between them.
-    await page.locator(".tour").evaluate((e) => e.scrollIntoView({ block: "start", behavior: "instant" }));
-    await expect(step.getByRole("heading")).toBeInViewport({ ratio: 1 });
-    expect(await page.locator("iframe").evaluate((e) => Math.min(innerHeight, e.getBoundingClientRect().bottom) - e.getBoundingClientRect().top)).toBeGreaterThan(400);
-    for (let i = 2; i <= 5; i++) { await page.getByRole("button", { name: "Next step" }).click(); await expect(page.locator("#tour-count")).toHaveText(`Step ${i} of 5`); await expect(step.getByRole("heading")).toBeFocused(); }
+    const step = page.locator("#steps > li:visible"), at = () => page.frames()[1]!.url().split("#/")[1];
+    // The app gets most of the window, with the step beside it or above it.
+    const app = (await page.locator("iframe").boundingBox())!;
+    expect(app.width * app.height).toBeGreaterThan(width * 800 * 0.7);
+    expect(app.y + app.height).toBeLessThanOrEqual(800);
+    const go = ["today", "rewards", "calm", "today"];
+    for (const [i, screen] of go.entries()) {
+      if (i) await page.getByRole("button", { name: "Next step" }).click();
+      await expect(page.locator("#tour-count")).toHaveText(`Step ${i + 1} of 4`);
+      await expect(step).toHaveCount(1);
+      await expect(step.getByRole("heading")).toBeFocused();
+      await expect.poll(at).toBe(screen);
+    }
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect.poll(at).toBe("calm");
+    await page.getByRole("button", { name: "Next step" }).click();
     await expect(page.getByRole("button", { name: "Next step" })).toBeHidden();
-    await expect(page.getByRole("link", { name: "See the three apps I built" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "See the three apps I built" })).toBeInViewport({ ratio: 1 });
     await expect(page.locator("iframe")).toHaveCount(1);
+    await page.getByRole("button", { name: "Close" }).click();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await expect(start).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
