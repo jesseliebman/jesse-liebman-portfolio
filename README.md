@@ -68,8 +68,6 @@ All links are relative, so it works at a project-site path such as `/jesse-liebm
 - Career figures on the site were confirmed by Jesse, and tests hold their exact wording.
 
 ## License
-The code is under the [MIT License](LICENSE). The license covers the code only.
-
-The stories, case studies, pictures and career text are © 2026 Jesse Liebman, all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says which is which, including in files that hold both.
+The source code is under the [MIT License](LICENSE). Original written content, case studies, demonstration narratives, screenshots and visual assets are © 2026 Jesse Liebman, all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says which is which, including in files that hold both.
 
 The Archivo font has [its own license](src/assets/ARCHIVO-LICENSE.txt).
