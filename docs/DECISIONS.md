@@ -65,5 +65,6 @@
 
 - Overpass is for reading and pressing. Source Serif italic is for quiet lines and the line to remember. White on the project's colour marks the words in a headline that carry the point. One font for everything read as flat.
 - Every style, script and picture has a stamp of its contents in its address. GitHub Pages lets a browser keep a file for ten minutes, so a new page could be shown with old styles. A test holds this.
-- Family Quest runs inside a page here. "Start the demo" opens it over the whole window with a four-step walkthrough beside it, because a phone-sized frame hid the buttons the steps asked for. Each step opens its own screen in the app by address (`#/today`, `#/rewards`, `#/calm`), so those addresses have to keep working. It is the only thing on the site from another host, and nothing is asked of that host until the visitor presses "Start the demo". A test holds that too. Without scripts, the button opens the demo at its own address.
+- Family Quest runs inside a page here, with a walkthrough beside it. It is the only thing on the site from another host, and nothing is asked of that host until the visitor presses "Start the demo". A test holds that too. Without scripts, the button opens the demo at its own address.
+- The Family Quest demo is off the site for now: no link, no frame. A test holds that. Its page stays at its address, without a link from the homepage.
 - Each app ends with the other two apps, by the question each one answers, and a way back to this site.

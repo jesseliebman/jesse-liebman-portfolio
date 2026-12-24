@@ -89,7 +89,8 @@ describe("homepage and work stories", () => {
     expect(meta("twitter:card")).toBe("summary_large_image");
   });
   it("links every story, and opens every app and its case study", () => {
-    for (const p of pages.keys()) if (p !== "index.html") expect(home).toContain(`href="${p}"`);
+    // The Family Quest page has no link while its demo is offline.
+    for (const p of pages.keys()) if (!["index.html", "stories/family-quest/index.html"].includes(p)) expect(home).toContain(`href="${p}"`);
     for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) {
       expect(home).toContain(`href="https://jesseliebman.github.io/${s}/"`);
       expect(home).toContain(`href="case-studies/${s}/index.html"`);
@@ -107,12 +108,12 @@ describe("homepage and work stories", () => {
     expect(words).toBeLessThanOrEqual(335);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
-  it("links only the public Family Quest demo, never its private source", () => {
-    expect(home).toContain('href="https://familia-quest-demo.web.app"');
+  it("sends nobody to the Family Quest demo while it is offline, and never to its private source", () => {
+    expect([...pages.values()].join()).not.toMatch(/familia-quest/i);
     expect([...pages.values()].join()).not.toMatch(/github\.com\/jesseliebman\/[^"]*(quest|familia)/i);
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
-    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
+    const src = [...pages.values()].join() + ["home.css", "home.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
     expect(src).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);
   });

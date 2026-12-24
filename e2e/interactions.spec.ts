@@ -134,39 +134,3 @@ for (const path of reading)
     });
     expect(bad).toEqual([]);
   });
-
-for (const width of [320, 390, 1280])
-  test(`the Family Quest walkthrough goes one step at a time, and asks nothing of the demo until it's started, at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    const asked: string[] = [];
-    await page.route(/familia-quest-demo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<h1>The demo</h1>" }); });
-    await page.goto("stories/family-quest/index.html");
-    expect(asked).toEqual([]);
-    const start = page.getByRole("link", { name: "Start the demo" });
-    await expect(start).toBeInViewport({ ratio: 1 });
-    await start.press("Enter");
-    await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
-    const step = page.locator("#steps > li:visible"), at = () => page.frames()[1]!.url().split("#/")[1];
-    // The app gets most of the window, with the step beside it or above it.
-    const app = (await page.locator("iframe").boundingBox())!;
-    expect(app.width * app.height).toBeGreaterThan(width * 800 * 0.7);
-    expect(app.y + app.height).toBeLessThanOrEqual(800);
-    const go = ["today", "rewards", "calm", "today"];
-    for (const [i, screen] of go.entries()) {
-      if (i) await page.getByRole("button", { name: "Next step" }).click();
-      await expect(page.locator("#tour-count")).toHaveText(`Step ${i + 1} of 4`);
-      await expect(step).toHaveCount(1);
-      await expect(step.getByRole("heading")).toBeFocused();
-      await expect.poll(at).toBe(screen);
-    }
-    await page.getByRole("button", { name: "Back" }).click();
-    await expect.poll(at).toBe("calm");
-    await page.getByRole("button", { name: "Next step" }).click();
-    await expect(page.getByRole("button", { name: "Next step" })).toBeHidden();
-    await expect(page.getByRole("link", { name: "See the three apps I built" })).toBeInViewport({ ratio: 1 });
-    await expect(page.locator("iframe")).toHaveCount(1);
-    await page.getByRole("button", { name: "Close" }).click();
-    await expect(page.locator("iframe")).toHaveCount(0);
-    await expect(start).toBeFocused();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  });
