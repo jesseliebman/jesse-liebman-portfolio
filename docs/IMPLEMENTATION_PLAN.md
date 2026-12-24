@@ -1,5 +1,7 @@
 # Phased Implementation Plan
 
+> **A record of the first release (2026-12-21).** The test counts below are from that date. All four sites have been redesigned since. What is left to do is in [BACKLOG.md](BACKLOG.md).
+
 Gate rule: a phase is done only when its exit criteria are met and tests pass.
 
 | Phase | Scope | Exit criteria |

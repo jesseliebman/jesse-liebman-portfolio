@@ -20,8 +20,10 @@
 - The case study quotes 30 criteria and 42 tests; a test asserts those strings so a change in QueryForge prompts a content update. (Manual sync; there is no cross-repo automation.)
 
 - Update (2026-12-22): QueryForge was rebuilt around a fictional media company. The case study now quotes 77 criteria, 99 automated and 30 end-to-end tests, and must be merged the same day as QueryForge PR 2. Until then the live demo is still the retail version.
+- Update (2026-12-24): The new QueryForge is live. Current counts are in `src/content.ts`, where tests hold them, and are no longer repeated here.
 
 ## ADR-006: Light theme only, system fonts
+- The font part was replaced by ADR-007. The site is still light only.
 - Fast, private (no font requests), and consistent with QueryForge. Dark mode is a later enhancement.
 
 ## ADR-007: Case studies start with the short version
@@ -42,3 +44,18 @@
 - Family Quest shows a real screen from its public demo instead of a toy that ended on "Get your skates!". What the page says about it was checked against the app.
 - The closing line "Got a report that takes 21 days?" is gone. It only made sense to somebody who remembered the card at the top.
 - The menu of apps in the opening is gone too, because the apps are now the next thing on the page.
+
+## ADR-010: The build that passed the tests is the one that gets published
+- The deploy workflow used to run the unit tests only. Browser tests in a separate workflow could fail without stopping it.
+- Now one job checks, builds, runs the browser tests on that build, and uploads it. A second job publishes it, and is the only one allowed to.
+- Rejected: deploying after the CI workflow finishes, which builds twice and publishes the build nobody tested.
+- Cost: a slower release. The steps are also written out in both `ci.yml` and `deploy.yml`, so a test checks that they match.
+- Playwright is pinned to an exact version, because each version needs its own browser.
+
+## ADR-011: Share pictures are type and color, drawn by a script
+- A screenshot of an app is out of date as soon as the app changes. The headline and the product's color last longer.
+- `npm run share` draws them from the headlines on the site. It is run by hand and the pictures are committed, so the build stays the same on every machine.
+
+## ADR-012: MIT for the code, all rights reserved for the rest
+- Anybody can reuse the generator, the tests and the styles.
+- The stories, case studies, pictures and career text are one person's history, so the license doesn't cover them. The README says so, and `LICENSE` holds only the standard text so tools can recognize it.

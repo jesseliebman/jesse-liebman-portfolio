@@ -4,8 +4,9 @@
 src/content.ts (typed data) ─► src/render.ts: buildPages(site) ─► Map<path, html>
                                                     │
                        scripts/build.ts writes ◄────┘   dist/index.html
-                       + copies style.css                dist/case-studies/<slug>/index.html
-                                                         dist/assets/style.css
+                                                         dist/case-studies/<slug>/index.html
+                       + copies src/assets               dist/assets/
+                       + sitemap(pages)                  dist/sitemap.xml
 
 src/home/ (HTML) ─► src/home.ts: homePages() ─► dist/index.html, dist/stories/<name>/index.html
 ```
@@ -26,6 +27,16 @@ src/home/ (HTML) ─► src/home.ts: homePages() ─► dist/index.html, dist/st
 7. No placeholder text, and career figures appear only in their confirmed wording.
 8. Every case study has the same eight sections, in the same order.
 
+## Checked in a browser
+`npm run e2e` opens every page in `dist/`, at the same path the live site uses. It finds the pages by looking in `dist/`, so a new page is covered without adding it to a list.
+
+1. No sideways scroll at 320, 345, 820 and 1440px, with everything folded and unfolded.
+2. axe finds nothing at 345, 820 and 1440px, in the same states.
+3. Every internal link, picture and file is there, and every `#fragment` has a target.
+4. The report-card button and the case-study choices work by mouse and keyboard.
+
+It checks what the pages do, not what they say, so a wording change doesn't break it. It never rebuilds `dist/`. The deploy workflow uploads the same files it tested.
+
 ## Extending
-- New page type: add a render function and register it in `buildPages`.
+- New page type: add a render function and register it in `buildPages`. The sitemap and the browser tests pick it up.
 - Search, blog, or dark mode are out of scope for the MVP.
