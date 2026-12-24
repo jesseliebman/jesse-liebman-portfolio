@@ -123,7 +123,7 @@ const tens = (t: { label: string; n: number }) =>
 
 /** Native disclosure elements sharing a name: opening one closes the others, by mouse or keyboard, with no script. */
 const choice = (c: Choice, i: number) => `<details name="try"${i === 0 ? " open" : ""}><summary>${esc(c.label)}</summary>
-<div class="result"><p class="answer">${esc(c.answer)}</p>${(c.tens ?? []).map(tens).join("")}${c.seen ? `<p class="seen">${esc(c.seen)}</p>` : ""}<p>${esc(c.note)}</p></div></details>`;
+<div class="result"><p class="answer">${esc(c.answer)}</p>${(c.tens ?? []).map(tens).join("")}${c.seen ? `<p class="seen">${esc(c.seen)}</p>` : ""}<p>${esc(c.note)}</p>${c.then ? `<p class="seen">${esc(c.then)}</p>` : ""}</div></details>`;
 
 export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const root = "../../";
@@ -141,6 +141,7 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
 <p class="name">${esc(cs.title)}</p>
 <h1>${knockout(cs)}</h1>
 <p class="lede">${esc(cs.oneLiner)}</p>
+<p class="part">${esc(cs.role)}</p>
 <p class="actions">${demo}${repo}</p>
 </div></div>
 ${section("short", "The short version", `<div class="brief"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div class="did"><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
@@ -150,7 +151,7 @@ ${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => 
 ${fold("learned", "What I got wrong first", `<ol class="learned">${cs.learned.map((l) => `<li><div><b>First</b><h3>${esc(l.before)}</h3></div><div class="now"><b>What happened</b><p>${esc(l.after)}</p></div></li>`).join("")}</ol>`)}
 ${fold("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
 ${fold("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Known gaps</h3>${list(cs.proof.gaps)}</div></div>
-<dl class="meta"><div><dt>My part</dt><dd>${esc(cs.role)}</dd></div><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${stands}</dd></div></dl>`, "bone", "Known gaps, too")}
+<dl class="meta"><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${stands}</dd></div></dl>`, "bone", "Known gaps, too")}
 ${section("next", "What I'd do next", `<p class="lede">${esc(cs.next)}</p><p class="actions"><a class="btn" href="${root}case-studies/${esc(following.slug)}/index.html">Next: ${esc(following.title)}</a><a href="${root}index.html#work">All the systems I created</a></p>`)}
 </article>`;
   return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body,

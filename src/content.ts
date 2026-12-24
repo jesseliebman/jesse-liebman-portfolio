@@ -29,6 +29,8 @@ export interface Choice {
   note: string;
   /** What somebody really saw, or where it was written. */
   seen?: string;
+  /** The caution that has to be read with the answer. */
+  then?: string;
   /** Shown as dots out of ten. */
   tens?: { label: string; n: number }[];
 }
@@ -41,6 +43,7 @@ export interface CaseStudy {
   /** The part of the headline that is knocked out in the project's colour. */
   payoff: string;
   oneLiner: string;
+  /** What I decided, what AI drafted, and what runs inside. Shown near the top. */
   role: string;
   company: string;
   status: string;
@@ -156,7 +159,7 @@ export const site: Site = {
       headline: "Same question. Three answers. Nobody told you.",
       payoff: "Nobody told you.",
       oneLiner: "Ask in plain words. Get an answer, or a straight no.",
-      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based.",
       company: "Moosetail Media, made up. A cartoon, a movie and a game about a space dog.",
       status: "The live demo is the version on this page.",
       demoLabel: "Open QueryForge",
@@ -176,7 +179,7 @@ export const site: Site = {
         choices: [
           { label: "Still playing after 30 days", answer: "The TV show wins.", tens: [{ label: "From the TV show", n: 8 }, { label: "From ads", n: 5 }], note: "Easy. Buy more TV show." },
           { label: "Still playing after 90 days", answer: "The TV show wins again.", tens: [{ label: "From the TV show", n: 6 }, { label: "From ads", n: 3 }], note: "Still easy. Nobody has asked about money yet." },
-          { label: "Still paying after 90 days", answer: "Now the ads win.", tens: [{ label: "From the TV show", n: 3 }, { label: "From ads", n: 5 }], note: "Same players, opposite answer. Whoever picks the meaning picks the winner. That should be a person." },
+          { label: "Still paying after 90 days", answer: "Now the ads lead. Read the catch.", tens: [{ label: "From the TV show", n: 3 }, { label: "From ads", n: 5 }], note: "Same players, opposite answer. Whoever picks the meaning picks the winner. That should be a person.", then: "The catch: a Season Pass is paid up front, so somebody can quit and still count as paying. More of the ad players bought one. So check who still plays, and that's the TV show again." },
         ],
       },
       picture: { file: "queryforge.jpg", alt: "QueryForge answering a question: TV Show keeps far more players, shown as 6 of 10 against 3 of 10 for Social Ads.", caption: "The answer comes first, in a sentence. Made-up company, made-up numbers." },
@@ -219,7 +222,7 @@ export const site: Site = {
       headline: "Everybody knew why people quit. Nobody had checked.",
       payoff: "Nobody had checked.",
       oneLiner: "Find the real problem before you pay to fix the wrong one.",
-      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based, and the AI in it is simulated.",
       company: "Shelfmate, made up. A tool that helps small shops sell online.",
       status: "The live demo is the version on this page.",
       earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/first-version/" },
@@ -283,7 +286,7 @@ export const site: Site = {
       headline: "The answer was in somebody's goodbye interview.",
       payoff: "goodbye interview.",
       oneLiner: "Turn what a team knows into one page people can use.",
-      role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
+      role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based.",
       company: "Pillow Fort, made up. A site that reviews mattresses.",
       status: "The live demo is the version on this page.",
       earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/capability-atlas/first-version/" },

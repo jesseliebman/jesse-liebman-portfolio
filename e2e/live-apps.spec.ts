@@ -22,3 +22,29 @@ test("typing the QueryForge card's question into the live app gives the result o
     await expect(rows.nth(i)).toContainText(share!);
   }
 });
+
+test("the live app gives the same three results as the QueryForge case study, and the same caution", async ({ page }) => {
+  test.skip(!process.env.LIVE_APPS, "asks the live app; set LIVE_APPS=1");
+  await open(page, "index.html");
+  const question = await page.locator(".apps .qf h3").innerText();
+  await open(page, "case-studies/queryforge/index.html");
+  const app = (await page.getByRole("link", { name: "Open QueryForge" }).getAttribute("href"))!;
+  const claims = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => ({
+    meaning: d.querySelector("summary")!.textContent!,
+    tens: [...d.querySelectorAll(".ten p")].map((p) => Number(/(\d+) of 10/.exec(p.textContent!)![1])),
+  })));
+  expect(claims).toHaveLength(3);
+  for (const { meaning, tens } of claims) {
+    await page.goto(app);
+    await page.getByText("Ask your own question", { exact: true }).click();
+    await page.getByLabel("Ask a question about the data").fill(question);
+    await page.keyboard.press("Enter");
+    await page.locator("#clarify").getByRole("button", { name: meaning }).click();
+    await expect(page.locator("#answer")).toContainText(meaning);
+    // The full table has every channel. The first screen names only the top one and one other.
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    const share = async (channel: string) => Number(/([\d.]+)%/.exec(await page.getByRole("row", { name: new RegExp(`^${channel}`) }).first().innerText())![1]);
+    expect([Math.round(await share("TV Show") / 10), Math.round(await share("Social Ads") / 10)], meaning).toEqual(tens);
+    if (meaning.startsWith("Still paying")) await expect(page.locator("main")).toContainText("Season Pass players pay up front");
+  }
+});

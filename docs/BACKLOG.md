@@ -9,7 +9,6 @@ None of this blocks a release. A release waits only for something broken, mislea
 - Watch somebody use each app for the first time, with nobody helping.
 
 ## Apps
-- QueryForge: link to its case study from the first screen, as the other two apps do.
 - ProductFoundry and Atlas: decide how long to keep the first versions at `first-version/`.
 
 ## Portfolio

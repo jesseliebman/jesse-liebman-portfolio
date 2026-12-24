@@ -148,6 +148,19 @@ describe("content honesty and safety", () => {
     expect(label("proof")).toContain("Known gaps");
     expect(html).not.toContain("<script");
   });
+  it.each(site.caseStudies.map((c) => c.slug))("%s: says what I decided, what AI drafted and that the app is rule-based, near the top and without a press", (slug) => {
+    const top = /<div class="case-top">.*?<section/s.exec(pages.get(`case-studies/${slug}/index.html`)!)![0];
+    expect(top).not.toContain("<details");
+    expect(text(top)).toContain("I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based");
+    expect(text(top).includes("the AI in it is simulated")).toBe(slug === "productfoundry-ai");
+    expect(text(top)).not.toMatch(/\b(hour|day|week|month)s?\b/i);
+  });
+  it("the QueryForge study never leaves the ads looking like the better buy", () => {
+    const paying = site.caseStudies[0]!.tryIt.choices[2]!;
+    expect(paying.answer).not.toMatch(/win/i);
+    expect(paying.then).toMatch(/Season Pass.*up front.*still plays.*TV show/);
+    expect(site.caseStudies[0]!.next).toContain("nobody can say if the show is the better buy");
+  });
   it("every piece of case-study copy is on its page", () => {
     const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
     for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`)!.replace(/<\/?code>/g, ""), s).toContain(esc(s.replace(/^> |`/g, "")));
