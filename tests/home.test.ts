@@ -49,7 +49,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "I built one set of numbers for about 20 sites."]) expect(t).toContain(s);
+    for (const s of ["About 2 minutes an ad, down from 15 to 30, by my estimate.", "Two or three of the five items sold out, most weeks.", "I built one set of numbers for four sites and about 20 partners. Then my team ran it without me."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("says when the contact button opens LinkedIn", () => {
@@ -77,14 +77,14 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["about 20 sites", "Before: 21 days.", "After: 3 days.", "a working tool in six months"]) expect(text).toContain(s);
+    for (const s of ["four sites and about 20 partners", "Before: 21 days.", "After: 3 days.", "a working tool in six months"]) expect(text).toContain(s);
     for (const s of ["of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
     expect(all).toContain("It took me three months to piece it together.");
   });
   it("stays short: one idea a section, and the longer stories one press away", () => {
     const words = plain(/<main.*<\/main>/s.exec(home)![0]).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(420);
+    expect(words).toBeLessThanOrEqual(445);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {

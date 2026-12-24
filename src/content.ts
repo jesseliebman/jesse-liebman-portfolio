@@ -146,7 +146,7 @@ export const site: Site = {
     { label: "Portfolio source", url: "https://github.com/jesseliebman/jesse-liebman-portfolio" },
   ],
   dataNote:
-    "Every project here uses a fictional scenario and synthetic data, and was built independently. No employer code, data, documents, or branding is used.",
+    "Every project here uses a fictional scenario and synthetic data, and was built from scratch. No employer code, data, documents, or branding is used.",
   caseStudies: [
     {
       slug: "queryforge",
