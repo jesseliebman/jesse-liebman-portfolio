@@ -99,10 +99,17 @@ describe("content honesty and safety", () => {
   it("states the synthetic-data and independence note on every page", () => {
     for (const [path, html] of entries.filter(([p]) => !p.startsWith("stories/"))) expect(html, path).toContain("No employer code, data, documents, or branding");
   });
-  it("makes no unverifiable claims: no employer names or numeric experience claims in site copy", () => {
-    const all = JSON.stringify(site);
-    expect(all).not.toMatch(/\b\d+\+?\s*years\b/i);
-    expect(all).not.toMatch(/warner|wbgames|\bwb games\b/i);
+  it("makes no numeric experience claims in site copy", () => {
+    expect(JSON.stringify(site)).not.toMatch(/\b\d+\+?\s*years\b/i);
+  });
+  /** PRIVATE_WORDS is an optional comma-separated list, kept outside the repository. Failures give the position in the list, never the word. */
+  it("no built page contains a word from the private list, when there is one", () => {
+    const words = (process.env.PRIVATE_WORDS ?? "").split(",").map((w) => w.trim()).filter(Boolean);
+    const found = words.flatMap((w, i) => {
+      const re = new RegExp(`(?<![a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "i");
+      return entries.filter(([, html]) => re.test(html)).map(([path]) => `word ${i + 1} is on ${path}`);
+    });
+    expect(found).toEqual([]);
   });
   it("planned projects are not presented as built", () => {
     for (const p of site.projects.filter((x) => x.status === "planned")) {
