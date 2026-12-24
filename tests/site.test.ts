@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { posix } from "node:path";
 import { site, type Site } from "../src/content.ts";
 import { homePages } from "../src/home.ts";
-import { buildPages, esc, renderHome, safeUrl } from "../src/render.ts";
+import { buildPages, esc, renderHome, safeUrl, SITE_URL } from "../src/render.ts";
 
 const pages = new Map([...buildPages(site), ...homePages()]);
 const entries = [...pages.entries()];
@@ -45,11 +45,21 @@ describe("links", () => {
       if (hash) expect(pages.get(target)!.includes(`id="${hash}"`), `${path} -> #${hash}`).toBe(true);
     }
   });
-  it.each(entries)("%s: external links are https, noopener, and flagged as new tab", (_p, html) => {
+  it.each(entries)("%s: external links are https and noopener", (_p, html) => {
     for (const m of html.matchAll(/<a [^>]*href="(https?:[^"]*)"[^>]*>/g)) {
       expect(m[1]).toMatch(/^https:/);
       expect(m[0]).toContain('rel="noopener noreferrer"');
     }
+  });
+  it.each(site.caseStudies.map((c) => c.slug))("%s: every link opens in the same tab, and the nav matches the homepage", (slug) => {
+    const html = pages.get(`case-studies/${slug}/index.html`)!;
+    expect(html).toContain(`href="https://jesseliebman.github.io/${slug}/" rel="noopener noreferrer">Open `);
+    expect(html).not.toMatch(/target=|new tab/);
+    const nav = /<nav[^>]*>(.*?)<\/nav>/s.exec(html)![1]!;
+    expect([...nav.matchAll(/<a href="[^"]*#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
+  });
+  it.each(["productfoundry-ai", "capability-atlas"])("%s: saying the first version is still there links to it", (slug) => {
+    expect(pages.get(`case-studies/${slug}/index.html`)).toContain(`<a href="https://jesseliebman.github.io/${slug}/first-version/" rel="noopener noreferrer">The first version is still there too.</a>`);
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };
@@ -127,6 +137,37 @@ describe("content honesty and safety", () => {
     expect(html.match(/<details name="try" open>/g)).toHaveLength(1);
     expect(cs.learned.length).toBeGreaterThanOrEqual(3);
     expect(existsSync(new URL(`../src/assets/${cs.picture.file}`, import.meta.url))).toBe(true);
+  });
+  it.each(site.caseStudies.map((c) => c.slug))("%s: the short version, the choices and the calls are open; the rest is one press away under a label that names it", (slug) => {
+    const html = pages.get(`case-studies/${slug}/index.html`)!;
+    const section = (id: string) => new RegExp(`<section[^>]*aria-labelledby="${id}">.*?</section>`, "s").exec(html)![0];
+    for (const id of ["story", "learned", "ai", "proof"]) expect(section(id), id).toMatch(new RegExp(`<details><summary><h2 id="${id}">`));
+    for (const id of ["short", "calls", "next"]) expect(section(id), id).not.toContain("<details");
+    const label = (id: string) => text(/<summary>(.*?)<\/summary>/s.exec(section(id))![1]!);
+    expect(label("learned")).toContain("What I got wrong first");
+    expect(label("proof")).toContain("Known gaps");
+    expect(html).not.toContain("<script");
+  });
+  it("every piece of case-study copy is on its page", () => {
+    const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
+    for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`), s).toContain(esc(s));
+  });
+  it("uses one name for ProductFoundry on every page", () => {
+    for (const [path, html] of entries) expect(html, path).not.toContain("ProductFoundry AI");
+  });
+  it.each(site.caseStudies.map((c) => c.slug))("%s: has the tags a shared link needs, and an icon", (slug) => {
+    const html = pages.get(`case-studies/${slug}/index.html`)!, url = `${SITE_URL}case-studies/${slug}/`;
+    const og = (k: string) => new RegExp(`<meta property="og:${k}" content="([^"]+)">`).exec(html)?.[1];
+    expect(SITE_URL).toBe("https://jesseliebman.github.io/jesse-liebman-portfolio/");
+    expect(html).toContain(`<link rel="canonical" href="${url}">`);
+    expect(og("url")).toBe(url);
+    expect(og("title")).toBe(/<title>([^<]+)</.exec(html)![1]);
+    expect(og("description")).toBe(/<meta name="description" content="([^"]+)"/.exec(html)![1]);
+    expect(og("type")).toBe("article");
+    expect(og("image")).toBe(`${SITE_URL}assets/share-${slug}.png`);
+    expect(og("image:alt")).toBeTruthy();
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).toContain('<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">');
   });
   it("every case study describes the version its demo link opens", () => {
     for (const cs of site.caseStudies) {

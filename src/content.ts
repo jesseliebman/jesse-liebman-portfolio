@@ -42,6 +42,8 @@ export interface CaseStudy {
   role: string;
   company: string;
   status: string;
+  /** Where the earlier version still runs, and the sentence that links to it. */
+  earlier?: { text: string; url: string };
   demoLabel: string;
   short: { problem: string; did: string; soWhat: string };
   story: string[];
@@ -114,7 +116,7 @@ export const site: Site = {
     },
     {
       slug: "productfoundry-ai",
-      name: "ProductFoundry AI",
+      name: "ProductFoundry",
       tagline: "Find the real problem before you pay to fix the wrong one.",
       summary:
         "Leadership hands you one vague sentence. Sort what people saw from what people say, pick the problem, pick the fix, and write down why. A simulated AI drafts along the way. You decide.",
@@ -209,12 +211,13 @@ export const site: Site = {
     },
     {
       slug: "productfoundry-ai",
-      title: "ProductFoundry AI",
+      title: "ProductFoundry",
       headline: "Everybody knew why people quit. Nobody had checked.",
       oneLiner: "Find the real problem before you pay to fix the wrong one.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Shelfmate, made up. A tool that helps small shops sell online.",
-      status: "The live demo is the version on this page. The first version is still there too.",
+      status: "The live demo is the version on this page.",
+      earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/first-version/" },
       demoLabel: "Open ProductFoundry",
       short: {
         problem: "Leadership says: too many people quit before they finish setup, fix it. Everybody in the meeting already knows why.",
@@ -249,10 +252,10 @@ export const site: Site = {
       ai: {
         helped: "It drafted the code, the tests and the write-ups. It let me try an idea before I committed to it, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "The problem, the choice and the reason. If a person didn't decide it, it isn't decided.",
-        inside: "The AI in the app is simulated. Its drafts were written in advance, and every one of them is labeled.",
+        inside: "The AI in the app is simulated, and the page says so. Its drafts were written in advance.",
       },
       proof: {
-        plain: "Point at anything in the plan and you can follow it back: what it has to do, what we decided, what the problem was, and who really saw it.",
+        plain: "Point at anything the plan has to do and you can follow it back: what we decided, what the problem was, and who really saw it.",
         facts: [
           "35 acceptance criteria were written before the first version was built.",
           "66 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
@@ -274,7 +277,8 @@ export const site: Site = {
       oneLiner: "Take what a team knows, scattered all over the place, and turn it into one page people can use.",
       role: "I picked the problem, made the product calls and set the tests. AI drafted the code.",
       company: "Pillow Fort, made up. A site that reviews mattresses.",
-      status: "The live demo is the version on this page. The first version is still there too.",
+      status: "The live demo is the version on this page.",
+      earlier: { text: "The first version is still there too.", url: "https://jesseliebman.github.io/capability-atlas/first-version/" },
       demoLabel: "Open Capability Atlas",
       short: {
         problem: "Somebody wants to rebuild a page. The team that could tell them if it'll help has never written down what it knows in one place.",
