@@ -121,8 +121,10 @@ describe("homepage and work stories", () => {
     expect(after).not.toMatch(/<text/);
   });
   it("says what the ad budget tool changed, without claiming its product decisions", () => {
-    const row = plain(/<li><p class="where">A much bigger company.*?<\/li>/s.exec(section("stories"))![0]);
+    const row = plain(/<li><p class="where">A large company.*?<\/li>/s.exec(section("stories"))![0]);
     expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used every Monday, then checked every quarter.");
+    // "Much bigger" only made sense next to the row above it.
+    expect(all).not.toMatch(/much bigger company/i);
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
     // The page says whose math it was, and leaves out figures nobody has confirmed.
     const story = plain(pages.get("stories/budget-tool/index.html")!);
