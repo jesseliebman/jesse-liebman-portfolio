@@ -155,6 +155,9 @@ describe("homepage and work stories", () => {
     expect(tour).toContain("Nana can look at everything. She can only check things off on her shift days.");
     expect(tour).not.toContain("Nana sees her shift");
   });
+  it("says what kinds of work the stories come from", () => {
+    expect(plain(section("how"))).toContain("How I work I've done marketing, analytics, program management and product.");
+  });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
     expect(home).not.toMatch(/mailto:|tel:|<form/);

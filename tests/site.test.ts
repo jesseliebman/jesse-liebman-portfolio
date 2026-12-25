@@ -225,6 +225,12 @@ describe("content honesty and safety", () => {
     expect(atlas).not.toMatch(/pillow fort|marigold|slider|goodbye interview|obsidian/i);
     expect(atlas).toContain("because I haven't measured that");
   });
+  it("the QueryForge study tells the mistake that taught the app to refuse, in the past tense", () => {
+    const qf = text(pages.get("case-studies/queryforge/index.html")!);
+    expect(qf).toContain("Right number, wrong question.");
+    // That version took typed questions. The one on the page doesn't, so it can't be told as something it does now.
+    expect(qf).toContain("I asked an early version for results by country");
+  });
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
     expect(all).toContain("Moosetail Media");
