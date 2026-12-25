@@ -108,7 +108,8 @@
 ## Capability Atlas is about a team people couldn't see
 
 - The app's front page was rebuilt, so the card, the study, its picture and its share picture were too. The mattress story is gone from all of them, and a ferry company that replaced it for a day never got here. The study talks only about the version its button opens, so the first version's link and test counts are gone too.
-- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The disagreement on the page is the app's made-up one.
+- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The files on the page are the app's made-up ones.
+- The app was rebuilt again once Jesse shared a page from the real rebuild. It's now about sorting what a team knows by what people ask, not about one disagreement, so the card, the choices, the decisions and the picture follow. Only the shape of the real page is used, never its words, numbers or names.
 - It claims no time saved and no faster onboarding, because neither has been seen. A test holds that line.
 - "One person's head, written down" no longer says Atlas came from the same problem. It came from a different one.
 
