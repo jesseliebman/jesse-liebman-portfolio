@@ -227,7 +227,7 @@ describe("content honesty and safety", () => {
   });
   it("case studies name only the browsers each app's verification log records", () => {
     const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
-    expect(t("queryforge")).toContain("This version is tested in Chrome only so far.");
+    expect(t("queryforge")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on.");
     for (const slug of ["productfoundry-ai", "capability-atlas"]) {
       expect(t(slug), slug).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
     }

@@ -88,6 +88,6 @@
 
 - The card and case study used to be about choosing what "stick around" means. That is one check inside the real capability, which is pulling separate sources together, saying what can't be matched, and reporting it. The app was rebuilt around that, and so were these.
 - The story is told as it happened, without the employer, the games, the partners or any real number.
-- The study says it is tested in Chrome only. Change that when the app's own cross-browser run has passed for this version.
+- The study says it is tested in Chrome, Firefox and WebKit, because the app's own cross-browser run passed for this version. Safari itself and real phones are still listed as gaps.
 - This has to go live the same day as the new QueryForge. Merge QueryForge first, then this. Before then, `LIVE_APPS=1 QUERYFORGE_URL=<a local copy>` checks the two together.
 - A long story gets small headings ("## " in the content), and its first paragraph is larger. Inside closed sections the text is a size smaller, and lists have rules between items. About 3,600 characters used to share one size and weight.
