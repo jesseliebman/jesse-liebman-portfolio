@@ -111,3 +111,9 @@
 - The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The disagreement on the page is the app's made-up one.
 - It claims no time saved and no faster onboarding, because neither has been seen. A test holds that line.
 - "One person's head, written down" no longer says Atlas came from the same problem. It came from a different one.
+
+## ProductFoundry is about the ads
+
+- The app was rebuilt around a job I did: a sheet with everything but the words, screenshots into text, a first pass, questions, and a proposal to test. The card and case study now tell that, in the order it happened. The employer, the size of the sheet and every real number are left out.
+- The setup story stays, as where the earlier version came from. That version is still online, and the study links to it.
+- This has to go live the same day as the new ProductFoundry. Merge ProductFoundry first, then this.

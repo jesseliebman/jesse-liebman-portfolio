@@ -7,7 +7,7 @@ Personal site: a homepage, work stories, and a case study for each app. Static H
 | App | Purpose | Status |
 |---|---|---|
 | [QueryForge](https://github.com/jesseliebman/queryforge) | Pull separate sources together, find out what can't be matched, and get a checked report | [Live demo](https://jesseliebman.github.io/queryforge/) |
-| [ProductFoundry](https://github.com/jesseliebman/productfoundry-ai) | Check a reason before you build on it, then choose a fix and say why | [Live demo](https://jesseliebman.github.io/productfoundry-ai/) |
+| [ProductFoundry](https://github.com/jesseliebman/productfoundry-ai) | Turn screenshots of ads into text, see which ones do better, and propose a test | [Live demo](https://jesseliebman.github.io/productfoundry-ai/) |
 | [Capability Atlas](https://github.com/jesseliebman/capability-atlas) | Turn a team's page of links into a menu: what it can do, where it stops, and who to ask | [Live demo](https://jesseliebman.github.io/capability-atlas/) |
 
 `main` is the source of truth. Every push to it deploys, so start each change from the latest `main`, on its own branch.

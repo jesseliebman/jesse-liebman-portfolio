@@ -58,8 +58,8 @@ describe("links", () => {
     const nav = /<nav[^>]*>(.*?)<\/nav>/s.exec(html)![1]!;
     expect([...nav.matchAll(/<a href="[^"]*#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
   });
-  it.each(["productfoundry-ai"])("%s: saying the first version is still there links to it", (slug) => {
-    expect(pages.get(`case-studies/${slug}/index.html`)).toContain(`<a href="https://jesseliebman.github.io/${slug}/first-version/" rel="noopener noreferrer">The first version is still there too.</a>`);
+  it("productfoundry-ai: saying the earlier version is still there links to it", () => {
+    expect(pages.get("case-studies/productfoundry-ai/index.html")).toContain(`<a href="https://jesseliebman.github.io/productfoundry-ai/second-version/" rel="noopener noreferrer">The earlier version, about why people quit setup, is still there too.</a>`);
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };
