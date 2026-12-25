@@ -95,7 +95,9 @@ describe("homepage and work stories", () => {
   });
   it("says enough in each line for somebody who doesn't know the story, using only what the stories say", () => {
     for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams"]) expect(text).not.toContain(s);
-    expect(plain(section("how"))).toMatch(/score from 1 to 10.*trial and setup became customers/);
+    expect(plain(section("how"))).toMatch(/score from 1 to 10.*Most who finished the software trial became customers/);
+    // The figure is for people who finished the trial, not the trial and the setup.
+    expect(all).not.toMatch(/trial and (the )?setup/);
     expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
@@ -179,7 +181,7 @@ describe("homepage and work stories", () => {
   });
   it("states career facts the way they were confirmed", () => {
     for (const s of ["About 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
-    for (const s of ["of the people who finished the free trial and the setup, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
+    for (const s of ["of the people who finished the free trial, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
     expect(all).toContain("It took me three months to piece it together.");
   });

@@ -203,7 +203,7 @@ describe("content honesty and safety", () => {
   });
   it("states career figures the way they were confirmed", () => {
     const all = JSON.stringify(site);
-    expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
+    expect(all).toContain("of the folks who finished the free trial, more than nine in ten became customers");
     expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
     expect(all).not.toMatch(/\$1\.5 million|15 minutes/);
   });

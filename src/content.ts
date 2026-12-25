@@ -250,7 +250,7 @@ export const site: Site = {
         "## Then I could ask",
         "I connected our database to the agent, so it could pull how each ad was doing. I asked it about trends, and that helped me build the report. The report became a proposal: rewrite the words, test them, and have the numbers behind every change.",
         "## What came before it",
-        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
+        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial, more than nine in ten became customers.",
       ],
       tryIt: {
         title: "Which ads do better?",
