@@ -118,3 +118,12 @@
 - The app was rebuilt around a job I did: a sheet with everything but the words, screenshots into text, a first pass, questions, and a proposal to test. The card and case study now tell that, in the order it happened. The employer, the size of the sheet and every real number are left out.
 - The setup story stays, as where the earlier version came from. That version is still online, and the study links to it.
 - This has to go live the same day as the new ProductFoundry. Merge ProductFoundry first, then this.
+
+## One read-through after several changes at once
+
+- The homepage says "Real apps, made-up numbers." under the heading, before the first number, instead of after the last card. It took the place of "Three work questions, three demos." The words that make the clothing email and the trial rule clear to a stranger were paid for by that cut, so the limit is still 458.
+- Two stories said the same thing twice on one page: the minutes in "Reading every ad", and what is lost when somebody leaves. Each says it once now, and a test holds that.
+- The ProductFoundry study no longer counts the first version's tests. The page links to the second version as "the earlier version", so the counts read as if they were about that one. This replaces the line above that kept them.
+- Its trends are in the app's order, so the open one is no longer the one that falls apart.
+- In the Family Quest walkthrough, what Nana can check off depends on the day, so the step says the rule and not what today shows.
+- The live-app checks cover ProductFoundry and Capability Atlas too, and that each app links to the other two by the homepage's questions. A failure there can mean the app is behind, not this site.

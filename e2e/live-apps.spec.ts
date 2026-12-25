@@ -1,8 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { open } from "./site.ts";
 
 /**
- * Checks the QueryForge card and case study against the app itself, so it needs the network. Run it with LIVE_APPS=1.
+ * Checks the cards and case studies against the apps themselves, so it needs the network. Run it with LIVE_APPS=1.
  * QUERYFORGE_URL points it at another copy, to check the two together before a release.
  */
 const APP = process.env.QUERYFORGE_URL ?? "https://jesseliebman.github.io/queryforge/";
@@ -56,4 +56,86 @@ test("the second launch does what the QueryForge case study says it does", async
   await page.goto(`${APP}#launch=pilot`);
   await expect(page.locator("main")).toContainText("One is wrong.");
   await expect(page.locator("main")).toContainText("PDF");
+});
+
+const PF = "https://jesseliebman.github.io/productfoundry-ai/", CA = "https://jesseliebman.github.io/capability-atlas/", HOME = "https://jesseliebman.github.io/jesse-liebman-portfolio/";
+
+/** The question on each homepage card, by the address it opens. */
+async function cards(page: Page): Promise<Record<string, string>> {
+  await open(page, "index.html");
+  return Object.fromEntries(await page.locator(".apps > li").evaluateAll((all) => all.map((li) => [li.querySelector<HTMLAnchorElement>("a.btn")!.href, li.querySelector("h3")!.textContent!])));
+}
+
+/** An app ends with the other two, each by its homepage question, and a way back here. */
+async function endsWith(page: Page, questions: Record<string, string>, own: string): Promise<void> {
+  await expect(page.locator(`a[href="${HOME}"]`).first()).toBeVisible();
+  for (const [url, question] of Object.entries(questions)) if (url !== own) await expect.soft(page.locator(`main a[href="${url}"]`), url).toContainText(question);
+}
+
+test("QueryForge links to the other apps by their homepage questions, and back here", async ({ page }) => {
+  live();
+  const questions = await cards(page);
+  await page.goto(`${APP}#step=report`);
+  await endsWith(page, questions, "https://jesseliebman.github.io/queryforge/");
+});
+
+test("ProductFoundry says what its card and case study say, and links to the others and back here", async ({ page }) => {
+  live();
+  const questions = await cards(page), card = page.locator(".apps .pf");
+  const [sheet, pass] = await card.locator("dd").allInnerTexts();
+  await open(page, "case-studies/productfoundry-ai/index.html");
+  const choices = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => d.textContent!));
+  const press = (name: string | RegExp) => page.getByRole("button", { name }).first().click();
+  const main = page.locator("main");
+  await page.goto(PF);
+  await expect(page.getByRole("heading", { name: questions[PF]! })).toBeVisible();
+  await press("Turn the screenshots into text");
+  await press("Read the first one");
+  await press("Turn it into text");
+  await press("Check all 14 ads");
+  await expect(main).toContainText(`The sheet said all ${/\d+/.exec(sheet!)![0]} were live.`);
+  await expect(main).toContainText(`${/\d+/.exec(pass!)![0]} had a problem`);
+  await press("Connect the numbers");
+  // The deadline trend, with the holiday ad and without it.
+  const shown = async () => [...(await main.innerText()).matchAll(/(?:Ads with a deadline|All the others)\s+(\d+)/g)].map((m) => m[1]);
+  const [deadline] = choices.filter((c) => c.includes("Ads with a deadline"));
+  await press("Do ads with a deadline do better?");
+  expect(await shown()).toEqual(/(\d+) clicks for every 1,000 views\. All the others got (\d+)/.exec(deadline!)!.slice(1));
+  await press("Take out Holiday pies");
+  expect(await shown()).toEqual(/it's (\d+) against (\d+)/.exec(deadline!)!.slice(1));
+  await press("Pick a trend");
+  await press("Test this first");
+  await expect(main).toContainText("Two ads ran both ways, and saying “you” won each time.");
+  await press("It's a hunch. I haven't checked.");
+  await press("See your test");
+  await endsWith(page, questions, PF);
+});
+
+test("Capability Atlas says what its card and case study say, and links to the others and back here", async ({ page }) => {
+  live();
+  const questions = await cards(page);
+  const [file, item] = await page.locator(".apps .ca dd").allInnerTexts();
+  await open(page, "case-studies/capability-atlas/index.html");
+  const asks = await page.locator("#try").innerText();
+  const choices = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => ({ file: d.querySelector("summary")!.textContent!, answer: d.querySelector(".answer")!.textContent! })));
+  expect(choices).toHaveLength(3);
+  const main = page.locator("main"), press = (name: string | RegExp) => page.getByRole("button", { name }).first().click();
+  await page.goto(CA);
+  await expect(main).toContainText(asks);
+  for (const c of choices) {
+    await press(c.file);
+    // "Found it. Yes, it did." here is "Found it." there.
+    await expect(main, c.file).toContainText(/^[^.]+\./.exec(c.answer)![0]);
+  }
+  expect(choices.map((c) => c.file)).toContain(file);
+  await press("Sort the pile");
+  for (const q of ["What's working?", "Did it make a difference?", "What should we do next?"]) await press(q);
+  await press("See the new page");
+  await press(/^Sales forecast/);
+  await press(/^Budget planner/);
+  await press("See the whole menu");
+  await press(item!);
+  await expect(main).toContainText("Found it.");
+  await expect(main).toContainText("One press. In the pile, you opened 3 files.");
+  await endsWith(page, questions, CA);
 });
