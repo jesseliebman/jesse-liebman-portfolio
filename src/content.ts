@@ -170,16 +170,16 @@ export const site: Site = {
       },
       story: [
         "I've had to report on numbers from sources that don't share a common ID. You can compare the totals, but you can't match them person by person. I wanted a tool that says which is which.",
-        "> That piece is a black box for any company that sells through somebody else's store.",
+        "> The sale itself is a black box for any company that sells through somebody else's store.",
         "## What I built",
         "A way to work with what we did have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
         "## Why every query gets checked",
         "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
-        "## Then I did it again",
+        "## Every report is different",
         "The next report always has different sources. The process should stay the same.",
         "Then people see a report and want more. One team has an export to add. Another wants its own version. It's a one-off, so it can't wait for somebody to build a dashboard.",
         "## What the demo does with that",
-        "It has both launches. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
+        "It has two launches. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
@@ -308,7 +308,7 @@ export const site: Site = {
       },
       story: [
         "I've seen teams whose work nobody could find in one place. People had questions, and the team had a list of links. So I started with the questions: what can help, how ready it is and what backs the answer.",
-        "> Write down what's missing while you're still new enough to notice.",
+        "> Start with what people ask, not with what you have.",
       ],
       tryIt: {
         title: "Did the coupon bring in sales?",

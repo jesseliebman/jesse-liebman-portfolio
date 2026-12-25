@@ -101,7 +101,7 @@
 ## Each system is drawn before and after
 
 - "Systems I scaled" was five rows of text, so the change each one made had to be read. Each row now has a small drawing: gray is before, color is after. The sentence beside it still says it in words, and the drawing has a description for a screen reader. No words were added to the page, and its word limit is the same.
-- They show only what the site already said: about 20 partners on one report, budgets by feel and then every Monday, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
+- They show only what the site already said: about 20 partners on one report, budgets by feel and then Monday meetings, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
 - The ProductFoundry and Capability Atlas studies no longer count the new design's tests, for the reason QueryForge's doesn't: the numbers were already out of date. The first versions are finished, so theirs stay.
 - The Atlas study says a new document waits for a person to approve it. The app has done that since December 24, and the page never said so.
 
@@ -147,6 +147,8 @@
 - Jesse went through the results one at a time and approved new wording for the homepage, five stories and the three case studies. The tests hold the new words.
 - The stories now say who used each thing. The marketing team used the budget tool for its Monday meetings. I was the only one who used the three assistants, and I checked every result from the ad system myself.
 - The QueryForge and Capability Atlas studies open with the general problem. This replaces the lines above that say each story is told as it happened.
+- Lines that still said the old thing, or pointed at a paragraph that was replaced, were changed to match on the homepage, two stories and two case studies.
+- The homepage says the ad system took about 2 minutes and leaves out "plus my check", which the story says.
 - The Family Quest line on who chose what now takes two lines on a laptop, which the entry above already allows.
 - Rejected: cutting other homepage lines to make room.
-- Cost: the homepage goes from 458 words to 461. Jesse raised its limit from 458 to 461 to fit.
+- Cost: the first corrections took the homepage from 458 words to 461, so Jesse raised its limit from 458 to 461. The matching changes brought it back to 458.

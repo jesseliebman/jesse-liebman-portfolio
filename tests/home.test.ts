@@ -94,11 +94,11 @@ describe("homepage and work stories", () => {
     expect(side(email)[1]!.match(/class="(half|sheet)" x/g)).toEqual(['class="half" x', 'class="sheet" x', 'class="sheet" x']);
   });
   it("says enough in each line for somebody who doesn't know the story, using only what the stories say", () => {
-    for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams"]) expect(text).not.toContain(s);
+    for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams", "the next person could ask", "where the team can use them"]) expect(text).not.toContain(s);
     expect(plain(section("how"))).toMatch(/score from 1 to 10.*Most who finished the trial and the setup became customers/);
     // The figure is for people who finished the trial and the setup, so no page gives it for the trial alone.
     expect(all).not.toMatch(/finished the (free |software )?trial(?! and the setup)/);
-    expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
+    expect(plain(section("stories"))).toContain("I wrote the job down and built three AI assistants from it.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
   it("tells the advice not to use AI right after the line it shows, outside the numbered rules", () => {
