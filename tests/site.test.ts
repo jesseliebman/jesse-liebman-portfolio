@@ -167,6 +167,9 @@ describe("content honesty and safety", () => {
     expect(cs.story[0]).toContain("How each ad did was in a dashboard.");
     expect(pages.get("stories/best-ad/index.html")).toContain("How each one performed was in a dashboard.");
   });
+  it("the ProductFoundry study doesn't list luck as a gap, because the app works it out now", () => {
+    expect(JSON.stringify(site.caseStudies.find((c) => c.slug === "productfoundry-ai")!.proof.gaps)).not.toMatch(/luck/i);
+  });
   it("the QueryForge story leaves out who it was for", () => {
     expect(site.caseStudies[0]!.story[0]).toMatch(/^At work, /);
     expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");

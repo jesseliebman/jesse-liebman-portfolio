@@ -287,7 +287,6 @@ export const site: Site = {
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "It has three questions to ask. The simulated AI can't answer something new.",
-          "It doesn't work out whether a difference could be luck. A real test would have to.",
         ],
       },
       next: "Put a real AI model behind it, so you can bring your own screenshots.",
@@ -318,11 +317,11 @@ export const site: Site = {
         intro: "A leader wants to know. Which file would you open?",
         choices: [
           { label: "report_FINAL_v2.xlsx", answer: "Not this one.", seen: "Sales by store.", note: "There's nothing about the coupon." },
-          { label: "notes from March", answer: "Found it. Yes, it did.", seen: "Stores with the coupon sold more than stores without it.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test." },
+          { label: "notes from March", answer: "Found it. Yes, it did.", seen: "Stores picked at random got the coupon, and outsold the rest.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test." },
           { label: "dashboard link (old?)", answer: "Not this one.", seen: "Sales went up in March.", note: "It doesn't say why." },
         ],
       },
-      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked, and a note says it took one press, after opening three files in the pile.", caption: "The same six files, sorted by what people ask. The files are made up." },
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked. Before, it took opening three files. Now, it takes one press.", caption: "The same six files, sorted by what people ask. The files are made up." },
       calls: [
         { call: "Start with the question.", why: "People know their question, not your file names.", passed: "A list of our tools", cost: "Some fit two" },
         { call: "Say how ready each thing is.", why: "An idea shouldn't look ready to use.", passed: "Showing only what's done", cost: "It looks less finished" },
