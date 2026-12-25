@@ -276,7 +276,7 @@ export const site: Site = {
           "35 acceptance criteria were written before the first version was built.",
           "68 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
           "9 end-to-end tests go through the first version in a real browser, including the whole trip by keyboard.",
-          "The new design runs on the same rules, with 60 automated and 50 end-to-end tests of its own.",
+          "The new design runs on the same rules, and has its own tests in a real browser.",
         ],
         gaps: [
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only. Not in Safari itself, and not on a real phone.",
@@ -327,6 +327,7 @@ export const site: Site = {
       learned: [
         { before: "I built the back office first.", after: "Forms, 15 checks, approvals. The person with the question had to get past all of it. Now it starts with their question." },
         { before: "My pages looked finished.", after: "You couldn't tell what we knew from what we hoped. Now you can see who said it and what's missing." },
+        { before: "Nothing new could get in.", after: "Now a new document waits for a person. You approve each fact, change it or turn it down, and the answer changes with you." },
         { before: "I hid what the buttons changed.", after: "I tested it myself and thought they were broken. Now whatever you press changes right where you pressed it." },
       ],
       ai: {
@@ -340,7 +341,7 @@ export const site: Site = {
           "32 acceptance criteria were written before the first version was built.",
           "94 automated tests cover the first version: its checks, its approvals and its search.",
           "23 end-to-end tests go through the first version in a real browser, including writing, rejecting, fixing and publishing a page by keyboard.",
-          "The new design has 164 automated and 42 end-to-end tests of its own.",
+          "The new design has its own tests too, including a new document going from unread to part of the answer.",
         ],
         gaps: [
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only. Not in Safari itself, and not on a real phone.",

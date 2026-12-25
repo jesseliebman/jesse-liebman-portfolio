@@ -71,6 +71,28 @@ describe("homepage and work stories", () => {
     for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
+  it("draws a before and after for every system, using only what the site already says", () => {
+    const rows = [...section("stories").matchAll(/<li>.*?<\/li>/gs)].map((m) => m[0]), pics = rows.map((r) => /<svg class="shift.*?<\/svg>/s.exec(r)?.[0] ?? "");
+    expect(pics).toHaveLength(5);
+    for (const x of pics) {
+      expect(x).toMatch(/role="img" aria-label="[^"]{30,}"/);
+      expect(x).not.toContain("<text");
+      expect(x).toContain('class="to"');
+    }
+    const [sites, , ads, heads, email] = pics as [string, string, string, string, string];
+    const side = (x: string) => x.split('<path class="to"');
+    for (const half of side(sites)) expect(half.match(/<circle/g)).toHaveLength(20);
+    // One scale: 15, then up to 30, then about 2 minutes.
+    const w = [...ads.matchAll(/ width="([\d.]+)" height="20"/g)].map((m) => Number(m[1]));
+    expect(w).toHaveLength(3);
+    const [low, more, now] = w as [number, number, number], minute = low / 15;
+    expect((low + more) / minute).toBeCloseTo(30, 0);
+    expect(now / minute).toBeCloseTo(2, 1);
+    // Three assistants; and of five products, two sold out and a third did some weeks.
+    expect(side(heads)[1]!.match(/<rect/g)).toHaveLength(3);
+    expect(side(email).map((h) => h.match(/<rect/g)!.length)).toEqual([5, 5]);
+    expect(side(email)[1]!.match(/class="(half|sheet)" x/g)).toEqual(['class="half" x', 'class="sheet" x', 'class="sheet" x']);
+  });
   it("says enough in each line for somebody who doesn't know the story, using only what the stories say", () => {
     for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams"]) expect(text).not.toContain(s);
     expect(plain(section("how"))).toMatch(/score from 1 to 10.*trial and setup became customers/);
