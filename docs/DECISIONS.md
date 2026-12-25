@@ -87,13 +87,13 @@
 ## The second launch is a partner pilot
 
 - QueryForge's movie is gone. Its place went to a pilot with a partner, where data comes in as a PDF, a CSV and a query result, and goes out as two versions. The card's number and the picture changed with the app's data, and the study now tells that part.
-- The story says what kind of files came in and that teams asked for more. What is kept off the partner's copy is told only as something the demo does, not as something that happened at work.
+- What is kept off the partner's copy is told as something the demo does.
 - The live-app test opens the pilot and checks that the partner's copy never mentions ad spend, and that the inside version does.
 
 ## QueryForge is about the whole job
 
 - The card and case study used to be about choosing what "stick around" means. That is one check inside the real capability, which is pulling separate sources together, saying what can't be matched, and reporting it. The app was rebuilt around that, and so were these.
-- The story is told as it happened, without the employer, the games, the partners or any real number.
+- The story says what kind of problem it was, without the employer or any real number.
 - The study says it is tested in Chrome, Firefox and WebKit, because the app's own cross-browser run passed for this version. Safari itself and real phones are still listed as gaps.
 - This has to go live the same day as the new QueryForge. Merge QueryForge first, then this. Before then, `LIVE_APPS=1 QUERYFORGE_URL=<a local copy>` checks the two together.
 - A long story gets small headings ("## " in the content), and its first paragraph is larger. Inside closed sections the text is a size smaller, and lists have rules between items. About 3,600 characters used to share one size and weight.
@@ -108,8 +108,8 @@
 ## Capability Atlas is about a team people couldn't see
 
 - The app's front page was rebuilt, so the card, the study, its picture and its share picture were too. The mattress story is gone from all of them, and a ferry company that replaced it for a day never got here. The study talks only about the version its button opens, so the first version's link and test counts are gone too.
-- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The files on the page are the app's made-up ones.
-- The app was rebuilt again once Jesse shared a page from the real rebuild. It's now about sorting what a team knows by what people ask, not about one disagreement, so the card, the choices, the decisions and the picture follow. Only the shape of the real page is used, never its words, numbers or names.
+- The story says what kind of problem it was. The files on the page are the app's made-up ones.
+- The app was rebuilt again. It's now about sorting what a team knows by what people ask, not about one disagreement, so the card, the choices, the decisions and the picture follow.
 - It claims no time saved and no faster onboarding, because neither has been seen. A test holds that line.
 - "One person's head, written down" no longer says Atlas came from the same problem. It came from a different one.
 
@@ -162,3 +162,10 @@
 - The budget tool was used for Monday meetings, not "opened every Monday", because Jesse wasn't in those meetings.
 - QueryForge says a colleague would need access first, instead of "It's built so anybody could."
 - Cost: some of these claim less than before. Each one can now be defended in an interview.
+
+## Two case studies are told as a kind of problem
+
+- QueryForge and Capability Atlas used to tell where they came from as a sequence of events. Each now says what kind of problem it solves, in two or three sentences, and lets the demo carry the detail.
+- Their short versions and the Atlas picture follow the same rule, and a test holds the words. The study's answer for one file, and one live-app check, also follow the apps released on December 25.
+- Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
+- Cost: the stories are less vivid, and the Atlas one is short.

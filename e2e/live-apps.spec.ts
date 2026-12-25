@@ -108,7 +108,7 @@ test("ProductFoundry says what its card and case study say, and links to the oth
   expect(minusOne).toEqual(/it's (\d+) against (\d+)/.exec(deadline!)!.slice(1));
   await press("Pick a trend");
   await press("Test this first");
-  await expect(main).toContainText("Two ads ran both ways, and saying “you” won each time");
+  await expect(main).toContainText("Two ads ran both ways. Saying “you” won twice.");
   await press("It's a hunch. I haven't checked.");
   await press("See your test");
   await endsWith(page, questions, PF);
@@ -128,7 +128,6 @@ test("Capability Atlas says what its card and case study say, and links to the o
   for (const c of choices) {
     await press(c.file);
     if (c.file === file) await expect(main).toContainText(c.seen);
-    // "Found it. Yes, it did." here is "Found it." there.
     await expect(main, c.file).toContainText(/^[^.]+\./.exec(c.answer)![0]);
   }
   expect(choices.map((c) => c.file)).toContain(file);
