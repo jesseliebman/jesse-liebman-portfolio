@@ -172,7 +172,7 @@ describe("homepage and work stories", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data and AI tools I turn scattered numbers and notes into something you can use\./);
     // The picture does the work, so the words stay few. The boom stays right under the number.
-    expect(t).toMatch(/Mattress sites, 2020: affiliate revenue 5\.3x the previous year\. Online shopping surged that season\. See the system I built $/);
+    expect(t).toMatch(/Mattress affiliate revenue, 2020 5\.3x the previous year\. Online shopping surged that season\. See the system I built $/);
     // One square for the year before, then five and a slice.
     expect(hero.match(/<i><\/i>/g)).toHaveLength(7);
     expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain(".grew i:last-child { width: 30%;");
