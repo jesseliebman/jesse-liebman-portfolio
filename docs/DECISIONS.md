@@ -77,12 +77,12 @@
 - The QueryForge study no longer gives test or criteria counts. They were kept by hand and went out of date every time the app changed.
 - On a phone the menu is one row of four, two short lines each. It took 169px and now takes less than 110, with every link still showing.
 
-## Two stories told on the homepage, and one on its own page
+## Stories on the homepage, and stories with a page
 
 - "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
-- The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
-- Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455.
+- The budget tool had a row and no page at first. It was the only system without a story, so now it has one. My part was keeping the team on one job. The row and the page say nothing about product decisions, the page says who did the math, and it leaves out the budget size and the savings, because neither is confirmed.
+- Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455, then 458 when the budget tool got its link.
 
 ## The second launch is a partner pilot
 
