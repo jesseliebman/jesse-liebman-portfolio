@@ -117,7 +117,7 @@ export const site: Site = {
       demoUrl: "https://jesseliebman.github.io/queryforge/",
       repoUrl: "https://github.com/jesseliebman/queryforge",
       caseStudy: true,
-      proves: "Turning sources that were never meant to fit into one report people can trust, and doing it again for the next launch.",
+      proves: "Turning sources that were never meant to fit into one report people can trust, and doing it again for the next report.",
     },
     {
       slug: "productfoundry-ai",
@@ -137,7 +137,7 @@ export const site: Site = {
       name: "Capability Atlas",
       tagline: "Show people what a team can do, where it stops and who to ask.",
       summary:
-        "New leaders ask what a team does, and all it has is a page of links. Sort a pile of files by what people ask, and end with a menu.",
+        "People ask what a team does, and all it has is a page of links. Sort a pile of files by what people ask, and end with a menu.",
       status: "mvp-built",
       accent: "#a82e18",
       demoUrl: "https://jesseliebman.github.io/capability-atlas/",
@@ -166,13 +166,13 @@ export const site: Site = {
       short: {
         problem: "People clicked through to a store. Sales came back. Nobody could match the two.",
         did: "I built a way to pull the sources together, check them and report on them. I didn't have to write the SQL.",
-        soWhat: "You know what you can trust before it goes in the slide. And the next launch doesn't start from zero.",
+        soWhat: "You know what you can trust before it goes in the slide. And the next report doesn't start from zero.",
       },
       story: [
         "I've had to report on numbers from sources that don't share a common ID. You can compare the totals, but you can't match them person by person. I wanted a tool that says which is which.",
         "> The sale itself is a black box for any company that sells through somebody else's store.",
         "## What I built",
-        "A way to work with what we did have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
+        "A way to work with what I do have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
         "## Why every query gets checked",
         "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
         "## Every report is different",
@@ -298,11 +298,11 @@ export const site: Site = {
       payoff: "People needed a menu.",
       oneLiner: "Show people what a team can do, where it stops and who to ask.",
       role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based.",
-      company: "None named. It could be any team with a Confluence page, and the files shown are made up.",
+      company: "None named. It could be any team with a page of links, and the files shown are made up.",
       status: "The live demo is the version on this page.",
       demoLabel: "Open Capability Atlas",
       short: {
-        problem: "New leaders ask what your team does. Your Confluence page is a list of links.",
+        problem: "People ask what your team does. All you have is a list of links.",
         did: "I built four screens. You hunt for an answer in a pile of files, then sort the pile by what people ask.",
         soWhat: "If people can't see what a team does, they can't use it. Or they use it for the wrong thing.",
       },
@@ -315,7 +315,7 @@ export const site: Site = {
         intro: "A leader wants to know. Which file would you open?",
         choices: [
           { label: "report_FINAL_v2.xlsx", answer: "Not this one.", seen: "Sales by store.", note: "There's nothing about the coupon." },
-          { label: "notes from March", answer: "Found it. Yes, it did.", seen: "Stores picked at random got the coupon, and outsold the rest.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test." },
+          { label: "notes from March", answer: "This is the right file.", seen: "It's from a test of the coupon.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test, and the answer is yes." },
           { label: "dashboard link (old?)", answer: "Not this one.", seen: "Sales went up in March.", note: "It doesn't say why." },
         ],
       },
@@ -329,7 +329,7 @@ export const site: Site = {
       ],
       learned: [
         { before: "I built the back office first.", after: "Forms, 15 checks, approvals. The person with the question had to get past all of it. Now it starts with a question." },
-        { before: "Then I made up a company.", after: "First mattresses, then ferries. You had to learn a business before you got the point. Now it's files any office has, and it follows something I did." },
+        { before: "Then I made up a company.", after: "First mattresses, then ferries. You had to learn a business before you got the point. Now it's files any office has." },
         { before: "One press opened a wall of text.", after: "Now each screen gives you one thing to do first, and says less." },
         { before: "Next I built it around one mistake.", after: "That was one step of the work. The point was sorting everything a team knows by what people ask." },
       ],

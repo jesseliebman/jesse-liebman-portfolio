@@ -33,7 +33,7 @@ Two typefaces, bundled under the SIL Open Font License. Nothing loads from anoth
 - Different kinds of line have to look different. A label is the accent, the line to remember is larger and in the accent, before is gray and after is solid accent, and the lesson sits on pale yellow (`#fff3c4`).
 - Bright yellow is for one button or a small mark, never a whole section.
 - In the apps, a good choice and a weak one never look or read alike: a check on green, a cross on red, a dash on pale yellow, always with a word.
-- Say less. Every homepage line, apart from the footer, fits on one line on a laptop. On a 390px phone, headings, labels and buttons do too, and the sentence under a heading gets two lines, so it can make sense by itself. The budget tool and ad rows are told in sentences: two lines on a laptop, four on a phone. The Family Quest story is three short headings, each with one line under it. A test holds this.
+- Say less. Every homepage line, apart from the footer, fits on one line on a laptop. On a 390px phone, headings, labels and buttons do too, and the sentence under a heading gets two lines, so it can make sense by itself. The budget tool and ad rows are told in sentences: two lines on a laptop, four on a phone. The Family Quest story is three short headings, each with one line under it. The line on who chose what is told in sentences too. A test holds this.
 - Long text is dark on light. White text is for short labels.
 - Up to nine sizes on a page.
 - Lines of text stop at about 60 characters.
@@ -83,6 +83,8 @@ Every surface has the same ink header, in the same order:
 - A line near the top says the company is made up.
 - Every app links to its case study, and every case study links to its app. Nobody reaches a dead end.
 - A button has a box and a link has an underline. The menu is made of buttons.
+- On a phone, the homepage menu stays at the top in one 54px row while the name scrolls away. A link lands below it, so it never covers a heading.
+- On the homepage, a story opens from its own underlined headline. There is no separate "Read the story".
 - A picture on a card has to be readable at the size it shows. If it isn't, write the result out.
 - A button says where it goes. If it opens an older version, it says that.
 
@@ -90,7 +92,7 @@ Every surface has the same ink header, in the same order:
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and 461 words, not counting the three app results. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 461 words, and 5,000px tall at 345px, not counting the three app results. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.

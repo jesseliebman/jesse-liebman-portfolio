@@ -170,8 +170,11 @@ describe("content honesty and safety", () => {
   it("the ProductFoundry study doesn't list luck as a gap, because the app works it out now", () => {
     expect(JSON.stringify(site.caseStudies.find((c) => c.slug === "productfoundry-ai")!.proof.gaps)).not.toMatch(/luck/i);
   });
-  it("the QueryForge story leaves out who it was for", () => {
-    expect(site.caseStudies[0]!.story[0]).toMatch(/^I've had to report on numbers from sources that don't share a common ID\./);
+  it("the QueryForge and Atlas stories say what kind of problem it was, and tell nothing about one job", () => {
+    const [qf, , ca] = site.caseStudies;
+    expect(qf!.story[0]).toMatch(/^I've had to report on numbers from sources that don't share a common ID/);
+    expect(ca!.story[0]).toMatch(/^I've seen teams whose work nobody could find in one place\./);
+    for (const cs of [qf!, ca!]) expect(JSON.stringify([cs.short, cs.story, cs.company, cs.learned])).not.toMatch(/at work|\bour (team|database|main page|confluence)|confluence|first week|months later|new leader/i);
     expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");
   });
   it("every piece of case-study copy is on its page", () => {
@@ -205,7 +208,8 @@ describe("content honesty and safety", () => {
     const all = JSON.stringify(site);
     expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
     expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
-    expect(all).not.toMatch(/\$1\.5 million|15 minutes/);
+    expect(all).toContain("I built it so others could run it, but nobody has tried yet.");
+    expect(all).not.toMatch(/\$1\.5 million|15 minutes|anybody could/);
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
@@ -220,7 +224,7 @@ describe("content honesty and safety", () => {
     // Atlas only talks about the version its button opens.
     expect(ca).toContain("The count at the end has to match what you pressed.");
     expect(ca).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
-    // Told as it happened: no employer, no real counts, and no result nobody has seen.
+    // Told as a kind of problem: no employer, no real counts, and no result nobody has seen.
     const atlas = JSON.stringify(site.caseStudies.find((c) => c.slug === "capability-atlas"));
     expect(atlas).not.toMatch(/pillow fort|marigold|slider|goodbye interview|obsidian/i);
     expect(atlas).toContain("because I haven't measured that");
