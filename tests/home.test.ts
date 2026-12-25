@@ -99,10 +99,12 @@ describe("homepage and work stories", () => {
     expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
-  it("gives the advice not to use AI its own row under How I work", () => {
-    const row = /<ul class="rows">.*?<\/ul>/s.exec(section("how"))?.[0] ?? "";
-    expect(row).toContain('href="stories/no-ai/index.html"');
-    expect(plain(row)).toMatch(/Fintech company.*\bAI\b/);
+  it("tells the advice not to use AI right after the line it shows, outside the numbered rules", () => {
+    const how = section("how"), proof = /<div class="proof">.*?<\/div>/s.exec(how)?.[0] ?? "";
+    expect(proof).toContain('href="stories/no-ai/index.html"');
+    expect(plain(proof)).toMatch(/I decide what's worth building\. A fintech company's plan used AI\. In the interview, I said skip it and suggested one form\./);
+    expect(how.indexOf(proof)).toBeGreaterThan(how.indexOf("</ol>"));
+    expect(how).not.toContain('class="rows"');
     expect(section("stories")).not.toContain("no-ai");
   });
   it("tells the four-site story in the approved words, and credits the revenue to nobody", () => {
