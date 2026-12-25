@@ -73,7 +73,8 @@
 - Five homepage lines had been cut until only somebody who knew the story could follow them. Each now says what happened. So the sentence under a heading may take two lines on a phone, and the word limit went from 335 to 375.
 - The advice not to use AI has its own row under How I work. It stays out of Systems I scaled, because nothing was built.
 - Each case study says near the top what I chose, what AI drafted, and that the app is rule-based. It used to be inside a closed section.
-- The QueryForge study used to stop at "Now the ads win." The app goes on to say that a Season Pass is paid up front, so paying isn't the same as playing. The page now does too, and the live-app test checks all three results.
+- The QueryForge study used to stop at "Now the ads win." The app goes on to say that a Season Pass is paid up front, so paying isn't the same as playing. The page now does too, and the live-app test checks all three results. The app now also takes the prepaid passes out, and the TV show leads among free players, 18% to 10%. That sits in the same catch, not in a fourth choice, because the page is about one question with three answers. The live-app test checks it.
+- The QueryForge study no longer gives test or criteria counts. They were kept by hand and went out of date every time the app changed.
 - On a phone the menu is one row of four, two short lines each. It took 169px and now takes less than 110, with every link still showing.
 
 ## Two stories told on the homepage, and one on its own page

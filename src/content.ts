@@ -179,7 +179,7 @@ export const site: Site = {
         choices: [
           { label: "Still playing after 30 days", answer: "The TV show wins.", tens: [{ label: "From the TV show", n: 8 }, { label: "From ads", n: 5 }], note: "Easy. Buy more TV show." },
           { label: "Still playing after 90 days", answer: "The TV show wins again.", tens: [{ label: "From the TV show", n: 6 }, { label: "From ads", n: 3 }], note: "Still easy. Nobody has asked about money yet." },
-          { label: "Still paying after 90 days", answer: "Now the ads lead. Read the catch.", tens: [{ label: "From the TV show", n: 3 }, { label: "From ads", n: 5 }], note: "Same players, opposite answer. Whoever picks the meaning picks the winner. That should be a person.", then: "The catch: a Season Pass is paid up front, so somebody can quit and still count as paying. More of the ad players bought one. So check who still plays, and that's the TV show again." },
+          { label: "Still paying after 90 days", answer: "Now the ads lead. Read the catch.", tens: [{ label: "From the TV show", n: 3 }, { label: "From ads", n: 5 }], note: "Same players, opposite answer. Whoever picks the meaning picks the winner. That should be a person.", then: "The catch: a Season Pass is paid up front, so somebody can quit and still count as paying. More of the ad players bought one. So check who still plays, and that's the TV show again. Or count only the free players: the TV show leads there too, 18% to 10%. That gap is built into the made-up data." },
         ],
       },
       picture: { file: "queryforge.jpg", alt: "QueryForge answering a question: TV Show keeps far more players, shown as 6 of 10 against 3 of 10 for Social Ads.", caption: "The answer comes first, in a sentence. Made-up company, made-up numbers." },
@@ -202,9 +202,9 @@ export const site: Site = {
       proof: {
         plain: "If the numbers don't add up, or too few players were counted, it says so.",
         facts: [
-          "93 acceptance criteria say what it has to do. Each one is numbered and testable.",
-          "113 automated tests check the numbers, the refusals and accessibility.",
-          "56 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
+          "Every rule it has to follow is written down, numbered and testable.",
+          "Automated tests check the numbers, the refusals and accessibility.",
+          "End-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
           "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
           "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
