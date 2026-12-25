@@ -200,7 +200,7 @@ export const site: Site = {
       learned: [
         { before: "I showed one small piece.", after: "The first demo was all about what \"stick around\" means. That's one check inside the real job. So I rebuilt it to show the whole job." },
         { before: "I ran the same launch twice.", after: "I'd swapped the game for a movie and kept the same kind of report. What really changes is where the data comes from and who reads it. So now it's a pilot with a partner." },
-        { before: "I made it about an online store.", after: "The question has to be one somebody would lose sleep over. So the company changed." },
+        { before: "Right number, wrong question.", after: "An early version was asked for results by country, which it didn't have. It skipped that word, gave the overall number and marked it as trusted. So it was changed to stop and name the word it didn't know." },
       ],
       ai: {
         helped: "It drafted the code, the queries, the tests and the write-ups. Nothing stayed until it had been run and checked.",
@@ -250,7 +250,7 @@ export const site: Site = {
         "## Then I could ask",
         "I connected our database to the agent, so it could pull how each ad was doing. I asked it about trends, and that helped me build the report. The report became a proposal: rewrite the words, test them, and have the numbers behind every change.",
         "## What came before it",
-        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
+        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial, more than nine in ten became customers.",
       ],
       tryIt: {
         title: "Which ads do better?",

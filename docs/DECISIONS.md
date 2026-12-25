@@ -130,3 +130,13 @@
 - At work, how each ad did was in a dashboard, not in the sheet. The ProductFoundry study and the ad story both say so. The app keeps its own made-up sheet.
 - The budget tool was at "a large company", not "a much bigger company", which left a stranger asking bigger than what.
 - All three apps were released again the same day. ProductFoundry now says how likely luck is, so that gap is gone from its study. The Atlas study uses the app's new line about the coupon stores, and a new picture.
+
+## More than nine in ten is about the trial
+
+- The site said the figure was for people who finished the free trial and the setup. Jesse confirmed it is for people who finished the free trial. The homepage, the page on where I learned this and the ProductFoundry study now all say that, and a test holds it.
+- The ad story gives its estimate for one ad and no total for all of them.
+
+## Two lines that say more
+
+- "What four jobs taught me" didn't say which jobs. "How I work" now opens with the kinds of work, so a visitor knows why the stories cover email, reporting, ads and apps. It is a sentence, not a label, so it may take two lines on a phone.
+- The QueryForge study tells its most useful mistake: an early version left out the part of the question it couldn't answer and called the result trusted. It's in that repo's decisions, ADR-021 and ADR-022. It replaces a line about changing the made-up company.
