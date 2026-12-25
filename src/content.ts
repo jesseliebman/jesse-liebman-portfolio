@@ -169,16 +169,17 @@ export const site: Site = {
         soWhat: "You know what you can trust before it goes in the slide. And the next report doesn't start from zero.",
       },
       story: [
-        "I've had to report on numbers from sources that don't share a common ID, something that says two records are the same person. You can compare the totals, but you can't match them person by person. I wanted a tool that says which is which.",
+        "I've had to report on numbers from sources that don't share a common ID. You can compare the totals, but you can't match them person by person. I wanted a tool that says which is which.",
+        "> The sale itself is a black box for any company that sells through somebody else's store.",
         "## What I built",
         "A way to work with what I do have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
         "## Why every query gets checked",
         "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
-        "## Then the next report",
+        "## Every report is different",
         "The next report always has different sources. The process should stay the same.",
         "Then people see a report and want more. One team has an export to add. Another wants its own version. It's a one-off, so it can't wait for somebody to build a dashboard.",
         "## What the demo does with that",
-        "It has two launches, both made up. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
+        "It has two launches. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
@@ -219,7 +220,7 @@ export const site: Site = {
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "The one I use at work watches my downloads folder. A web page can't do that, so in the demo you hand it the file.",
-          "I'm the only one who runs the real one so far. A colleague would need access before they could try it.",
+          "I'm the only one who runs the real one so far. I built it so others could run it, but nobody has tried yet.",
         ],
       },
       next: "Have somebody else run it, start to finish, without me.",
@@ -249,7 +250,7 @@ export const site: Site = {
         "## Then I could ask",
         "I connected our database to the agent, so it could pull how each ad was doing. I asked it about trends, and that helped me build the report. The report became a proposal: rewrite the words, test them, and have the numbers behind every change.",
         "## What came before it",
-        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. Setup was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
+        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. I built the setup, and it was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
       ],
       tryIt: {
         title: "Which ads do better?",
@@ -268,7 +269,7 @@ export const site: Site = {
         { call: "Change one thing in the test.", why: "If the headline and the text both change, you can't say which one worked.", passed: "Rewriting it all at once", cost: "It's slower" },
       ],
       learned: [
-        { before: "I made it about why people quit setup.", after: "I'd seen that labyrinth for myself. But it didn't show the work I've done with AI. So I rebuilt it." },
+        { before: "I made it about why people quit setup.", after: "I'd built that labyrinth myself. But it didn't show the work I've done with AI. So I rebuilt it." },
         { before: "I made it about AI mistakes.", after: "That isn't what happened. The surprise was in the ads: some were cut off, and some had never run. Now that's the screen." },
         { before: "One button made no sense.", after: "It asked, \"Does talking to you help?\" Now every button is a whole question." },
       ],
@@ -306,8 +307,8 @@ export const site: Site = {
         soWhat: "If people can't see what a team does, they can't use it. Or they use it for the wrong thing.",
       },
       story: [
-        "I've seen teams whose work nobody could find in one place. People had questions, and the team had a list of links.",
-        "So I started with the questions: what can help, how ready it is and what backs the answer.",
+        "I've seen teams whose work nobody could find in one place. People had questions, and the team had a list of links. So I started with the questions: what can help, how ready it is and what backs the answer.",
+        "> Start with what people ask, not with what you have.",
       ],
       tryIt: {
         title: "Did the coupon bring in sales?",

@@ -208,7 +208,7 @@ describe("content honesty and safety", () => {
     const all = JSON.stringify(site);
     expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
     expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
-    expect(all).toContain("A colleague would need access before they could try it.");
+    expect(all).toContain("I built it so others could run it, but nobody has tried yet.");
     expect(all).not.toMatch(/\$1\.5 million|15 minutes|anybody could/);
   });
   it("case study numbers match each repo's verification log", () => {
