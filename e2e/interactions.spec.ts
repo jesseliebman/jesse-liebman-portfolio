@@ -139,7 +139,7 @@ for (const width of [320, 345, 390, 430]) {
   });
 }
 
-const reading = [...caseStudies, ...["four-sites", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest"].map((s) => `stories/${s}/index.html`)];
+const reading = [...caseStudies, ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest"].map((s) => `stories/${s}/index.html`)];
 for (const path of reading)
   test(`${path}: headings and labels hold one line on a laptop, and no big block is bright yellow`, async ({ page }) => {
     await page.setViewportSize({ width: 1362, height: 800 });
