@@ -50,8 +50,10 @@ test("the second launch does what the QueryForge case study says it does", async
   expect(await page.locator(".sheet").textContent()).not.toMatch(/ad spend|we paid/i);
   await versions.nth(1).click();
   await expect(page.locator(".sheet")).toContainText(/ad spend/i);
-  await expect(page.locator("main")).toContainText(/brief/i);
+  await page.goto(`${APP}#step=report`);
+  await expect(page.getByRole("button", { name: "Download the build brief" })).toBeVisible();
   await page.goto("about:blank");
   await page.goto(`${APP}#launch=pilot`);
+  await expect(page.locator("main")).toContainText("One is wrong.");
   await expect(page.locator("main")).toContainText("PDF");
 });

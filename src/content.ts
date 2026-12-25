@@ -179,7 +179,7 @@ export const site: Site = {
         "A second launch. This time some of the numbers came in a PDF and some in a CSV, and the rest came from our database. Different sources, different report. Same process.",
         "Then people see a report and want more. One team has an export to add. Another wants its own version. It's a one-off, so it can't wait for somebody to build a dashboard.",
         "## What the demo does with that",
-        "It has both launches. In the second, Moosetail's partner sends a PDF. You get two versions of the same numbers: one to send the partner, with the ad spend left out, and one to dig through that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
+        "It has both launches. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
@@ -213,7 +213,7 @@ export const site: Site = {
           "Every rule it has to follow is written down, numbered and testable.",
           "The report's numbers are tested against a second count that doesn't use the queries.",
           "End-to-end tests use it the way a person would, in a real browser: copying, running, downloading and handing the file back, on a narrow screen too.",
-          "The game and the pilot run through the same six steps. They don't share a single table or query.",
+          "The game and the pilot don't share a single table or query, and the same checks catch the bad files in both.",
           "The database is a real one, and it runs in your browser. The partner's PDF is a real PDF, and it gets read there too.",
         ],
         gaps: [
