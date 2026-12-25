@@ -171,7 +171,7 @@ for (const width of [320, 390, 1280])
     const app = (await page.locator("iframe").boundingBox())!;
     expect(app.width * app.height).toBeGreaterThan(width * 800 * 0.7);
     expect(app.y + app.height).toBeLessThanOrEqual(800);
-    const go = ["today?try=bedtime", "rewards?try=1", "calm?try=1", "today?try=helper"];
+    const go = ["today?try=bedtime", "rewards?try=prize", "calm?try=1", "today?try=helper"];
     for (const [i, screen] of go.entries()) {
       if (i) await page.getByRole("button", { name: "Next step" }).click();
       await expect(page.locator("#tour-count")).toHaveText(`Step ${i + 1} of 4`);
