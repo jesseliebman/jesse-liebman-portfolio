@@ -58,8 +58,8 @@ describe("links", () => {
     const nav = /<nav[^>]*>(.*?)<\/nav>/s.exec(html)![1]!;
     expect([...nav.matchAll(/<a href="[^"]*#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
   });
-  it.each(["productfoundry-ai", "capability-atlas"])("%s: saying the first version is still there links to it", (slug) => {
-    expect(pages.get(`case-studies/${slug}/index.html`)).toContain(`<a href="https://jesseliebman.github.io/${slug}/first-version/" rel="noopener noreferrer">The first version is still there too.</a>`);
+  it.each([["productfoundry-ai", "second-version", "The earlier version, about why people quit setup, is still there too."], ["capability-atlas", "first-version", "The first version is still there too."]])("%s: saying an earlier version is still there links to it", (slug, folder, says) => {
+    expect(pages.get(`case-studies/${slug}/index.html`)).toContain(`<a href="https://jesseliebman.github.io/${slug}/${folder}/" rel="noopener noreferrer">${says}</a>`);
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };

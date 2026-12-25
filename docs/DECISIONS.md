@@ -104,3 +104,9 @@
 - They show only what the site already said: about 20 partners on one report, budgets by feel and then every Monday, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
 - The ProductFoundry and Capability Atlas studies no longer count the new design's tests, for the reason QueryForge's doesn't: the numbers were already out of date. The first versions are finished, so theirs stay.
 - The Atlas study says a new document waits for a person to approve it. The app has done that since December 24, and the page never said so.
+
+## ProductFoundry is about the ads
+
+- The app was rebuilt around a job I did: a sheet with everything but the words, screenshots into text, a first pass, questions, and a proposal to test. The card and case study now tell that, in the order it happened. The employer, the size of the sheet and every real number are left out.
+- The setup story stays, as where the earlier version came from. That version is still online, and the study links to it.
+- This has to go live the same day as the new ProductFoundry. Merge ProductFoundry first, then this.
