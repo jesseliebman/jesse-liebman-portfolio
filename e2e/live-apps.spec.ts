@@ -47,4 +47,11 @@ test("the live app gives the same three results as the QueryForge case study, an
     expect([Math.round(await share("TV Show") / 10), Math.round(await share("Social Ads") / 10)], meaning).toEqual(tens);
     if (meaning.startsWith("Still paying")) await expect(page.locator("main")).toContainText("Season Pass players pay up front");
   }
+  // The catch goes on to the third result, which the app shows one press after the reversal.
+  await open(page, "case-studies/queryforge/index.html");
+  const said = /(\d+)% to (\d+)%/.exec((await page.locator('details[name="try"]').last().textContent())!)!;
+  await page.goto(`${app}#q=${encodeURIComponent("Who is paying at day 90, by channel?")}`);
+  await page.getByRole("button", { name: "Take out the prepaid passes" }).click();
+  const free = async (channel: string) => /(\d+)%/.exec(await page.locator("#passfree tr", { hasText: channel }).locator("td").last().innerText())![1];
+  expect([await free("TV Show"), await free("Social Ads")]).toEqual([said[1], said[2]]);
 });

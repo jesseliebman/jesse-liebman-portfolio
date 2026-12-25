@@ -159,6 +159,8 @@ describe("content honesty and safety", () => {
     const paying = site.caseStudies[0]!.tryIt.choices[2]!;
     expect(paying.answer).not.toMatch(/win/i);
     expect(paying.then).toMatch(/Season Pass.*up front.*still plays.*TV show/);
+    // The third result: with the prepaid passes out, the TV show leads on paying too. It was built into the made-up data, so say so.
+    expect(paying.then).toMatch(/free players.*TV show leads there too, 18% to 10%.*made-up data/);
     expect(site.caseStudies[0]!.next).toContain("nobody can say if the show is the better buy");
   });
   it("every piece of case-study copy is on its page", () => {
