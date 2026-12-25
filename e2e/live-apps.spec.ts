@@ -15,7 +15,8 @@ test("the QueryForge card asks the app's own question and shows its own numbers"
   const question = await card.locator("h3").innerText();
   const stores = await card.locator("tbody tr").evaluateAll((all) => all.map((tr) => [...tr.children].map((c) => c.textContent!)));
   expect(stores).toHaveLength(2);
-  await page.goto(APP);
+  // The app opens on the answer, and its question is the first step behind it.
+  await page.goto(`${APP}#step=ask`);
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
   await page.goto(`${APP}#step=report`);
   for (const [store, clicks, orders] of stores) {
@@ -53,6 +54,7 @@ test("the second launch does what the QueryForge case study says it does", async
   await versions.nth(1).click();
   await expect(page.locator(".sheet")).toContainText(/ad spend/i);
   await page.goto(`${APP}#step=report`);
+  await page.getByText("More from this run").click();
   await expect(page.getByRole("button", { name: "Download the build brief" })).toBeVisible();
   await page.goto("about:blank");
   await page.goto(`${APP}#launch=pilot`);
