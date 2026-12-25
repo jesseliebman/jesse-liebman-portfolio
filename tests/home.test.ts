@@ -116,7 +116,7 @@ describe("homepage and work stories", () => {
   });
   it("tells the four-site story in the approved words, and doesn't credit the revenue to the team hired after it", () => {
     const html = pages.get("stories/four-sites/index.html") ?? "", t = plain(html);
-    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "From Memorial Day through Cyber Week, affiliate revenue was 5.3 times the year before. More people were shopping online, and I'd joined partway through. I picked which products we featured and in what order, and my VP signed off.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
+    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "From Memorial Day through Cyber Week, affiliate revenue was 5.3 times the year before. More people were shopping online, and I'd joined partway through. I picked which products we featured and in what order, and my VP signed off.", "Google helped too. It has changed how it ranks reviews since then.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
     // The team was hired the spring after, so the figure comes first and once. It is a multiple, never a percentage.
     expect(t.match(/5\.3 times/g)).toHaveLength(1);
     expect(all).not.toMatch(/[2-9]\d\d%/);
@@ -171,8 +171,8 @@ describe("homepage and work stories", () => {
   it("opens with the strongest proof, and says what else was going on", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data (?:&amp;|&) AI Tools I turn scattered numbers and notes into something you can use\./);
-    // The picture does the work, so the words stay few. What else was going on stays right under the number: pandemic shopping helped, and Google didn't.
-    expect(t).toMatch(/Mattress affiliate revenue, 2020 5\.3x the previous year\. Pandemic shopping \+ Google headwinds See the system I built $/);
+    // The picture does the work, so the words stay few. What else was going on stays right under the number: pandemic shopping and Google both helped.
+    expect(t).toMatch(/Mattress affiliate revenue, 2020 5\.3x the previous year\. Pandemic shopping \+ Google tailwinds See the system I built $/);
     // One square for the year before, then five and a slice.
     expect(hero.match(/<i><\/i>/g)).toHaveLength(7);
     expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain(".grew i:last-child { width: 30%;");

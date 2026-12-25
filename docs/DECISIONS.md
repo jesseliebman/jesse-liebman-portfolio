@@ -176,7 +176,7 @@
 - 5.3 times is the strongest story, so it stays on the first screen. One gray square is the year before, and 5.3 green squares are 2020, drawn to scale. Then the number, one line and a button.
 - The line reads "5.3x the previous year." Jesse picked those words. The story page and the mattress row still say "5.3 times".
 - It works the way the 21 days to 3 card does: you see it before you read it.
-- The button says "See the system I built", which ties the number to "I create systems." "Pandemic shopping + Google headwinds" sits right under the number, small, gray and italic, so it doesn't read as if the system did it alone. Jesse picked those words. They replaced "Online shopping surged that season.", which said the first half already.
+- The button says "See the system I built", which ties the number to "I create systems." "Pandemic shopping + Google tailwinds" sits right under the number, small, gray and italic, so it doesn't read as if the system did it alone. Jesse picked those words. They replaced "Online shopping surged that season.", which said the first half already. The first draft said "headwinds", but Google was helping. The story page says so, and that Google has changed how it ranks reviews since. Google announced the first of those changes in April 2021.
 - Rejected: four versions made of words (every fact in a box, one big number, a before and after, a short story), because each one had to be worked out. Also rejected: putting the 21 days back on top, which buries the best story.
 - The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
 - Cost: the first screen doesn't say what the system was until you press the button.
