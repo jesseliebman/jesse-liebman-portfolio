@@ -170,3 +170,10 @@
 - Their short versions and the Atlas picture follow the same rule, and a test holds the words. The study's answer for one file, and one live-app check, also follow the apps released on December 25.
 - Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
 - Cost: the stories are less vivid, and the Atlas one is short.
+
+## The proof on the first screen has one big number
+
+- The green box held four white paragraphs of nearly the same size, and Jesse found it very hard to read. It now holds one sentence and "5.3 times", the largest thing in it. The dates, the online shopping surge, the August start and the hiring moved right under the box, dark on white.
+- The words and their order are the same, so what else was going on still comes straight after the number.
+- Rejected: cutting the words, because they keep the number honest. Also rejected: making the whole line about revenue bigger, because it wrapped in the middle.
+- Cost: on a phone the lines under the box are 16px, a size smaller, to stay under the 5,000px height limit.
