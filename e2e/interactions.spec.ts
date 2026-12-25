@@ -162,6 +162,8 @@ for (const width of [320, 390, 1280])
     expect(asked).toEqual([]);
     const start = page.getByRole("link", { name: "Start the demo" });
     await expect(start).toBeInViewport({ ratio: 1 });
+    // The steps are for the demo. The page itself doesn't give them away first.
+    await expect(page.getByText("Run bedtime")).toBeHidden();
     await start.press("Enter");
     await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
     const step = page.locator("#steps > li:visible"), at = () => page.frames()[1]!.url().split("#/")[1];
@@ -169,7 +171,7 @@ for (const width of [320, 390, 1280])
     const app = (await page.locator("iframe").boundingBox())!;
     expect(app.width * app.height).toBeGreaterThan(width * 800 * 0.7);
     expect(app.y + app.height).toBeLessThanOrEqual(800);
-    const go = ["today", "rewards", "calm", "today"];
+    const go = ["today?try=bedtime", "rewards?try=1", "calm?try=1", "today?try=helper"];
     for (const [i, screen] of go.entries()) {
       if (i) await page.getByRole("button", { name: "Next step" }).click();
       await expect(page.locator("#tour-count")).toHaveText(`Step ${i + 1} of 4`);
@@ -185,7 +187,7 @@ for (const width of [320, 390, 1280])
     await page.frames()[1]!.evaluate(() => scrollTo(0, 900));
     expect(await down()).toBe(900);
     await page.getByRole("button", { name: "Back" }).click();
-    await expect.poll(at).toBe("calm");
+    await expect.poll(at).toBe("calm?try=1");
     await expect(page.frameLocator("iframe").getByText("The demo")).toBeVisible();
     expect(await down()).toBe(0);
     await page.getByRole("button", { name: "Next step" }).click();
@@ -197,3 +199,12 @@ for (const width of [320, 390, 1280])
     await expect(start).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
+
+test.describe("without scripts", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the Family Quest page lists the steps, and the button opens the demo at its own address", async ({ page }) => {
+    await page.goto("stories/family-quest/index.html");
+    await expect(page.locator("#list > li:visible")).toHaveCount(4);
+    await expect(page.getByRole("link", { name: "Start the demo" })).toHaveAttribute("href", "https://familia-quest-demo.web.app");
+  });
+});
