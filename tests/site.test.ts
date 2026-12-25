@@ -161,6 +161,12 @@ describe("content honesty and safety", () => {
     expect(total!.note).toMatch(/by store.*can't line them up by person/);
     expect(none!.answer).toBe("This data can't tell you.");
   });
+  it("the ProductFoundry study and the ad story agree on where the numbers were: in a dashboard", () => {
+    const cs = site.caseStudies.find((c) => c.slug === "productfoundry-ai")!;
+    expect(cs.short.problem).toContain("How they did was in a dashboard.");
+    expect(cs.story[0]).toContain("How each ad did was in a dashboard.");
+    expect(pages.get("stories/best-ad/index.html")).toContain("How each one performed was in a dashboard.");
+  });
   it("the QueryForge story leaves out who it was for", () => {
     expect(site.caseStudies[0]!.story[0]).toMatch(/^At work, /);
     expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");

@@ -237,12 +237,12 @@ export const site: Site = {
       earlier: { text: "The earlier version, about why people quit setup, is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/second-version/" },
       demoLabel: "Open ProductFoundry",
       short: {
-        problem: "One big sheet had everything about our ads except what they said. That was in screenshots.",
+        problem: "One big sheet listed our ads. How they did was in a dashboard. What they said was in screenshots.",
         did: "I built an agent that turned the screenshots into text, checked every ad and answered questions about how they did.",
         soWhat: "You find out what's broken, and you test new words for a reason.",
       },
       story: [
-        "At a global enterprise company, we had a spreadsheet with a row for every ad. It had all the details, and links out to two separate systems where the content lived. What the ad said was a screenshot.",
+        "At a global enterprise company, we had a spreadsheet with a row for every ad. It had all the details, and links out to two separate systems where the content lived. How each ad did was in a dashboard. What it said was a screenshot.",
         "So you couldn't use the numbers to fix the words. You couldn't compare the words to anything.",
         "> The one thing we needed to change was stuck in an image.",
         "## The first pass",
