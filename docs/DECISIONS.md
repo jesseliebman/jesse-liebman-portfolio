@@ -79,7 +79,7 @@
 
 ## Stories on the homepage, and stories with a page
 
-- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
+- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. From Memorial Day through Cyber Week, affiliate revenue is written as 5.3 times the year before, and never as 530%. The story says that more people were shopping online and what I picked. It isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
 - The budget tool had a row and no page at first. It was the only system without a story, so now it has one. My part was keeping the team on one job. The row and the page say nothing about product decisions, the page says who did the math, and it leaves out the budget size and the savings, because neither is confirmed.
 - Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455, then 458 when the budget tool got its link.
@@ -131,12 +131,22 @@
 - The budget tool was at "a large company", not "a much bigger company", which left a stranger asking bigger than what.
 - All three apps were released again the same day. ProductFoundry now says how likely luck is, so that gap is gone from its study. The Atlas study uses the app's new line about the coupon stores, and a new picture.
 
-## More than nine in ten is about the trial
+## More than nine in ten is about the trial and the setup
 
-- The site said the figure was for people who finished the free trial and the setup. Jesse confirmed it is for people who finished the free trial. The homepage, the page on where I learned this and the ProductFoundry study now all say that, and a test holds it.
+- The figure is for people who finished the free trial and the setup. The homepage, the page on where I learned this and the ProductFoundry study all say that, and a test holds it. This replaces the earlier entry, which said the trial alone.
+- The page on where I learned this also says that only about one in five got that far, as an estimate.
 - The ad story gives its estimate for one ad and no total for all of them.
 
 ## Two lines that say more
 
 - "What four jobs taught me" didn't say which jobs. "How I work" now opens with the kinds of work, so a visitor knows why the stories cover email, reporting, ads and apps. It is a sentence, not a label, so it may take two lines on a phone.
 - The QueryForge study tells its most useful mistake: an early version left out the part of the question it couldn't answer and called the result trusted. It's in that repo's decisions, ADR-021 and ADR-022. It replaces a line about changing the made-up company.
+
+## Fact and wording corrections
+
+- Jesse went through the results one at a time and approved new wording for the homepage, five stories and the three case studies. The tests hold the new words.
+- The stories now say who used each thing. The marketing team used the budget tool for its Monday meetings. I was the only one who used the three assistants, and I checked every result from the ad system myself.
+- The QueryForge and Capability Atlas studies open with the general problem. This replaces the lines above that say each story is told as it happened.
+- The Family Quest line on who chose what now takes two lines on a laptop, which the entry above already allows.
+- Rejected: cutting other homepage lines to make room.
+- Cost: the homepage goes from 458 words to 461, over its limit of 458. The limit wasn't changed, because that is Jesse's call.
