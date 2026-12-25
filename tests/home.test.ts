@@ -171,11 +171,14 @@ describe("homepage and work stories", () => {
   it("opens with the strongest proof, and says what else was going on", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data and AI tools I turn scattered numbers and notes into something you can use\./);
-    // Jesse picked these words: the system first, then the revenue, with the boom in the same sentence.
-    expect(t).toMatch(/Four mattress review sites Before: no shared numbers\. After: one weekly report\. Affiliate revenue that season was 5\.3 times the year before, as online shopping surged\. $/);
+    // The picture does the work, so the words stay few. The boom stays right under the number.
+    expect(t).toMatch(/Mattress sites, 2020: affiliate revenue 5\.3 times the year before\. Online shopping surged that season\. See the system I built $/);
+    // One square for the year before, then five and a slice.
+    expect(hero.match(/<i><\/i>/g)).toHaveLength(7);
+    expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain(".grew i:last-child { width: 30%;");
     const story = plain(pages.get("stories/four-sites/index.html")!);
     for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day through Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
-    expect(hero).toContain('<a href="stories/four-sites/index.html"><span>After: one weekly report.');
+    expect(hero).toContain('href="stories/four-sites/index.html">See the system I built</a>');
   });
   it("shows the 21 days to 3 under How I work, as where it started", () => {
     expect(home.match(/id="report"/g)).toHaveLength(1);

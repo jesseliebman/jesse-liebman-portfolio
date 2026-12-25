@@ -171,10 +171,11 @@
 - Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
 - Cost: the stories are less vivid, and the Atlas one is short.
 
-## The proof on the first screen is a system, then its number
+## The proof on the first screen is a picture
 
-- The first screen's before and after had about 45 words, and Jesse found it hard to read. It now says what changed (no shared numbers, then one weekly report), with the revenue in one sentence under it, about 27 words. Jesse picked these words.
-- It has the same shape as the 21 days to 3 card, so it shows what "I create systems" means.
-- Rejected: keeping every word and changing only the layout, which was still too much text. Also rejected: "5.3 times" as one big number, because it never said what Jesse made.
-- The online shopping surge is in the same sentence as the number. The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
-- Cost: the number is no longer the biggest thing, and the first screen doesn't say that Jesse built a team or joined partway through. The mattress row under "Systems I scaled" still mentions the five hires.
+- 5.3 times is the strongest story, so it stays on the first screen. One gray square is the year before, and 5.3 green squares are 2020, drawn to scale. Then the number, one line and a button.
+- It works the way the 21 days to 3 card does: you see it before you read it.
+- The button says "See the system I built", which ties the number to "I create systems." The line about online shopping stays right under the number, so it doesn't read as if the system did it alone.
+- Rejected: four versions made of words (every fact in a box, one big number, a before and after, a short story), because each one had to be worked out. Also rejected: putting the 21 days back on top, which buries the best story.
+- The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
+- Cost: the first screen doesn't say what the system was until you press the button.
