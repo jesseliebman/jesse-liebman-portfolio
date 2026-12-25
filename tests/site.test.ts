@@ -171,7 +171,7 @@ describe("content honesty and safety", () => {
     expect(JSON.stringify(site.caseStudies.find((c) => c.slug === "productfoundry-ai")!.proof.gaps)).not.toMatch(/luck/i);
   });
   it("the QueryForge story leaves out who it was for", () => {
-    expect(site.caseStudies[0]!.story[0]).toMatch(/^At work, /);
+    expect(site.caseStudies[0]!.story[0]).toMatch(/^I've had to report on numbers from sources that don't share a common ID\./);
     expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");
   });
   it("every piece of case-study copy is on its page", () => {
@@ -203,7 +203,7 @@ describe("content honesty and safety", () => {
   });
   it("states career figures the way they were confirmed", () => {
     const all = JSON.stringify(site);
-    expect(all).toContain("of the folks who finished the free trial, more than nine in ten became customers");
+    expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
     expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
     expect(all).not.toMatch(/\$1\.5 million|15 minutes/);
   });

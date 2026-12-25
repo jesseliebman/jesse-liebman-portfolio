@@ -79,7 +79,7 @@
 
 ## Stories on the homepage, and stories with a page
 
-- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
+- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. From Memorial Day through Cyber Week, affiliate revenue is written as 5.3 times the year before, and never as 530%. The story says that more people were shopping online and what I picked. It isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
 - The budget tool had a row and no page at first. It was the only system without a story, so now it has one. My part was keeping the team on one job. The row and the page say nothing about product decisions, the page says who did the math, and it leaves out the budget size and the savings, because neither is confirmed.
 - Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455, then 458 when the budget tool got its link.
@@ -101,7 +101,7 @@
 ## Each system is drawn before and after
 
 - "Systems I scaled" was five rows of text, so the change each one made had to be read. Each row now has a small drawing: gray is before, color is after. The sentence beside it still says it in words, and the drawing has a description for a screen reader. No words were added to the page, and its word limit is the same.
-- They show only what the site already said: about 20 partners on one report, budgets by feel and then every Monday, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
+- They show only what the site already said: about 20 partners on one report, budgets by feel and then Monday meetings, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
 - The ProductFoundry and Capability Atlas studies no longer count the new design's tests, for the reason QueryForge's doesn't: the numbers were already out of date. The first versions are finished, so theirs stay.
 - The Atlas study says a new document waits for a person to approve it. The app has done that since December 24, and the page never said so.
 
@@ -131,12 +131,24 @@
 - The budget tool was at "a large company", not "a much bigger company", which left a stranger asking bigger than what.
 - All three apps were released again the same day. ProductFoundry now says how likely luck is, so that gap is gone from its study. The Atlas study uses the app's new line about the coupon stores, and a new picture.
 
-## More than nine in ten is about the trial
+## More than nine in ten is about the trial and the setup
 
-- The site said the figure was for people who finished the free trial and the setup. Jesse confirmed it is for people who finished the free trial. The homepage, the page on where I learned this and the ProductFoundry study now all say that, and a test holds it.
+- The figure is for people who finished the free trial and the setup. The homepage, the page on where I learned this and the ProductFoundry study all say that, and a test holds it. This replaces the earlier entry, which said the trial alone.
+- The page on where I learned this also says that only about one in five got that far, as an estimate.
 - The ad story gives its estimate for one ad and no total for all of them.
 
 ## Two lines that say more
 
 - "What four jobs taught me" didn't say which jobs. "How I work" now opens with the kinds of work, so a visitor knows why the stories cover email, reporting, ads and apps. It is a sentence, not a label, so it may take two lines on a phone.
 - The QueryForge study tells its most useful mistake: an early version left out the part of the question it couldn't answer and called the result trusted. It's in that repo's decisions, ADR-021 and ADR-022. It replaces a line about changing the made-up company.
+
+## Fact and wording corrections
+
+- Jesse went through the results one at a time and approved new wording for the homepage, five stories and the three case studies. The tests hold the new words.
+- The stories now say who used each thing. The marketing team used the budget tool for its Monday meetings. I was the only one who used the three assistants, and I checked every result from the ad system myself.
+- The QueryForge and Capability Atlas studies open with the general problem. This replaces the lines above that say each story is told as it happened.
+- Lines that still said the old thing, or pointed at a paragraph that was replaced, were changed to match on the homepage, two stories and two case studies.
+- The homepage says "plus my check" after the ad system's 2 minutes, as the story does. That line may now take two lines on a laptop, like the budget tool's, and "plus my check" stays together on one line.
+- The Family Quest line on who chose what now takes two lines on a laptop, which the entry above already allows.
+- Rejected: cutting other homepage lines to make room.
+- Cost: the first corrections took the homepage from 458 words to 461, so Jesse raised its limit from 458 to 461. With the matching changes it is still 461.

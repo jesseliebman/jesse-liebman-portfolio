@@ -68,7 +68,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("draws a before and after for every system, using only what the site already says", () => {
@@ -94,11 +94,11 @@ describe("homepage and work stories", () => {
     expect(side(email)[1]!.match(/class="(half|sheet)" x/g)).toEqual(['class="half" x', 'class="sheet" x', 'class="sheet" x']);
   });
   it("says enough in each line for somebody who doesn't know the story, using only what the stories say", () => {
-    for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams"]) expect(text).not.toContain(s);
-    expect(plain(section("how"))).toMatch(/score from 1 to 10.*Most who finished the software trial became customers/);
-    // The figure is for people who finished the trial, not the trial and the setup.
-    expect(all).not.toMatch(/trial and (the )?setup/);
-    expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
+    for (const s of ["The head of content asked me daily", "Most who got through it bought", "So the next person could just ask", "I connect numbers, notes and teams", "the next person could ask", "where the team can use them"]) expect(text).not.toContain(s);
+    expect(plain(section("how"))).toMatch(/score from 1 to 10.*Most who finished the trial and the setup became customers/);
+    // The figure is for people who finished the trial and the setup, so no page gives it for the trial alone.
+    expect(all).not.toMatch(/finished the (free |software )?trial(?! and the setup)/);
+    expect(plain(section("stories"))).toContain("I wrote the job down and built three AI assistants from it.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
   it("tells the advice not to use AI right after the line it shows, outside the numbered rules", () => {
@@ -109,13 +109,14 @@ describe("homepage and work stories", () => {
     expect(how).not.toContain('class="rows"');
     expect(section("stories")).not.toContain("no-ai");
   });
-  it("tells the four-site story in the approved words, and credits the revenue to nobody", () => {
+  it("tells the four-site story in the approved words, and doesn't credit the revenue to the team hired after it", () => {
     const html = pages.get("stories/four-sites/index.html") ?? "", t = plain(html);
-    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "affiliate revenue finished up 530% on the year before.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
-    // The team was hired the spring after, so the figure comes first, once, and never as a multiple.
-    expect(t.match(/530%/g)).toHaveLength(1);
-    expect(t.indexOf("530%")).toBeLessThan(t.indexOf("I hired five people"));
-    expect(t).not.toMatch(/\d(\.\d)?x\b|times (more|as)|\bCEO\b|\bVP\b/i);
+    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "From Memorial Day through Cyber Week, affiliate revenue was 5.3 times the year before. More people were shopping online, and I'd joined partway through. I picked which products we featured and in what order, and my VP signed off.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
+    // The team was hired the spring after, so the figure comes first, and once.
+    expect(t.match(/5\.3 times/g)).toHaveLength(1);
+    expect(all).not.toContain("530%");
+    expect(t.indexOf("5.3 times")).toBeLessThan(t.indexOf("I hired five people"));
+    expect(t).not.toMatch(/\d(\.\d)?x\b|times (more|as)|\bCEO\b/i);
     // The picture has the same partners on both sides, and no values.
     const [before, after] = [...html.matchAll(/<svg.*?<\/svg>/gs)].map((m) => m[0]);
     for (const side of [before, after]) expect(side?.match(/<circle/g)).toHaveLength(20);
@@ -124,13 +125,14 @@ describe("homepage and work stories", () => {
   });
   it("says what the ad budget tool changed, without claiming its product decisions", () => {
     const row = plain(/<li><p class="where">A large company.*?<\/li>/s.exec(section("stories"))![0]);
-    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used every Monday, then checked every quarter.");
+    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used for Monday meetings, then checked every quarter.");
     // "Much bigger" only made sense next to the row above it.
     expect(all).not.toMatch(/much bigger company/i);
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
     // The page says whose math it was, and leaves out figures nobody has confirmed.
     const story = plain(pages.get("stories/budget-tool/index.html")!);
     expect(story).toContain("The data scientists and analysts did the math.");
+    expect(story).toContain("It went from an idea to something the marketing team used for its Monday meetings.");
     expect(story).not.toMatch(/I (built|designed|decided|chose)|[%$]|million/i);
     // No name of any kind: the only capitals inside a sentence are "I" and "Monday".
     const body = [...pages.get("stories/budget-tool/index.html")!.matchAll(/<(p|li|h2|b|i)(?: [^>]*)?>(.*?)<\/\1>/gs)].map((m) => plain(m[2]!)).filter((t) => !/^\s*Next:/.test(t));
@@ -138,7 +140,7 @@ describe("homepage and work stories", () => {
     expect(body.flatMap((t) => [...t.matchAll(/[a-z,;:] ([A-Z][\w']*)/g)].map((m) => m[1]!)).filter((w) => !["I", "Monday"].includes(w))).toEqual([]);
   });
   it("says how Family Quest is used at home, right under what it does", () => {
-    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does. My kids picked the songs, characters and backgrounds. AI built the code.");
   });
   it("says the numbers are made up before the first one shows, and says what the clothing email's five were", () => {
     const work = section("work");
@@ -184,8 +186,10 @@ describe("homepage and work stories", () => {
   });
   it("states career facts the way they were confirmed", () => {
     for (const s of ["About 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
-    for (const s of ["of the people who finished the free trial, more than nine in ten", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
-    expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes.");
+    for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
+    expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself.");
+    expect(all).toContain("I left before I could see how they did.");
+    expect(all).toContain("I was the only one who used them. When I left, I handed them to my boss.");
     expect(all).toContain("It took me three months to piece it together.");
   });
   it("stays short: one idea a section, and the longer stories one press away", () => {
@@ -194,8 +198,9 @@ describe("homepage and work stories", () => {
     // Then it was 375. What the budget tool changed, and how Family Quest is used at home, are told in approved sentences.
     // Then it was 440. The approved line on who chose what in Family Quest, and that AI built the code, is 15 more.
     // Then it was 455. The budget tool got its own "Read the story" link, 3 words.
+    // Then it was 458. The approved fact and wording corrections are 3 more.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(458);
+    expect(words).toBeLessThanOrEqual(461);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
