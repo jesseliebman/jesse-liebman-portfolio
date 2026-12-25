@@ -174,6 +174,7 @@
 ## The proof on the first screen is a picture
 
 - 5.3 times is the strongest story, so it stays on the first screen. One gray square is the year before, and 5.3 green squares are 2020, drawn to scale. Then the number, one line and a button.
+- The line reads "5.3x the previous year." Jesse picked those words. The story page and the mattress row still say "5.3 times".
 - It works the way the 21 days to 3 card does: you see it before you read it.
 - The button says "See the system I built", which ties the number to "I create systems." The line about online shopping stays right under the number, so it doesn't read as if the system did it alone.
 - Rejected: four versions made of words (every fact in a box, one big number, a before and after, a short story), because each one had to be worked out. Also rejected: putting the 21 days back on top, which buries the best story.
