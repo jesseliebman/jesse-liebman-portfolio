@@ -23,7 +23,7 @@ const cards: Card[] = [
     // The slug keeps "-ai" so addresses don't change. The product's name is ProductFoundry.
     name: cs.title.replace(/ AI$/, ""),
     headline: esc(cs.headline),
-    foot: "A case study by Jesse Liebman. The company is made up.",
+    foot: `A case study by Jesse Liebman. The ${cs.slug === "capability-atlas" ? "example" : "company"} is made up.`,
   })),
 ];
 

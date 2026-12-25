@@ -58,8 +58,8 @@ describe("links", () => {
     const nav = /<nav[^>]*>(.*?)<\/nav>/s.exec(html)![1]!;
     expect([...nav.matchAll(/<a href="[^"]*#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
   });
-  it.each([["productfoundry-ai", "second-version", "The earlier version, about why people quit setup, is still there too."], ["capability-atlas", "first-version", "The first version is still there too."]])("%s: saying an earlier version is still there links to it", (slug, folder, says) => {
-    expect(pages.get(`case-studies/${slug}/index.html`)).toContain(`<a href="https://jesseliebman.github.io/${slug}/${folder}/" rel="noopener noreferrer">${says}</a>`);
+  it("productfoundry-ai: saying the earlier version is still there links to it", () => {
+    expect(pages.get("case-studies/productfoundry-ai/index.html")).toContain(`<a href="https://jesseliebman.github.io/productfoundry-ai/second-version/" rel="noopener noreferrer">The earlier version, about why people quit setup, is still there too.</a>`);
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };
@@ -210,11 +210,13 @@ describe("content honesty and safety", () => {
     expect(pf).toContain("has its own tests in a real browser");
     expect(pf.replace("68 automated", "").replace("9 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
-    expect(ca).toContain("32 acceptance criteria");
-    expect(ca).toContain("94 automated tests");
-    expect(ca).toContain("a new document going from unread to part of the answer");
-    expect(ca.replace("94 automated", "").replace("23 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
-    expect(ca).toContain("You approve each fact, change it or turn it down, and the answer changes with you.");
+    // Atlas only talks about the version its button opens.
+    expect(ca).toContain("A wrong choice has to follow you until you fix it.");
+    expect(ca).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
+    // Told as it happened: no employer, no real counts, and no result nobody has seen.
+    const atlas = JSON.stringify(site.caseStudies.find((c) => c.slug === "capability-atlas"));
+    expect(atlas).not.toMatch(/pillow fort|marigold|slider|goodbye interview|obsidian/i);
+    expect(atlas).toContain("because I haven't measured that");
   });
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
@@ -225,7 +227,7 @@ describe("content honesty and safety", () => {
     expect(all).toContain("one to send the partner, with the ad spend left out");
   });
   it("case studies say they have end-to-end tests, and where they have not been tested", () => {
-    const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "End-to-end tests go through this version"]];
     for (const [slug, claim] of claims) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
@@ -235,9 +237,8 @@ describe("content honesty and safety", () => {
   it("case studies name only the browsers each app's verification log records", () => {
     const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
     expect(t("queryforge")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on.");
-    for (const slug of ["productfoundry-ai", "capability-atlas"]) {
-      expect(t(slug), slug).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
-    }
+    expect(t("productfoundry-ai")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
+    expect(t("capability-atlas")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself");
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
     for (const p of site.projects) {
