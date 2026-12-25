@@ -83,3 +83,10 @@
 - Its picture is a drawing with no values in it, and says so.
 - The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
 - Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455.
+
+## QueryForge is about the whole job
+
+- The card and case study used to be about choosing what "stick around" means. That is one check inside the real capability, which is pulling separate sources together, saying what can't be matched, and reporting it. The app was rebuilt around that, and so were these.
+- The story is told as it happened, without the employer, the games, the partners or any real number.
+- The study says it is tested in Chrome only. Change that when the app's own cross-browser run has passed for this version.
+- This has to go live the same day as the new QueryForge. Merge QueryForge first, then this. Before then, `LIVE_APPS=1 QUERYFORGE_URL=<a local copy>` checks the two together.

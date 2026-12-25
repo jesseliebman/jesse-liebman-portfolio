@@ -57,7 +57,7 @@ for (const width of [390, 1362]) test(`no line on the homepage breaks onto a sec
   expect(broken).toEqual([]);
 });
 
-for (const width of [320, 345, 375, 390, 430]) test(`the QueryForge question reads as two whole phrases at ${width}px`, async ({ page }) => {
+for (const width of [320, 345, 375, 390, 430]) test(`the QueryForge question reads as one line or two whole phrases at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await open(page, "index.html");
   const lines = await page.locator(".qf h3").evaluate((e) => {
@@ -71,7 +71,9 @@ for (const width of [320, 345, 375, 390, 430]) test(`the QueryForge question rea
     }
     return [...out.values()].map((words) => words.join(" "));
   });
-  expect(lines).toEqual(["Which channels bring", "customers who stick around?"]);
+  expect(lines.join(" ")).toBe("Which stores are people heading to?");
+  expect(lines.length).toBeLessThanOrEqual(2);
+  if (lines.length === 2) expect(lines).toEqual(["Which stores are", "people heading to?"]);
 });
 
 for (const path of ["index.html", ...caseStudies]) for (const width of [320, 345, 390])

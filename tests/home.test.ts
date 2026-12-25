@@ -37,13 +37,13 @@ describe("homepage and work stories", () => {
   });
   it("asks a question QueryForge can answer, and shows one real result from each app as text", () => {
     const work = section("work"), t = plain(work);
-    expect(work).toContain("<h3>Which channels bring customers who stick around?</h3>");
+    expect(work).toContain("<h3>Which stores are people heading to?</h3>");
     expect(work).not.toMatch(/worth paying|which ads/i);
     // A shrunk screenshot can't be read on a card, so there are none.
     expect(work).not.toContain("<img");
-    for (const s of ["Still playing after 90 days", "Nobody can see how much is left.", "Build the setup map.", "Under 500 clicks, don't test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
-    expect(t).toMatch(/TV Show\s+60%\s+Social Ads\s+34%/);
-    expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([6, 3]);
+    for (const s of ["Cometcart's share", "Nobody can see how much is left.", "Build the setup map.", "Under 500 clicks, don't test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
+    expect(t).toMatch(/Clicks\s+52%\s+Pre-orders\s+33%/);
+    expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([5, 3]);
   });
   it("gives the full title everywhere it names the job", () => {
     for (const [name, html] of homePages()) for (const m of html.matchAll(/(\S+) technical product manager/gi)) expect(m[1]!.replace(/^.*[">]/, ""), name).toBe("Sr.");
