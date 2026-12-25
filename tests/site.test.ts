@@ -155,7 +155,7 @@ describe("content honesty and safety", () => {
     expect(text(top).includes("the AI in it is simulated")).toBe(slug === "productfoundry-ai");
     expect(text(top)).not.toMatch(/\b(hour|day|week|month)s?\b/i);
   });
-  it("the QueryForge study never says which ad or trailer led to a sale, because the data can't show it", () => {
+  it("the QueryForge study never says which ad led to a sale, because the data can't show it", () => {
     const [match, total, none] = site.caseStudies[0]!.tryIt.choices;
     expect(match!.answer).toMatch(/match/);
     expect(total!.note).toMatch(/by store.*can't line them up by person/);
@@ -215,7 +215,10 @@ describe("content honesty and safety", () => {
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
     expect(all).toContain("Moosetail Media");
-    expect(all).not.toMatch(/lumen|retailer|season pass|90 days/i);
+    expect(all).not.toMatch(/lumen|retailer|season pass|90 days|trailer/i);
+    // The movie is only named as what the pilot replaced.
+    expect(all.match(/movie/gi)).toHaveLength(1);
+    expect(all).toContain("one to send the partner, with the ad spend left out");
   });
   it("case studies say they have end-to-end tests, and where they have not been tested", () => {
     const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];

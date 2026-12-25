@@ -42,7 +42,7 @@ describe("homepage and work stories", () => {
     // A shrunk screenshot can't be read on a card, so there are none.
     expect(work).not.toContain("<img");
     for (const s of ["Cometcart's share", "Nobody can see how much is left.", "Build the setup map.", "Under 500 clicks, don't test.", "Real apps, made-up numbers."]) expect(t).toContain(s);
-    expect(t).toMatch(/Clicks\s+52%\s+Pre-orders\s+33%/);
+    expect(t).toMatch(/Clicks\s+52%\s+Pre-orders\s+34%/);
     expect([...work.matchAll(/<span class="ten".*?<\/span>/g)].map((m) => m[0].match(/class="on"/g)!.length)).toEqual([5, 3]);
   });
   it("gives the full title everywhere it names the job", () => {
