@@ -198,8 +198,9 @@ describe("homepage and work stories", () => {
     // Then it was 375. What the budget tool changed, and how Family Quest is used at home, are told in approved sentences.
     // Then it was 440. The approved line on who chose what in Family Quest, and that AI built the code, is 15 more.
     // Then it was 455. The budget tool got its own "Read the story" link, 3 words.
+    // Then it was 458. The approved fact and wording corrections are 3 more.
     const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
-    expect(words).toBeLessThanOrEqual(458);
+    expect(words).toBeLessThanOrEqual(461);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {

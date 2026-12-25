@@ -149,4 +149,4 @@
 - The QueryForge and Capability Atlas studies open with the general problem. This replaces the lines above that say each story is told as it happened.
 - The Family Quest line on who chose what now takes two lines on a laptop, which the entry above already allows.
 - Rejected: cutting other homepage lines to make room.
-- Cost: the homepage goes from 458 words to 461, over its limit of 458. The limit wasn't changed, because that is Jesse's call.
+- Cost: the homepage goes from 458 words to 461. Jesse raised its limit from 458 to 461 to fit.
