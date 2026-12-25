@@ -46,7 +46,7 @@ test("the second launch does what the QueryForge case study says it does", async
   // Two versions of the same numbers, and the partner's has no ad spend in it. Its dollars are the partner's own costs.
   const versions = page.getByRole("navigation", { name: "Versions" }).getByRole("link");
   await expect(versions).toHaveCount(2);
-  await expect(page.locator(".sheet")).toContainText("Out of 100 people who start");
+  await expect(page.locator(".sheet")).toContainText(/\d+ out of 100 people who started the free level went on to a store/);
   expect(await page.locator(".sheet").textContent()).not.toMatch(/ad spend|we paid/i);
   await versions.nth(1).click();
   await expect(page.locator(".sheet")).toContainText(/ad spend/i);
@@ -105,7 +105,7 @@ test("ProductFoundry says what its card and case study say, and links to the oth
   expect(await shown()).toEqual(/it's (\d+) against (\d+)/.exec(deadline!)!.slice(1));
   await press("Pick a trend");
   await press("Test this first");
-  await expect(main).toContainText("Two ads ran both ways, and saying “you” won each time.");
+  await expect(main).toContainText("Two ads ran both ways, and saying “you” won each time");
   await press("It's a hunch. I haven't checked.");
   await press("See your test");
   await endsWith(page, questions, PF);
@@ -117,13 +117,14 @@ test("Capability Atlas says what its card and case study say, and links to the o
   const [file, item] = await page.locator(".apps .ca dd").allInnerTexts();
   await open(page, "case-studies/capability-atlas/index.html");
   const asks = await page.locator("#try").innerText();
-  const choices = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => ({ file: d.querySelector("summary")!.textContent!, answer: d.querySelector(".answer")!.textContent! })));
+  const choices = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => ({ file: d.querySelector("summary")!.textContent!, answer: d.querySelector(".answer")!.textContent!, seen: d.querySelector(".seen")!.textContent! })));
   expect(choices).toHaveLength(3);
   const main = page.locator("main"), press = (name: string | RegExp) => page.getByRole("button", { name }).first().click();
   await page.goto(CA);
   await expect(main).toContainText(asks);
   for (const c of choices) {
     await press(c.file);
+    if (c.file === file) await expect(main).toContainText(c.seen);
     // "Found it. Yes, it did." here is "Found it." there.
     await expect(main, c.file).toContainText(/^[^.]+\./.exec(c.answer)![0]);
   }
@@ -135,7 +136,7 @@ test("Capability Atlas says what its card and case study say, and links to the o
   await press(/^Budget planner/);
   await press("See the whole menu");
   await press(item!);
-  await expect(main).toContainText("Found it.");
-  await expect(main).toContainText("One press. In the pile, you opened 3 files.");
+  // The picture's description gives these two counts.
+  await expect(main).toContainText(new RegExp(`Before:\\s*${file}\\s*3 files opened\\.\\s*Now:\\s*${item}.*1 press\\.`));
   await endsWith(page, questions, CA);
 });
