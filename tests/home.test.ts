@@ -68,7 +68,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "About 20 partners. The team I built ran it."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("draws a before and after for every system, using only what the site already says", () => {

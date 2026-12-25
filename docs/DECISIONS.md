@@ -148,7 +148,7 @@
 - The stories now say who used each thing. The marketing team used the budget tool for its Monday meetings. I was the only one who used the three assistants, and I checked every result from the ad system myself.
 - The QueryForge and Capability Atlas studies open with the general problem. This replaces the lines above that say each story is told as it happened.
 - Lines that still said the old thing, or pointed at a paragraph that was replaced, were changed to match on the homepage, two stories and two case studies.
-- The homepage says the ad system took about 2 minutes and leaves out "plus my check", which the story says.
+- The homepage says "plus my check" after the ad system's 2 minutes, as the story does. That line may now take two lines on a laptop, like the budget tool's, and "plus my check" stays together on one line.
 - The Family Quest line on who chose what now takes two lines on a laptop, which the entry above already allows.
 - Rejected: cutting other homepage lines to make room.
-- Cost: the first corrections took the homepage from 458 words to 461, so Jesse raised its limit from 458 to 461. The matching changes brought it back to 458.
+- Cost: the first corrections took the homepage from 458 words to 461, so Jesse raised its limit from 458 to 461. With the matching changes it is still 461.
