@@ -200,7 +200,7 @@ export const site: Site = {
       learned: [
         { before: "I showed one small piece.", after: "The first demo was all about what \"stick around\" means. That's one check inside the real job. So I rebuilt it to show the whole job." },
         { before: "I ran the same launch twice.", after: "I'd swapped the game for a movie and kept the same kind of report. What really changes is where the data comes from and who reads it. So now it's a pilot with a partner." },
-        { before: "Right number, wrong question.", after: "I asked an early version for results by country, which it didn't have. It skipped that word, gave me the overall number and marked it as trusted. So I had it stop and name the word it didn't know." },
+        { before: "Right number, wrong question.", after: "An early version was asked for results by country, which it didn't have. It skipped that word, gave the overall number and marked it as trusted. So it was changed to stop and name the word it didn't know." },
       ],
       ai: {
         helped: "It drafted the code, the queries, the tests and the write-ups. Nothing stayed until it had been run and checked.",

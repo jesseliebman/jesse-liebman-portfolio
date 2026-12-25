@@ -229,7 +229,7 @@ describe("content honesty and safety", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
     expect(qf).toContain("Right number, wrong question.");
     // That version took typed questions. The one on the page doesn't, so it can't be told as something it does now.
-    expect(qf).toContain("I asked an early version for results by country");
+    expect(qf).toContain("An early version was asked for results by country");
   });
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
