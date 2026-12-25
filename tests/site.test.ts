@@ -198,8 +198,9 @@ describe("content honesty and safety", () => {
   });
   it("case study numbers match each repo's verification log", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
-    expect(qf).toContain("93 acceptance criteria");
-    expect(qf).toContain("113 automated tests");
+    // QueryForge still changes often, so its page says what is tested and gives no count that would go out of date.
+    expect(qf).toContain("Every rule it has to follow is written down, numbered and testable.");
+    expect(qf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)/);
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("68 automated tests");
@@ -214,9 +215,9 @@ describe("content honesty and safety", () => {
     expect(all).toContain("Moosetail Media");
     expect(all).not.toMatch(/lumen|retailer/i);
   });
-  it("case studies state their end-to-end test counts and where they have not been tested", () => {
-    const counts: [string, string][] = [["queryforge", "56 end-to-end tests"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
-    for (const [slug, claim] of counts) {
+  it("case studies say they have end-to-end tests, and where they have not been tested", () => {
+    const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
+    for (const [slug, claim] of claims) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
       expect(t, slug).toContain("Not in Safari itself, and not on a real phone.");

@@ -202,9 +202,9 @@ export const site: Site = {
       proof: {
         plain: "If the numbers don't add up, or too few players were counted, it says so.",
         facts: [
-          "93 acceptance criteria say what it has to do. Each one is numbered and testable.",
-          "113 automated tests check the numbers, the refusals and accessibility.",
-          "56 end-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
+          "Every rule it has to follow is written down, numbered and testable.",
+          "Automated tests check the numbers, the refusals and accessibility.",
+          "End-to-end tests use it the way a person would, in a real browser: typing, choosing, using only the keyboard, on a narrow screen.",
           "Eleven numbers are defined once each, with an owner. Two are drafts, and those are blocked unless you choose to use them.",
           "Every result can be downloaded as a record and run again to get the same numbers.",
         ],
