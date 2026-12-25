@@ -127,3 +127,4 @@
 - Its trends are in the app's order, so the open one is no longer the one that falls apart.
 - In the Family Quest walkthrough, what Nana can check off depends on the day, so the step says the rule and not what today shows.
 - The live-app checks cover ProductFoundry and Capability Atlas too, and that each app links to the other two by the homepage's questions. A failure there can mean the app is behind, not this site.
+- At work, how each ad did was in a dashboard, not in the sheet. The ProductFoundry study and the ad story both say so. The app keeps its own made-up sheet.
