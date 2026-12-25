@@ -39,3 +39,19 @@ test("the QueryForge case study says what the app says", async ({ page }) => {
   await page.getByRole("button", { name: "Which ad sold the most pre-orders?" }).click();
   await expect(page.locator("main")).toContainText("This data can't answer that.");
 });
+
+test("the second launch does what the QueryForge case study says it does", async ({ page }) => {
+  live();
+  await page.goto(`${APP}#launch=pilot&step=report`);
+  // Two versions of the same numbers, and the partner's has no ad spend in it. Its dollars are the partner's own costs.
+  const versions = page.getByRole("navigation", { name: "Versions" }).getByRole("link");
+  await expect(versions).toHaveCount(2);
+  await expect(page.locator(".sheet")).toContainText("Out of 100 people who start");
+  expect(await page.locator(".sheet").textContent()).not.toMatch(/ad spend|we paid/i);
+  await versions.nth(1).click();
+  await expect(page.locator(".sheet")).toContainText(/ad spend/i);
+  await expect(page.locator("main")).toContainText(/brief/i);
+  await page.goto("about:blank");
+  await page.goto(`${APP}#launch=pilot`);
+  await expect(page.locator("main")).toContainText("PDF");
+});

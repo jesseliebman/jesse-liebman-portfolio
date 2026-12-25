@@ -84,6 +84,12 @@
 - The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
 - Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455.
 
+## The second launch is a partner pilot
+
+- QueryForge's movie is gone. Its place went to a pilot with a partner, where data comes in as a PDF, a CSV and a query result, and goes out as two versions. The card's number and the picture changed with the app's data, and the study now tells that part.
+- The story says what kind of files came in and that teams asked for more. What is kept off the partner's copy is told only as something the demo does, not as something that happened at work.
+- The live-app test opens the pilot and checks that the partner's copy never mentions ad spend, and that the inside version does.
+
 ## QueryForge is about the whole job
 
 - The card and case study used to be about choosing what "stick around" means. That is one check inside the real capability, which is pulling separate sources together, saying what can't be matched, and reporting it. The app was rebuilt around that, and so were these.

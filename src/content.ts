@@ -160,7 +160,7 @@ export const site: Site = {
       payoff: "We couldn't connect them.",
       oneLiner: "Find out what your data can prove, and what it can't.",
       role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based.",
-      company: "Moosetail Media, made up. It has a game and a movie coming out.",
+      company: "Moosetail Media, made up. It has a game coming out, and a pilot with a partner.",
       status: "The live demo is the version on this page.",
       demoLabel: "Open QueryForge",
       short: {
@@ -176,7 +176,10 @@ export const site: Site = {
         "## Why every query gets checked",
         "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
         "## Then I did it again",
-        "A second launch. Different sources, different numbers, different report. Same process.",
+        "A second launch. This time some of the numbers came in a PDF and some in a CSV, and the rest came from our database. Different sources, different report. Same process.",
+        "Then people see a report and want more. One team has an export to add. Another wants its own version. It's a one-off, so it can't wait for somebody to build a dashboard.",
+        "## What the demo does with that",
+        "It has both launches. In the second, Moosetail's partner sends a PDF. You get two versions of the same numbers: one to send the partner, with the ad spend left out, and one to dig through that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
@@ -192,11 +195,11 @@ export const site: Site = {
         { call: "Say what can't be matched.", why: "Pre-orders come with no click attached. The report says so.", passed: "Guessing which ad sold them", cost: "A less exciting answer" },
         { call: "Let a person run the queries.", why: "It works without a login to the database.", passed: "Plugging it straight in", cost: "One paste, one download" },
         { call: "Stop when a check fails.", why: "Old file? Missing day? Then there's no report.", passed: "A report with a warning on it", cost: "Sometimes a second run" },
-        { call: "Let a person pick the point.", why: "It drafts the email after you say what matters.", passed: "Letting it choose", cost: "One more choice" },
+        { call: "Mark what stays inside.", why: "Every number made from it is kept off the partner's copy, and the email is checked too.", passed: "Trusting memory", cost: "Two versions to look at" },
       ],
       learned: [
         { before: "I showed one small piece.", after: "The first demo was all about what \"stick around\" means. That's one check inside the real job. So I rebuilt it to show the whole job." },
-        { before: "A headline said too much.", after: "It said a trailer sends people \"to buy.\" The data only shows them going to a ticket seller. Now the words say that, and a test holds them to it." },
+        { before: "I ran the same launch twice.", after: "I'd swapped the game for a movie and kept the same kind of report. What really changes is where the data comes from and who reads it. So now it's a pilot with a partner." },
         { before: "I made it about an online store.", after: "The question has to be one somebody would lose sleep over. So the company changed." },
       ],
       ai: {
@@ -210,8 +213,8 @@ export const site: Site = {
           "Every rule it has to follow is written down, numbered and testable.",
           "The report's numbers are tested against a second count that doesn't use the queries.",
           "End-to-end tests use it the way a person would, in a real browser: copying, running, downloading and handing the file back, on a narrow screen too.",
-          "The game and the movie run through the same six steps. They don't share a single table or query.",
-          "The database is a real one, and it runs in your browser.",
+          "The game and the pilot run through the same six steps. They don't share a single table or query.",
+          "The database is a real one, and it runs in your browser. The partner's PDF is a real PDF, and it gets read there too.",
         ],
         gaps: [
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
