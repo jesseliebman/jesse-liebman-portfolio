@@ -44,7 +44,7 @@ nav { display: flex; flex-wrap: wrap; gap: 10px; } nav a { display: inline-flex;
 /* past work: where, what, and the story if there is one */
 .rows { margin-top: 24px; } .rows li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 4px 32px; padding: 20px 0; border-top: 1px solid var(--line); } .where { font-size: 16px; line-height: 25px; color: var(--soft); } .rows h3 + p { margin-top: 4px; } .rows h3 ~ p { color: var(--soft); } .rows .more { align-self: center; }
 
-.fq { --own: var(--fq); background: #f1edf8; } .fq .in { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; } .fq .sub + h3 { margin-top: 20px; } .fq .told { margin-top: 6px; max-width: 60ch; } .points { margin-top: 18px; display: grid; gap: 8px; } .points li { padding-left: 24px; position: relative; } .points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--fq); }
+.fq { --own: var(--fq); background: #f1edf8; } .fq .in { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; } .fq .told { margin-top: 14px; max-width: 60ch; }
 .fq figure { max-width: 300px; margin-inline: auto; } .fq img { display: block; width: 100%; height: auto; border: 5px solid var(--ink); border-radius: 26px; } figcaption { margin-top: 10px; text-align: center; color: var(--soft); }
 
 /* the story after the rules shares their last line */ .rules + .rows { margin-top: 0; } .rules + .rows li { border-top: 0; }

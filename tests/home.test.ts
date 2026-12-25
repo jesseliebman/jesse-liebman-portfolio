@@ -102,7 +102,7 @@ describe("homepage and work stories", () => {
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
   });
   it("says how Family Quest is used at home, right under what it does", () => {
-    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. The song does the talking I don't ask my kids to get ready anymore. They hear the song and they start. They want to help, too. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works. I chose what it does and how it looks, down to the colors. AI built the code.");
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works. It does bedtime and cleanup too. Jobs earn stars, and stars buy prizes. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
   });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
@@ -144,7 +144,9 @@ describe("homepage and work stories", () => {
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
   it("links only the public Family Quest demo, never its private source", () => {
-    expect(home).toContain('href="https://familia-quest-demo.web.app"');
+    // The homepage has one way in, the guided one. The demo alone doesn't say what to press.
+    expect(home).not.toContain("familia-quest-demo");
+    expect(pages.get("stories/family-quest/index.html")).toContain('href="https://familia-quest-demo.web.app"');
     expect([...pages.values()].join()).not.toMatch(/github\.com\/jesseliebman\/[^"]*(quest|familia)/i);
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
