@@ -6,7 +6,7 @@ Personal site: a homepage, work stories, and a case study for each app. Static H
 
 | App | Purpose | Status |
 |---|---|---|
-| [QueryForge](https://github.com/jesseliebman/queryforge) | Ask a business question, get an answer you can trust or a straight no | [Live demo](https://jesseliebman.github.io/queryforge/) |
+| [QueryForge](https://github.com/jesseliebman/queryforge) | Pull separate sources together, find out what can't be matched, and get a checked report | [Live demo](https://jesseliebman.github.io/queryforge/) |
 | [ProductFoundry](https://github.com/jesseliebman/productfoundry-ai) | Check a reason before you build on it, then choose a fix and say why | [Live demo](https://jesseliebman.github.io/productfoundry-ai/) |
 | [Capability Atlas](https://github.com/jesseliebman/capability-atlas) | Turn scattered notes into one page, where every sentence shows its source | [Live demo](https://jesseliebman.github.io/capability-atlas/) |
 

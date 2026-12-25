@@ -155,17 +155,19 @@ describe("content honesty and safety", () => {
     expect(text(top).includes("the AI in it is simulated")).toBe(slug === "productfoundry-ai");
     expect(text(top)).not.toMatch(/\b(hour|day|week|month)s?\b/i);
   });
-  it("the QueryForge study never leaves the ads looking like the better buy", () => {
-    const paying = site.caseStudies[0]!.tryIt.choices[2]!;
-    expect(paying.answer).not.toMatch(/win/i);
-    expect(paying.then).toMatch(/Season Pass.*up front.*still plays.*TV show/);
-    // The third result: with the prepaid passes out, the TV show leads on paying too. It was built into the made-up data, so say so.
-    expect(paying.then).toMatch(/free players.*TV show leads there too, 18% to 10%.*made-up data/);
-    expect(site.caseStudies[0]!.next).toContain("nobody can say if the show is the better buy");
+  it("the QueryForge study never says which ad or trailer led to a sale, because the data can't show it", () => {
+    const [match, total, none] = site.caseStudies[0]!.tryIt.choices;
+    expect(match!.answer).toMatch(/match/);
+    expect(total!.note).toMatch(/by store.*can't line them up by person/);
+    expect(none!.answer).toBe("This data can't tell you.");
+  });
+  it("the QueryForge story leaves out who it was for", () => {
+    expect(site.caseStudies[0]!.story[0]).toMatch(/^At work, /);
+    expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");
   });
   it("every piece of case-study copy is on its page", () => {
     const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
-    for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`)!.replace(/<\/?code>/g, ""), s).toContain(esc(s.replace(/^> |`/g, "")));
+    for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`)!.replace(/<\/?code>/g, ""), s).toContain(esc(s.replace(/^(> |## )|`/g, "")));
   });
   it("uses one name for ProductFoundry on every page", () => {
     for (const [path, html] of entries) expect(html, path).not.toContain("ProductFoundry AI");
@@ -210,10 +212,10 @@ describe("content honesty and safety", () => {
     expect(ca).toContain("94 automated tests");
     expect(ca).toContain("164 automated and 42 end-to-end tests of its own");
   });
-  it("the QueryForge case study describes the version it ships with, not the retail one it replaced", () => {
+  it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
     expect(all).toContain("Moosetail Media");
-    expect(all).not.toMatch(/lumen|retailer/i);
+    expect(all).not.toMatch(/lumen|retailer|season pass|90 days/i);
   });
   it("case studies say they have end-to-end tests, and where they have not been tested", () => {
     const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "23 end-to-end tests"]];
@@ -225,7 +227,7 @@ describe("content honesty and safety", () => {
   });
   it("case studies name only the browsers each app's verification log records", () => {
     const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
-    expect(t("queryforge")).toContain("Tested in Chrome, in Firefox, and in the engine Safari is built on.");
+    expect(t("queryforge")).toContain("This version is tested in Chrome only so far.");
     for (const slug of ["productfoundry-ai", "capability-atlas"]) {
       expect(t(slug), slug).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
     }

@@ -31,8 +31,8 @@ const out = (url: string, label: string, cls = "") => {
   return u ? `<a${cls && ` class="${cls}"`} href="${esc(u)}" rel="noopener noreferrer">${esc(label)}</a>` : "";
 };
 const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-/** A story paragraph that starts with "> " is the line to remember, and `backticks` are code. */
-const told = (items: string[]) => items.map((p) => { const pull = p.startsWith("> "); return `<p${pull ? ' class="pull"' : ""}>${esc(pull ? p.slice(2) : p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`; }).join("");
+/** A story paragraph that starts with "> " is the line to remember, "## " is a small heading, and `backticks` are code. */
+const told = (items: string[]) => items.map((p) => { if (p.startsWith("## ")) return `<h3>${esc(p.slice(3))}</h3>`; const pull = p.startsWith("> "); return `<p${pull ? ' class="pull"' : ""}>${esc(pull ? p.slice(2) : p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`; }).join("");
 /** The last sentence or words of a headline are knocked out of a block of the project's colour. */
 const knockout = (cs: CaseStudy) => esc(cs.headline).replace(esc(cs.payoff), (s) => `<mark>${s}</mark>`);
 const paras = (items: string[]) => items.map((p) => `<p>${esc(p)}</p>`).join("");
