@@ -128,9 +128,28 @@ describe("homepage and work stories", () => {
     const story = plain(pages.get("stories/budget-tool/index.html")!);
     expect(story).toContain("The data scientists and analysts did the math.");
     expect(story).not.toMatch(/I (built|designed|decided|chose)|[%$]|million/i);
+    // No name of any kind: the only capitals inside a sentence are "I" and "Monday".
+    const body = [...pages.get("stories/budget-tool/index.html")!.matchAll(/<(p|li|h2|b|i)(?: [^>]*)?>(.*?)<\/\1>/gs)].map((m) => plain(m[2]!)).filter((t) => !/^\s*Next:/.test(t));
+    expect(body.length).toBeGreaterThan(10);
+    expect(body.flatMap((t) => [...t.matchAll(/[a-z,;:] ([A-Z][\w']*)/g)].map((m) => m[1]!)).filter((w) => !["I", "Monday"].includes(w))).toEqual([]);
   });
   it("says how Family Quest is used at home, right under what it does", () => {
     expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
+  });
+  it("says the numbers are made up before the first one shows, and says what the clothing email's five were", () => {
+    const work = section("work");
+    expect(work.match(/made-up numbers/g)).toHaveLength(1);
+    expect(work.indexOf("Real apps, made-up numbers.")).toBeLessThan(work.indexOf("<ul"));
+    expect(plain(section("stories"))).toContain("It featured five slow sellers. Most weeks, 2 or 3 of 5 sold out.");
+  });
+  it("doesn't say the same thing twice on one story page", () => {
+    expect(plain(pages.get("stories/best-ad/index.html")!).match(/15 to 30 minutes/g)).toHaveLength(1);
+    expect(plain(/<main.*<\/main>/s.exec(pages.get("stories/no-onboarding/index.html")!)![0]).match(/somebody leaves/gi)).toHaveLength(1);
+  });
+  it("says something about Nana's phone that is true on every day of the week", () => {
+    const tour = pages.get("stories/family-quest/index.html");
+    expect(tour).toContain("Nana can look at everything. She can only check things off on her shift days.");
+    expect(tour).not.toContain("Nana sees her shift");
   });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
