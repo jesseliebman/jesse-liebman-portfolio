@@ -161,7 +161,7 @@
 - ProductFoundry is the first app and shows the flip: one ad changes which kind of ad wins. QueryForge shows both stores, because one store alone didn't show that they disagree. Both are small tables. Rejected: rows of dots, which would have been four rows deep on a phone.
 - The new lines had to fit the word limit, which is 461. Out went the line under each app's question, the line listing kinds of work, "Global enterprise company" (now "Global company"), "1 to 10" on the homepage, and every separate "Read the story". A story now opens from its headline. Cost: an app card says less about what the app does before you open it.
 - On a phone the page went from 5,739px to under 5,000 at 345px. Each drawing sits beside the place it came from, at three quarters of its size, and the Family Quest picture is smaller. A test holds the height.
-- On a phone the menu stays in one row while you scroll. Rejected: keeping the whole header, which takes 103px of a 740px screen. Case studies and stories keep their old header.
+- On a phone the menu stays in one row while you scroll. Rejected: keeping the whole header, which takes 103px of a 740px screen. Case studies and stories keep their old header. Firefox can leave a link you tab back to partly under the menu, so a few lines of script bring it out.
 - The contact is still LinkedIn only, by choice, so the test that bans an email link stays.
 
 ## Two case studies are told as a kind of problem
