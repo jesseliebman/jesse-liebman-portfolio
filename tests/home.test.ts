@@ -171,9 +171,11 @@ describe("homepage and work stories", () => {
   it("opens with the strongest proof, and says what else was going on", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data and AI tools I turn scattered numbers and notes into something you can use\./);
-    // The hiring came the next spring, so it stays after the revenue. The boom and the August start stay beside the number.
-    expect(t).toMatch(/Before One analyst: me\. After One weekly report for four mattress review sites and about 20 partners\. Affiliate revenue: 5\.3 times the year before\. Memorial Day to Cyber Week 2020\. Online shopping surged\. I joined in August\. Then I hired five people\. It kept running after I moved on\./);
-    expect(hero).toContain('<a href="stories/four-sites/index.html"><span>Affiliate revenue:');
+    // Jesse picked these words: the system first, then the revenue, with the boom in the same sentence.
+    expect(t).toMatch(/Four mattress review sites Before: no shared numbers\. After: one weekly report\. Affiliate revenue that season was 5\.3 times the year before, as online shopping surged\. $/);
+    const story = plain(pages.get("stories/four-sites/index.html")!);
+    for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day through Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
+    expect(hero).toContain('<a href="stories/four-sites/index.html"><span>After: one weekly report.');
   });
   it("shows the 21 days to 3 under How I work, as where it started", () => {
     expect(home.match(/id="report"/g)).toHaveLength(1);
@@ -205,10 +207,11 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["about 20 partners.", "Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
+    for (const s of ["Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
     for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself.");
     expect(all).toContain("It took me three months to piece it together.");
+    expect(plain(pages.get("stories/four-sites/index.html")!)).toContain("four mattress review sites and about 20 partners.");
   });
   it("stays short: one idea a section, and the longer stories one press away", () => {
     // The three app results are written out where pictures used to be, so like the pictures they aren't counted.

@@ -170,3 +170,11 @@
 - Their short versions and the Atlas picture follow the same rule, and a test holds the words. The study's answer for one file, and one live-app check, also follow the apps released on December 25.
 - Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
 - Cost: the stories are less vivid, and the Atlas one is short.
+
+## The proof on the first screen is a system, then its number
+
+- The first screen's before and after had about 45 words, and Jesse found it hard to read. It now says what changed (no shared numbers, then one weekly report), with the revenue in one sentence under it, about 27 words. Jesse picked these words.
+- It has the same shape as the 21 days to 3 card, so it shows what "I create systems" means.
+- Rejected: keeping every word and changing only the layout, which was still too much text. Also rejected: "5.3 times" as one big number, because it never said what Jesse made.
+- The online shopping surge is in the same sentence as the number. The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
+- Cost: the number is no longer the biggest thing, and the first screen doesn't say that Jesse built a team or joined partway through. The mattress row under "Systems I scaled" still mentions the five hires.
