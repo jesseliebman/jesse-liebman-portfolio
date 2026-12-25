@@ -171,9 +171,10 @@
 - Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
 - Cost: the stories are less vivid, and the Atlas one is short.
 
-## The proof on the first screen has one big number
+## The proof on the first screen is one number
 
-- The green box held four white paragraphs of nearly the same size, and Jesse found it very hard to read. It now holds one sentence and "5.3 times", the largest thing in it. The dates, the online shopping surge, the August start and the hiring moved right under the box, dark on white.
-- The words and their order are the same, so what else was going on still comes straight after the number.
-- Rejected: cutting the words, because they keep the number honest. Also rejected: making the whole line about revenue bigger, because it wrapped in the middle.
-- Cost: on a phone the lines under the box are 16px, a size smaller, to stay under the 5,000px height limit.
+- The first screen's before and after had about 45 words, and Jesse found it hard to read and much less simple than the card it replaced. It is now "5.3 times", what it counts, and one note, about 25 words.
+- The dates, the online shopping surge and the August start stay right under the number, because they keep it honest.
+- Cut from the first screen: "One analyst: me", the weekly report, the hiring, and that it kept running. The story page tells all four, and a test holds that.
+- Rejected: keeping every word and only changing the layout. It was tried first and was still too much text.
+- Cost: the first screen no longer says that Jesse built a team. The mattress row under "Systems I scaled" still mentions the five hires.
