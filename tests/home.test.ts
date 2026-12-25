@@ -171,11 +171,11 @@ describe("homepage and work stories", () => {
   it("opens with the strongest proof, and says what else was going on", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data and AI tools I turn scattered numbers and notes into something you can use\./);
-    // One number, then what else was going on. The report and the hiring are told on the story page, so the card stays short.
-    expect(t).toMatch(/Four mattress review sites Affiliate revenue: 5\.3 times the year before\. Memorial Day to Cyber Week 2020\. Online shopping surged\. I joined in August\. $/);
+    // Jesse picked these words: the system first, then the revenue, with the boom in the same sentence.
+    expect(t).toMatch(/Four mattress review sites Before: no shared numbers\. After: one weekly report\. Affiliate revenue that season was 5\.3 times the year before, as online shopping surged\. $/);
     const story = plain(pages.get("stories/four-sites/index.html")!);
-    for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I hired five people", "it didn't break"]) expect(story).toContain(said);
-    expect(hero).toContain('<a href="stories/four-sites/index.html"><span>Affiliate revenue:');
+    for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day through Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
+    expect(hero).toContain('<a href="stories/four-sites/index.html"><span>After: one weekly report.');
   });
   it("shows the 21 days to 3 under How I work, as where it started", () => {
     expect(home.match(/id="report"/g)).toHaveLength(1);

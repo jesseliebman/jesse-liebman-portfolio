@@ -34,7 +34,7 @@ Two typefaces, bundled under the SIL Open Font License. Nothing loads from anoth
 - Bright yellow is for one button or a small mark, never a whole section.
 - In the apps, a good choice and a weak one never look or read alike: a check on green, a cross on red, a dash on pale yellow, always with a word.
 - Say less. Every homepage line, apart from the footer, fits on one line on a laptop. On a 390px phone, headings, labels and buttons do too, and the sentence under a heading gets two lines, so it can make sense by itself. The budget tool and ad rows are told in sentences: two lines on a laptop, four on a phone. The Family Quest story is three short headings, each with one line under it. The line on who chose what is told in sentences too. A test holds this.
-- Long text is dark on light. White text is for short labels. On the homepage's first screen, the green box holds one big number and what it counts. One short note sits under it, dark on white.
+- Long text is dark on light. White text is for short labels.
 - Up to nine sizes on a page.
 - Lines of text stop at about 60 characters.
 - Sentence case. No all-caps labels.
