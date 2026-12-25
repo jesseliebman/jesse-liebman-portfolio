@@ -104,3 +104,10 @@
 - They show only what the site already said: about 20 partners on one report, budgets by feel and then every Monday, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
 - The ProductFoundry and Capability Atlas studies no longer count the new design's tests, for the reason QueryForge's doesn't: the numbers were already out of date. The first versions are finished, so theirs stay.
 - The Atlas study says a new document waits for a person to approve it. The app has done that since December 24, and the page never said so.
+
+## Capability Atlas is about a team people couldn't see
+
+- The app's front page was rebuilt, so the card, the study, its picture and its share picture were too. The mattress story is gone from all of them, and a ferry company that replaced it for a day never got here. The study talks only about the version its button opens, so the first version's link and test counts are gone too.
+- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The disagreement on the page is the app's made-up one.
+- It claims no time saved and no faster onboarding, because neither has been seen. A test holds that line.
+- "One person's head, written down" no longer says Atlas came from the same problem. It came from a different one.
