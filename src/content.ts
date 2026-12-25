@@ -220,7 +220,7 @@ export const site: Site = {
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "The one I use at work watches my downloads folder. A web page can't do that, so in the demo you hand it the file.",
-          "I'm the only one who runs the real one so far. It's built so anybody could.",
+          "I'm the only one who runs the real one so far. A colleague would need access before they could try it.",
         ],
       },
       next: "Have somebody else run it, start to finish, without me.",

@@ -153,3 +153,12 @@
 - On a phone the page went from 5,739px to under 5,000 at 345px. Each drawing sits beside the place it came from, at three quarters of its size, and the Family Quest picture is smaller. A test holds the height.
 - On a phone the menu stays in one row while you scroll. Rejected: keeping the whole header, which takes 103px of a 740px screen. Case studies and stories keep their old header.
 - The contact is still LinkedIn only, by choice, so the test that bans an email link stays.
+
+## Older lines now match what Jesse confirmed
+
+- Family Quest says the kids picked the songs, characters and backgrounds. It used to say Jesse chose the look, down to the colors.
+- The ad story says Jesse wrote the new ads and got them all live, and left before seeing results. It used to say the team was using the findings.
+- The three AI assistants were used only by Jesse, who handed them to a boss. The lines about anybody, or the next person, using them are gone.
+- The budget tool was used for Monday meetings, not "opened every Monday", because Jesse wasn't in those meetings.
+- QueryForge says a colleague would need access first, instead of "It's built so anybody could."
+- Cost: some of these claim less than before. Each one can now be defended in an interview.

@@ -103,7 +103,7 @@ describe("homepage and work stories", () => {
     // Jesse confirmed the figure is for people who finished both the trial and the setup. How many did is an estimate, and says so.
     expect(all).not.toMatch(/finished the (free|software) trial(?! and the setup)/);
     expect(all).toContain("By my estimate, only about one in five people finished the free trial and the setup.");
-    expect(plain(section("stories"))).toContain("so the next person could ask an AI assistant.");
+    expect(plain(section("stories"))).toContain("I wrote the job down and turned it into three AI assistants.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
   it("tells the advice not to use AI right after the line it shows, outside the numbered rules", () => {
@@ -130,7 +130,7 @@ describe("homepage and work stories", () => {
   });
   it("says what the ad budget tool changed, without claiming its product decisions", () => {
     const row = plain(/<li><p class="where">A large company.*?<\/li>/s.exec(section("stories"))![0]);
-    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used every Monday, then checked every quarter.");
+    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used for Monday meetings, then checked every quarter.");
     // "Much bigger" only made sense next to the row above it.
     expect(all).not.toMatch(/much bigger company/i);
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
@@ -143,8 +143,14 @@ describe("homepage and work stories", () => {
     expect(body.length).toBeGreaterThan(10);
     expect(body.flatMap((t) => [...t.matchAll(/[a-z,;:] ([A-Z][\w']*)/g)].map((m) => m[1]!)).filter((w) => !["I", "Monday"].includes(w))).toEqual([]);
   });
+  it("claims only the use and results Jesse confirmed", () => {
+    expect(plain(pages.get("stories/best-ad/index.html")!)).toContain("until every one was live. I left before I could see the results.");
+    expect(plain(pages.get("stories/no-onboarding/index.html")!)).toContain("I was the only one who used them. When I moved on, I handed them to my boss.");
+    expect(plain(pages.get("stories/budget-tool/index.html")!)).toContain("something the marketing team used for its Monday meetings.");
+    expect(all).not.toMatch(/anybody could|opened every Monday|down to the colors/i);
+  });
   it("says how Family Quest is used at home, right under what it does", () => {
-    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does. My kids picked the songs, characters and backgrounds. AI built the code.");
   });
   it("says the numbers are made up before the first one shows, and says what the clothing email's five were", () => {
     const work = section("work");
