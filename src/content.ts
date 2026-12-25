@@ -137,7 +137,7 @@ export const site: Site = {
       name: "Capability Atlas",
       tagline: "Show people what a team can do, where it stops and who to ask.",
       summary:
-        "New leaders ask what a team does, and all it has is a page of links. Settle a disagreement, publish one clear page, and end with a menu.",
+        "New leaders ask what a team does, and all it has is a page of links. Sort a pile of files by what people ask, and end with a menu.",
       status: "mvp-built",
       accent: "#a82e18",
       demoUrl: "https://jesseliebman.github.io/capability-atlas/",
@@ -183,7 +183,7 @@ export const site: Site = {
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
-        intro: "Pick the first one, then the last.",
+        intro: "The first one is open. Now press the last.",
         choices: [
           { label: "Which ad did they come from?", answer: "You can match that.", note: "The website and the ad tracking both know the visitor. That's a real match." },
           { label: "Do clicks and sales agree?", answer: "Only in total.", tens: [{ label: "Clicks that went to Cometcart", n: 5 }, { label: "Pre-orders that came from Cometcart", n: 3 }], note: "They don't. Cometcart gets the most clicks, and another store gets the most pre-orders. You can line them up by store. You can't line them up by person." },
@@ -237,12 +237,12 @@ export const site: Site = {
       earlier: { text: "The earlier version, about why people quit setup, is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/second-version/" },
       demoLabel: "Open ProductFoundry",
       short: {
-        problem: "One big sheet had everything about our ads except what they said. That was in screenshots.",
+        problem: "One big sheet listed our ads. How they did was in a dashboard. What they said was in screenshots.",
         did: "I built an agent that turned the screenshots into text, checked every ad and answered questions about how they did.",
         soWhat: "You find out what's broken, and you test new words for a reason.",
       },
       story: [
-        "At a global enterprise company, we had a spreadsheet with a row for every ad. It had all the details, and links out to two separate systems where the content lived. What the ad said was a screenshot.",
+        "At a global enterprise company, we had a spreadsheet with a row for every ad. It had all the details, and links out to two separate systems where the content lived. How each ad did was in a dashboard. What it said was a screenshot.",
         "So you couldn't use the numbers to fix the words. You couldn't compare the words to anything.",
         "> The one thing we needed to change was stuck in an image.",
         "## The first pass",
@@ -256,8 +256,8 @@ export const site: Site = {
         title: "Which ads do better?",
         intro: "Pick one. One of them falls apart.",
         choices: [
-          { label: "Ads with a deadline", answer: "It falls apart.", seen: "37 clicks for every 1,000 views. All the others got 17.", note: "One holiday ad did that alone. Take it out and it's 14 against 17." },
           { label: "Ads that say \"you\"", answer: "It holds up.", seen: "Two ads ran with both headlines.", note: "The one that says \"you\" won each time. It's the fairest comparison in the demo." },
+          { label: "Ads with a deadline", answer: "It falls apart.", seen: "37 clicks for every 1,000 views. All the others got 17.", note: "One holiday ad did that alone. Take it out and it's 14 against 17." },
           { label: "Ads with a rating", answer: "It isn't proven.", seen: "They got twice the signups for every click.", note: "Better products get better ratings. It may be the product, not the words. So you test it." },
         ],
       },
@@ -282,15 +282,11 @@ export const site: Site = {
         plain: "Every number on the page is worked out from the 14 ads, and you can look through all of them.",
         facts: [
           "This version has its own rules, and has its own tests in a real browser.",
-          "35 acceptance criteria were written before the first version was built.",
-          "68 automated tests cover the first version, including all nine ways a problem and a solution can be paired.",
-          "9 end-to-end tests go through the first version in a real browser, including the whole trip by keyboard.",
         ],
         gaps: [
-          "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only. Not in Safari itself, and not on a real phone.",
+          "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "It has three questions to ask. The simulated AI can't answer something new.",
-          "It doesn't work out whether a difference could be luck. A real test would have to.",
         ],
       },
       next: "Put a real AI model behind it, so you can bring your own screenshots.",
@@ -321,11 +317,11 @@ export const site: Site = {
         intro: "A leader wants to know. Which file would you open?",
         choices: [
           { label: "report_FINAL_v2.xlsx", answer: "Not this one.", seen: "Sales by store.", note: "There's nothing about the coupon." },
-          { label: "notes from March", answer: "Found it. Yes, it did.", seen: "Stores with the coupon sold more than stores without it.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test." },
-          { label: "dashboard link (old?)", answer: "Close, but no.", seen: "Sales went up in March.", note: "It doesn't say why." },
+          { label: "notes from March", answer: "Found it. Yes, it did.", seen: "Stores picked at random got the coupon, and outsold the rest.", note: "Nobody would guess that from the name. On the menu, it's called Coupon test." },
+          { label: "dashboard link (old?)", answer: "Not this one.", seen: "Sales went up in March.", note: "It doesn't say why." },
         ],
       },
-      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked, and a note says it took one press, after opening three files in the pile.", caption: "The same six files, sorted by what people ask. The files are made up." },
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked. Before, it took opening three files. Now, it takes one press.", caption: "The same six files, sorted by what people ask. The files are made up." },
       calls: [
         { call: "Start with the question.", why: "People know their question, not your file names.", passed: "A list of our tools", cost: "Some fit two" },
         { call: "Say how ready each thing is.", why: "An idea shouldn't look ready to use.", passed: "Showing only what's done", cost: "It looks less finished" },

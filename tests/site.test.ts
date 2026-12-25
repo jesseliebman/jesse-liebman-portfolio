@@ -161,6 +161,15 @@ describe("content honesty and safety", () => {
     expect(total!.note).toMatch(/by store.*can't line them up by person/);
     expect(none!.answer).toBe("This data can't tell you.");
   });
+  it("the ProductFoundry study and the ad story agree on where the numbers were: in a dashboard", () => {
+    const cs = site.caseStudies.find((c) => c.slug === "productfoundry-ai")!;
+    expect(cs.short.problem).toContain("How they did was in a dashboard.");
+    expect(cs.story[0]).toContain("How each ad did was in a dashboard.");
+    expect(pages.get("stories/best-ad/index.html")).toContain("How each one performed was in a dashboard.");
+  });
+  it("the ProductFoundry study doesn't list luck as a gap, because the app works it out now", () => {
+    expect(JSON.stringify(site.caseStudies.find((c) => c.slug === "productfoundry-ai")!.proof.gaps)).not.toMatch(/luck/i);
+  });
   it("the QueryForge story leaves out who it was for", () => {
     expect(site.caseStudies[0]!.story[0]).toMatch(/^At work, /);
     expect(JSON.stringify(site.caseStudies[0])).toContain("I didn't write any of the queries or the scripts.");
@@ -204,11 +213,9 @@ describe("content honesty and safety", () => {
     expect(qf).toContain("Every rule it has to follow is written down, numbered and testable.");
     expect(qf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)/);
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
-    expect(pf).toContain("35 acceptance criteria");
-    expect(pf).toContain("68 automated tests");
-    // The first versions are finished, so their counts hold. The new designs still change, so they give none.
+    // The version it links to is the second one, so counts from the first would be read as that one's.
     expect(pf).toContain("has its own tests in a real browser");
-    expect(pf.replace("68 automated", "").replace("9 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
+    expect(pf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     // Atlas only talks about the version its button opens.
     expect(ca).toContain("The count at the end has to match what you pressed.");
@@ -226,8 +233,8 @@ describe("content honesty and safety", () => {
     expect(all.match(/movie/gi)).toHaveLength(1);
     expect(all).toContain("one to send the partner, with the ad spend left out");
   });
-  it("case studies say they have end-to-end tests, and where they have not been tested", () => {
-    const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "9 end-to-end tests"], ["capability-atlas", "End-to-end tests go through this version"]];
+  it("case studies say they are tested in a browser, and where they have not been tested", () => {
+    const claims: [string, string][] = [["queryforge", "End-to-end tests use it the way a person would"], ["productfoundry-ai", "has its own tests in a real browser"], ["capability-atlas", "End-to-end tests go through this version"]];
     for (const [slug, claim] of claims) {
       const t = text(pages.get(`case-studies/${slug}/index.html`)!);
       expect(t, slug).toContain(claim);
@@ -237,7 +244,7 @@ describe("content honesty and safety", () => {
   it("case studies name only the browsers each app's verification log records", () => {
     const t = (slug: string) => text(pages.get(`case-studies/${slug}/index.html`)!);
     expect(t("queryforge")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on.");
-    expect(t("productfoundry-ai")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. The first version is tested in Chrome only.");
+    expect(t("productfoundry-ai")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself");
     expect(t("capability-atlas")).toContain("This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself");
   });
   it("every built project has a case study and a live demo; planned ones have neither", () => {
