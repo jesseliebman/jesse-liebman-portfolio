@@ -312,7 +312,7 @@ export const site: Site = {
       ],
       tryIt: {
         title: "What does the sales report cover?",
-        intro: "The page and the person who makes the report disagree. Which do you publish?",
+        intro: "The page and the report's maker disagree. Which do you publish?",
         choices: [
           { label: "The old page: all sales", answer: "A leader just used the wrong number.", seen: "The team's old page. Nobody's name is on it.", note: "They set next month's budget from it. Online sales were never in it." },
           { label: "The person who makes it: not online sales", answer: "Now people can trust it.", seen: "The person who does the work.", note: "If you need online sales, you know to look elsewhere." },
