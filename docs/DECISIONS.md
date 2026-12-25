@@ -97,3 +97,10 @@
 - The study says it is tested in Chrome, Firefox and WebKit, because the app's own cross-browser run passed for this version. Safari itself and real phones are still listed as gaps.
 - This has to go live the same day as the new QueryForge. Merge QueryForge first, then this. Before then, `LIVE_APPS=1 QUERYFORGE_URL=<a local copy>` checks the two together.
 - A long story gets small headings ("## " in the content), and its first paragraph is larger. Inside closed sections the text is a size smaller, and lists have rules between items. About 3,600 characters used to share one size and weight.
+
+## Each system is drawn before and after
+
+- "Systems I scaled" was five rows of text, so the change each one made had to be read. Each row now has a small drawing: gray is before, color is after. The sentence beside it still says it in words, and the drawing has a description for a screen reader. No words were added to the page, and its word limit is the same.
+- They show only what the site already said: about 20 partners on one report, budgets by feel and then every Monday, 15 to 30 minutes and then about 2 on one scale, one person's notes and then three assistants, 5 products and then the 2 or 3 that sold out. Tests hold the counts and the scale.
+- The ProductFoundry and Capability Atlas studies no longer count the new design's tests, for the reason QueryForge's doesn't: the numbers were already out of date. The first versions are finished, so theirs stay.
+- The Atlas study says a new document waits for a person to approve it. The app has done that since December 24, and the page never said so.

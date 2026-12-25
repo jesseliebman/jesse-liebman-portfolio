@@ -206,11 +206,15 @@ describe("content honesty and safety", () => {
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
     expect(pf).toContain("35 acceptance criteria");
     expect(pf).toContain("68 automated tests");
-    expect(pf).toContain("60 automated and 50 end-to-end tests of its own");
+    // The first versions are finished, so their counts hold. The new designs still change, so they give none.
+    expect(pf).toContain("has its own tests in a real browser");
+    expect(pf.replace("68 automated", "").replace("9 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     expect(ca).toContain("32 acceptance criteria");
     expect(ca).toContain("94 automated tests");
-    expect(ca).toContain("164 automated and 42 end-to-end tests of its own");
+    expect(ca).toContain("a new document going from unread to part of the answer");
+    expect(ca.replace("94 automated", "").replace("23 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
+    expect(ca).toContain("You approve each fact, change it or turn it down, and the answer changes with you.");
   });
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {
     const all = JSON.stringify([site.projects[0], site.caseStudies[0]]);
