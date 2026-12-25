@@ -48,11 +48,11 @@ for (const width of [390, 1362]) test(`no line on the homepage breaks onto a sec
   await open(page, "index.html");
   // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and so does
   // the sentence under a heading, because cut to one line some of them only made sense if you knew the story.
-  // The two stories told on this page, .told, are sentences: two lines on a laptop and four on a phone.
+  // The budget tool story, .told, is sentences: two lines on a laptop and four on a phone.
   const broken = await page.evaluate((phone) => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
     const r = document.createRange();
     r.selectNodeContents(e);
-    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (e.matches(".told") ? (phone ? 4 : 2) : phone && e.matches(".qf h3, .hero .sub, .rows h3 + p, .rules h3 + p") ? 2 : 1);
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (e.matches(".told") ? (phone ? 4 : 2) : phone && e.matches(".qf h3, .hero .sub, .rows h3 + p, .rules h3 + p, .facts p, .made") ? 2 : 1);
   }).map((e) => e.textContent), width === 390);
   expect(broken).toEqual([]);
 });

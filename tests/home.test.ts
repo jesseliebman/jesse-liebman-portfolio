@@ -124,7 +124,7 @@ describe("homepage and work stories", () => {
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
   });
   it("says how Family Quest is used at home, right under what it does", () => {
-    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play, and the mornings fall apart. That's how I know it works. It does bedtime and cleanup too. Jobs earn stars, and stars buy prizes. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
+    expect(plain(section("family-quest"))).toContain("Family Quest runs our mornings. Each thing to do has its own song. My kids hear it and start, so I don't have to ask. On school breaks the songs don't play. The mornings fall apart. That's how I know it works. Jobs earn stars, and stars buy prizes. It does bedtime and cleanup too. It works on Android and iPhone. I chose what it does and how it looks, down to the colors. AI built the code.");
   });
   it("says when the contact button opens LinkedIn", () => {
     for (const m of home.matchAll(/<a [^>]*href="https:\/\/www\.linkedin\.com[^>]*>([^<]+)</g)) expect(m[1]).toContain("LinkedIn");
