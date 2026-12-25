@@ -79,7 +79,7 @@
 
 ## Stories on the homepage, and stories with a page
 
-- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
+- "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. How affiliate revenue is written changed later: see "The strongest proof comes first". It isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
 - The budget tool had a row and no page at first. It was the only system without a story, so now it has one. My part was keeping the team on one job. The row and the page say nothing about product decisions, the page says who did the math, and it leaves out the budget size and the savings, because neither is confirmed.
 - Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455, then 458 when the budget tool got its link.
@@ -133,6 +133,7 @@
 
 ## More than nine in ten is about the trial
 
+- Replaced by "The strongest proof comes first": it is about the trial and the setup.
 - The site said the figure was for people who finished the free trial and the setup. Jesse confirmed it is for people who finished the free trial. The homepage, the page on where I learned this and the ProductFoundry study now all say that, and a test holds it.
 - The ad story gives its estimate for one ad and no total for all of them.
 
@@ -140,3 +141,15 @@
 
 - "What four jobs taught me" didn't say which jobs. "How I work" now opens with the kinds of work, so a visitor knows why the stories cover email, reporting, ads and apps. It is a sentence, not a label, so it may take two lines on a phone.
 - The QueryForge study tells its most useful mistake: an early version left out the part of the question it couldn't answer and called the result trusted. It's in that repo's decisions, ADR-021 and ADR-022. It replaces a line about changing the made-up company.
+
+## The strongest proof comes first
+
+- The first screen led with a report from 2008. It now leads with the mattress review sites as a before and after. The 21 days to 3 card, with its button, moved to How I work as where it started.
+- Affiliate revenue is now written as 5.3 times the year before, which replaces the percentage used until now. Jesse went back over the number, the earlier figure was a mistake, and a multiple is harder to misread. The dates, the online shopping surge and the August start sit right under it. The page says what happened, not that the report caused it, and the hiring comes after the revenue because it did.
+- "I hired five people" was chosen over "a team of six", which is only right if you count Jesse.
+- More than nine in ten is for people who finished the trial and the setup. Jesse corrected this, so the homepage, the page on where I learned it and the ProductFoundry study all changed. That about one in five finished is an estimate, and says so.
+- ProductFoundry is the first app and shows the flip: one ad changes which kind of ad wins. QueryForge shows both stores, because one store alone didn't show that they disagree. Both are small tables. Rejected: rows of dots, which would have been four rows deep on a phone.
+- The word limit stayed at 458, so the new lines were paid for. Out went the line under each app's question, the line listing kinds of work, "Global enterprise company" (now "Global company"), "1 to 10" on the homepage, and every separate "Read the story". A story now opens from its headline. Cost: an app card says less about what the app does before you open it.
+- On a phone the page went from 5,739px to under 5,000 at 345px. Each drawing sits beside the place it came from, at three quarters of its size, and the Family Quest picture is smaller. A test holds the height.
+- On a phone the menu stays in one row while you scroll. Rejected: keeping the whole header, which takes 103px of a 740px screen. Case studies and stories keep their old header.
+- The contact is still LinkedIn only, by choice, so the test that bans an email link stays.

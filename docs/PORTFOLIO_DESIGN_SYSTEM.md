@@ -83,6 +83,8 @@ Every surface has the same ink header, in the same order:
 - A line near the top says the company is made up.
 - Every app links to its case study, and every case study links to its app. Nobody reaches a dead end.
 - A button has a box and a link has an underline. The menu is made of buttons.
+- On a phone, the homepage menu stays at the top in one 54px row while the name scrolls away. A link lands below it, so it never covers a heading.
+- On the homepage, a story opens from its own underlined headline. There is no separate "Read the story".
 - A picture on a card has to be readable at the size it shows. If it isn't, write the result out.
 - A button says where it goes. If it opens an older version, it says that.
 
@@ -90,7 +92,7 @@ Every surface has the same ink header, in the same order:
 
 **Less comes first.** Before adding something, take something out.
 
-- The homepage is at most five sections and 455 words, not counting the three app results. A test holds this. Longer stories get their own page.
+- The homepage is at most five sections and 458 words, and 5,000px tall at 345px, not counting the three app results. A test holds this. Longer stories get their own page.
 - An app gets from the first screen to the end in four steps or fewer, with no tour. If it needs a tour, it needs fewer things on it.
 - A screen has one idea. Whatever backs it up is folded away under a name that says what it is.
 - One way to save, one way back.

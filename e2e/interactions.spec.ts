@@ -49,10 +49,11 @@ for (const width of [390, 1362]) test(`no line on the homepage breaks onto a sec
   // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and so does
   // the sentence under a heading, because cut to one line some of them only made sense if you knew the story.
   // The budget tool story, .told, is sentences: two lines on a laptop and four on a phone.
-  const broken = await page.evaluate((phone) => [...document.querySelectorAll("main h1 span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a, main button, main figcaption")].filter((e) => {
-    const r = document.createRange();
-    r.selectNodeContents(e);
-    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > (e.matches(".told") ? (phone ? 4 : 2) : phone && e.matches(".qf h3, .hero .sub, .rows h3 + p, .rules h3 + p, .facts p, .made") ? 2 : 1);
+  const broken = await page.evaluate((phone) => [...document.querySelectorAll("main h1 span, main .big span, main h2, main h3, main p:not(.acts, .bar, .ai, :has(a)), main .ai span, main li:not(:has(*)), main dt, main dd, main a:not(.big a), main button, main figcaption")].filter((e) => {
+    // Only the words are measured, because a link's box is taller than its line. The headline number is two spans, one line each.
+    const tops = new Set<number>(), words = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (words.nextNode()) { const r = document.createRange(); r.selectNodeContents(words.currentNode); for (const x of r.getClientRects()) tops.add(Math.round(x.top)); }
+    return tops.size > (e.matches(".told, .told a") ? (phone ? 4 : 2) : phone && e.matches(".qf h3, .hero .sub, .rows h3 + p, .rules h3 + p, .facts p, .made") ? 2 : 1);
   }).map((e) => e.textContent), width === 390);
   expect(broken).toEqual([]);
 });
@@ -91,6 +92,35 @@ for (const path of ["index.html", ...caseStudies]) for (const width of [320, 345
       expect(await link.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
     }
   });
+
+for (const width of [320, 345, 390, 430]) test(`the homepage menu stays in reach in one slim row, and never covers a heading, at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 740 });
+  await open(page, "index.html");
+  const links = page.locator("header nav a"), header = page.locator("header");
+  for (const link of await links.all()) {
+    await link.click();
+    const heading = page.locator((await link.getAttribute("href"))!).locator("h2");
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    const bar = (await header.boundingBox())!, bottom = bar.y + bar.height;
+    expect(bottom).toBeGreaterThan(43);
+    expect(bottom).toBeLessThanOrEqual(56);
+    expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
+    for (const l of await links.all()) await expect(l).toBeInViewport({ ratio: 1 });
+  }
+  // Tabbing backwards scrolls up, and what has focus isn't left under the menu.
+  await page.locator("footer a").focus();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Shift+Tab");
+    const { top, under } = await page.evaluate(() => ({ top: document.activeElement!.getBoundingClientRect().top, under: document.querySelector("header")!.getBoundingClientRect().bottom }));
+    expect(top).toBeGreaterThanOrEqual(under - 1);
+  }
+});
+
+test("the homepage is 5,000px or less on a 345px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 345, height: 740 });
+  await open(page, "index.html");
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(5000);
+});
 
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
 

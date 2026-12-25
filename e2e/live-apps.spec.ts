@@ -13,13 +13,15 @@ test("the QueryForge card asks the app's own question and shows its own numbers"
   await open(page, "index.html");
   const card = page.locator(".apps .qf");
   const question = await card.locator("h3").innerText();
-  const store = (await card.locator(".says").innerText()).replace("'s share", "");
-  const [clicks, orders] = await card.locator(".bar b").allInnerTexts();
+  const stores = await card.locator("tbody tr").evaluateAll((all) => all.map((tr) => [...tr.children].map((c) => c.textContent!)));
+  expect(stores).toHaveLength(2);
   await page.goto(APP);
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
   await page.goto(`${APP}#step=report`);
-  await expect(page.getByRole("button", { name: `${store}'s share of store clicks: ${clicks}` })).toBeVisible();
-  await expect(page.getByRole("button", { name: `${store}'s share of pre-orders: ${orders}` })).toBeVisible();
+  for (const [store, clicks, orders] of stores) {
+    await expect(page.getByRole("button", { name: `${store}'s share of store clicks: ${clicks}` })).toBeVisible();
+    await expect(page.getByRole("button", { name: `${store}'s share of pre-orders: ${orders}` })).toBeVisible();
+  }
 });
 
 test("the QueryForge case study says what the app says", async ({ page }) => {
@@ -82,7 +84,7 @@ test("QueryForge links to the other apps by their homepage questions, and back h
 test("ProductFoundry says what its card and case study say, and links to the others and back here", async ({ page }) => {
   live();
   const questions = await cards(page), card = page.locator(".apps .pf");
-  const [sheet, pass] = await card.locator("dd").allInnerTexts();
+  const [every, minusOne] = await card.locator("tbody tr").evaluateAll((all) => all.map((tr) => [...tr.querySelectorAll("td")].map((c) => c.textContent!)));
   await open(page, "case-studies/productfoundry-ai/index.html");
   const choices = await page.locator('details[name="try"]').evaluateAll((all) => all.map((d) => d.textContent!));
   const press = (name: string | RegExp) => page.getByRole("button", { name }).first().click();
@@ -93,16 +95,17 @@ test("ProductFoundry says what its card and case study say, and links to the oth
   await press("Read the first one");
   await press("Turn it into text");
   await press("Check all 14 ads");
-  await expect(main).toContainText(`The sheet said all ${/\d+/.exec(sheet!)![0]} were live.`);
-  await expect(main).toContainText(`${/\d+/.exec(pass!)![0]} had a problem`);
+  await expect(main).toContainText("The sheet said all 14 were live.");
   await press("Connect the numbers");
   // The deadline trend, with the holiday ad and without it.
   const shown = async () => [...(await main.innerText()).matchAll(/(?:Ads with a deadline|All the others)\s+(\d+)/g)].map((m) => m[1]);
   const [deadline] = choices.filter((c) => c.includes("Ads with a deadline"));
   await press("Do ads with a deadline do better?");
-  expect(await shown()).toEqual(/(\d+) clicks for every 1,000 views\. All the others got (\d+)/.exec(deadline!)!.slice(1));
+  expect(await shown()).toEqual(every);
+  expect(every).toEqual(/(\d+) clicks for every 1,000 views\. All the others got (\d+)/.exec(deadline!)!.slice(1));
   await press("Take out Holiday pies");
-  expect(await shown()).toEqual(/it's (\d+) against (\d+)/.exec(deadline!)!.slice(1));
+  expect(await shown()).toEqual(minusOne);
+  expect(minusOne).toEqual(/it's (\d+) against (\d+)/.exec(deadline!)!.slice(1));
   await press("Pick a trend");
   await press("Test this first");
   await expect(main).toContainText("Two ads ran both ways, and saying “you” won each time");
