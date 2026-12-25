@@ -48,7 +48,7 @@ test("the second launch does what the QueryForge case study says it does", async
   // Two versions of the same numbers, and the partner's has no ad spend in it. Its dollars are the partner's own costs.
   const versions = page.getByRole("navigation", { name: "Versions" }).getByRole("link");
   await expect(versions).toHaveCount(2);
-  await expect(page.locator(".sheet")).toContainText(/\d+ out of 100 people who started the free level went on to a store/);
+  await expect(page.locator(".sheet")).toContainText(/people going on to a store .*\d+ per 100 who started/);
   expect(await page.locator(".sheet").textContent()).not.toMatch(/ad spend|we paid/i);
   await versions.nth(1).click();
   await expect(page.locator(".sheet")).toContainText(/ad spend/i);
