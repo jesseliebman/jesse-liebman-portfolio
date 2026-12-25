@@ -167,7 +167,7 @@ describe("content honesty and safety", () => {
   });
   it("every piece of case-study copy is on its page", () => {
     const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
-    for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`)!.replace(/<\/?code>/g, ""), s).toContain(esc(s.replace(/^> |`/g, "")));
+    for (const cs of site.caseStudies) for (const s of strings(cs)) expect(pages.get(`case-studies/${cs.slug}/index.html`)!.replace(/<\/?code>/g, ""), s).toContain(esc(s.replace(/^(> |## )|`/g, "")));
   });
   it("uses one name for ProductFoundry on every page", () => {
     for (const [path, html] of entries) expect(html, path).not.toContain("ProductFoundry AI");

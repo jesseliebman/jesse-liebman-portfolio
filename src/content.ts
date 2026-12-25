@@ -171,9 +171,12 @@ export const site: Site = {
       story: [
         "At work, we added tracking to a launch website so we could see the button clicks. We wanted to know which stores people were heading to. But the stores did the selling, not us. We could see somebody leave for a store, and we could see the pre-orders come back. We couldn't connect them one to one.",
         "> That piece is a black box for any company that sells through somebody else's store.",
-        "So I built a way to work with what we did have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
-        "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. Here, every query gets checked before anybody runs it.",
-        "Then I did it again for a second launch. Different sources, different numbers, different report. Same process.",
+        "## What I built",
+        "A way to work with what we did have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
+        "## Why every query gets checked",
+        "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
+        "## Then I did it again",
+        "A second launch. Different sources, different numbers, different report. Same process.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
