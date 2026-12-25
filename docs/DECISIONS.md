@@ -180,3 +180,8 @@
 - Rejected: four versions made of words (every fact in a box, one big number, a before and after, a short story), because each one had to be worked out. Also rejected: putting the 21 days back on top, which buries the best story.
 - The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
 - Cost: the first screen doesn't say what the system was until you press the button.
+
+## The title reads as one line
+
+- "Sr. Technical Product Manager | Data & AI Tools" is one line on a laptop. Jesse picked the words, including the capital T, which is the one exception to sentence case.
+- It's 47 characters, too long for a phone at a readable size, so there it breaks where the bar is and the bar goes away. Rejected: shrinking it to fit, which would have gone below 15px.
