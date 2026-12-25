@@ -77,12 +77,12 @@
 - The QueryForge study no longer gives test or criteria counts. They were kept by hand and went out of date every time the app changed.
 - On a phone the menu is one row of four, two short lines each. It took 169px and now takes less than 110, with every link still showing.
 
-## Two stories told on the homepage, and one on its own page
+## Stories on the homepage, and stories with a page
 
 - "Four sites, one set of numbers" has a page, because it is the best evidence of building a team and had nothing to open. Affiliate revenue is written as up 530% on the year before, never as a multiple, and isn't credited to the team, which was hired the next spring.
 - Its picture is a drawing with no values in it, and says so.
-- The budget tool gets a better row and no page. My part was keeping the team on one job, and the row says nothing about product decisions.
-- Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455.
+- The budget tool had a row and no page at first. It was the only system without a story, so now it has one. My part was keeping the team on one job. The row and the page say nothing about product decisions, the page says who did the math, and it leaves out the budget size and the savings, because neither is confirmed.
+- Family Quest says how it is used at home, what I chose and that AI built the code. These two are sentences, not labels, so they may take two lines on a laptop and four on a phone, and the word limit went from 375 to 455, then 458 when the budget tool got its link.
 
 ## The second launch is a partner pilot
 
@@ -108,7 +108,8 @@
 ## Capability Atlas is about a team people couldn't see
 
 - The app's front page was rebuilt, so the card, the study, its picture and its share picture were too. The mattress story is gone from all of them, and a ferry company that replaced it for a day never got here. The study talks only about the version its button opens, so the first version's link and test counts are gone too.
-- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The disagreement on the page is the app's made-up one.
+- The story is told as it happened, from Jesse's own dated notes. It names Confluence, and leaves out the employer, the real page counts and the real disagreements. The files on the page are the app's made-up ones.
+- The app was rebuilt again once Jesse shared a page from the real rebuild. It's now about sorting what a team knows by what people ask, not about one disagreement, so the card, the choices, the decisions and the picture follow. Only the shape of the real page is used, never its words, numbers or names.
 - It claims no time saved and no faster onboarding, because neither has been seen. A test holds that line.
 - "One person's head, written down" no longer says Atlas came from the same problem. It came from a different one.
 

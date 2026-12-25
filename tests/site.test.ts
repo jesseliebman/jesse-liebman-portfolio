@@ -211,7 +211,7 @@ describe("content honesty and safety", () => {
     expect(pf.replace("68 automated", "").replace("9 end-to-end", "")).not.toMatch(/\d+ (automated|end-to-end)/);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
     // Atlas only talks about the version its button opens.
-    expect(ca).toContain("A wrong choice has to follow you until you fix it.");
+    expect(ca).toContain("The count at the end has to match what you pressed.");
     expect(ca).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     // Told as it happened: no employer, no real counts, and no result nobody has seen.
     const atlas = JSON.stringify(site.caseStudies.find((c) => c.slug === "capability-atlas"));
