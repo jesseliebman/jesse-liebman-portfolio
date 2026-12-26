@@ -153,7 +153,7 @@ test("the career page is laid out like the past work on the homepage, on a lapto
   expect([...new Set(jobs)]).toEqual([home]);
   // Room to breathe between jobs, and still a short page.
   expect(await page.locator(".jobs > li").evaluateAll((all) => Math.min(...all.map((li) => parseFloat(getComputedStyle(li).paddingTop))))).toBeGreaterThanOrEqual(20);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1500);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1400);
 });
 
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
