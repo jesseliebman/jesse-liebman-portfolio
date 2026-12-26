@@ -171,10 +171,17 @@
 - Rejected: changing the apps or the two headlines. The headlines say the problem each demo is about.
 - Cost: the stories are less vivid, and the Atlas one is short.
 
-## The proof on the first screen is a system, then its number
+## The proof on the first screen is a picture
 
-- The first screen's before and after had about 45 words, and Jesse found it hard to read. It now says what changed (no shared numbers, then one weekly report), with the revenue in one sentence under it, about 27 words. Jesse picked these words.
-- It has the same shape as the 21 days to 3 card, so it shows what "I create systems" means.
-- Rejected: keeping every word and changing only the layout, which was still too much text. Also rejected: "5.3 times" as one big number, because it never said what Jesse made.
-- The online shopping surge is in the same sentence as the number. The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
-- Cost: the number is no longer the biggest thing, and the first screen doesn't say that Jesse built a team or joined partway through. The mattress row under "Systems I scaled" still mentions the five hires.
+- 5.3 times is the strongest story, so it stays on the first screen. One gray square is the year before, and 5.3 green squares are 2020, drawn to scale. Then the number, one line and a button.
+- The line reads "5.3x the previous year." Jesse picked those words. The story page and the mattress row still say "5.3 times".
+- It works the way the 21 days to 3 card does: you see it before you read it.
+- The button says "See the system I built", which ties the number to "I create systems." "Pandemic shopping + Google tailwinds" sits right under the number, small, gray and italic, so it doesn't read as if the system did it alone. Jesse picked those words. They replaced "Online shopping surged that season.", which said the first half already. The first draft said "headwinds", but Google was helping. The story page says so, and that Google has changed how it ranks reviews since. Google announced the first of those changes in April 2021.
+- Rejected: four versions made of words (every fact in a box, one big number, a before and after, a short story), because each one had to be worked out. Also rejected: putting the 21 days back on top, which buries the best story.
+- The exact dates, the August start, the partners and the hiring are on the story page, and a test holds them there.
+- Cost: the first screen doesn't say what the system was until you press the button.
+
+## The title reads as one line
+
+- "Sr. Technical Product Manager | Data & AI Tools" is one line on a laptop. Jesse picked the words, including the capital T, which is the one exception to sentence case.
+- It's 47 characters, too long for a phone at a readable size, so there it breaks where the bar is and the bar goes away. Rejected: shrinking it to fit, which would have gone below 15px.
