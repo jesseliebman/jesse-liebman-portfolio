@@ -50,6 +50,10 @@ export interface CaseStudy {
   /** Where the earlier version still runs, and the sentence that links to it. */
   earlier?: { text: string; url: string };
   demoLabel: string;
+  /** Something more to try, in the app or in its earlier version. Shown under the choices. */
+  also?: { intro: string; links: { label: string; url: string }[] };
+  /** A test of a real AI model, with what it can't tell you. */
+  aiTest?: { title: string; measured: string; result: string; mistake: string; limit: string; label: string; url: string };
   short: { problem: string; did: string; soWhat: string };
   story: string[];
   tryIt: { title: string; intro: string; choices: Choice[] };
@@ -57,8 +61,11 @@ export interface CaseStudy {
   calls: { call: string; why: string; passed: string; cost: string }[];
   learned: { before: string; after: string }[];
   ai: { helped: string; kept: string; inside: string };
+  /** The first gap is the most important one, and it shows without a press. */
   proof: { plain: string; facts: string[]; gaps: string[] };
   next: string;
+  /** Who would own this at work, and what it would cost to keep going. */
+  owner: string;
 }
 
 export interface Site {
@@ -122,7 +129,7 @@ export const site: Site = {
     {
       slug: "productfoundry-ai",
       name: "ProductFoundry",
-      tagline: "Put the words next to the numbers, then test what you learn.",
+      tagline: "Find out which ad words work, then test what you learn.",
       summary:
         "The sheet has everything except what the ads say. Turn the screenshots into text, find what's broken, see which ads do better, and propose a test. A simulated AI helps along the way. You decide.",
       status: "mvp-built",
@@ -163,6 +170,13 @@ export const site: Site = {
       company: "Moosetail Media, made up. It has a game coming out, and a pilot with a partner.",
       status: "The live demo is the version on this page.",
       demoLabel: "Open QueryForge",
+      also: {
+        intro: "Same players, opposite winner. The app also asks which players stay, and the winner changes with what \"stay\" means. You can type your own question there. An earlier version is only about that.",
+        links: [
+          { label: "See which players stay", url: "https://jesseliebman.github.io/queryforge/#step=stay" },
+          { label: "Open the earlier version", url: "https://jesseliebman.github.io/queryforge/second-version/" },
+        ],
+      },
       short: {
         problem: "People clicked through to a store. Sales came back. Nobody could match the two.",
         did: "I built a way to pull the sources together, check them and report on them. I didn't have to write the SQL.",
@@ -174,12 +188,13 @@ export const site: Site = {
         "## What I built",
         "A way to work with what I do have. It works out what can be matched and what can't. It gives me the queries, and I paste them in. It watches for the download, checks it, and puts the report together. It even helps me draft the email. I didn't write any of the queries or the scripts.",
         "## Why every query gets checked",
-        "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. So nothing here gets handed over until it's been checked.",
+        "The first time I had SQL credentials, my very first query was `SELECT *`. The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. That was the admin's number, and I can't vouch for it. I believed it, though. So nothing here gets handed over until it's been checked.",
         "## Every report is different",
         "The next report always has different sources. The process should stay the same.",
         "Then people see a report and want more. One team has an export to add. Another wants its own version. It's a one-off, so it can't wait for somebody to build a dashboard.",
         "## What the demo does with that",
-        "It has two launches. In the second, three files land and one is wrong, and you have to catch it. Then you get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside. When a report is worth keeping, it writes the brief for the team who would build it properly.",
+        "It opens on the answer: one store gets the most clicks, and another gets the most pre-orders. How the report was made is one press behind that. If the report is worth keeping, it writes the brief for the team who would build it properly.",
+        "Then there's a pilot with a partner. Three files land and one is wrong, and you have to catch it. You get two versions of the same page: one to send the partner, with the ad spend left out, and one that stays inside.",
       ],
       tryIt: {
         title: "Somebody clicks through to a store. What can you know?",
@@ -198,7 +213,7 @@ export const site: Site = {
         { call: "Mark what stays inside.", why: "Every number made from it is kept off the partner's copy, and the email is checked too.", passed: "Trusting memory", cost: "Two versions to look at" },
       ],
       learned: [
-        { before: "I showed one small piece.", after: "The first demo was all about what \"stick around\" means. That's one check inside the real job. So I rebuilt it to show the whole job." },
+        { before: "I showed one small piece.", after: "The first demo was all about what \"stick around\" means. That's one check inside the real job. So I rebuilt it to show the whole job, and that check is now one screen in it." },
         { before: "I ran the same launch twice.", after: "I'd swapped the game for a movie and kept the same kind of report. What really changes is where the data comes from and who reads it. So now it's a pilot with a partner." },
         { before: "Right number, wrong question.", after: "An early version was asked for results by country, which it didn't have. It skipped that word, gave the overall number and marked it as trusted. So it was changed to stop and name the word it didn't know." },
       ],
@@ -217,25 +232,35 @@ export const site: Site = {
           "The database is a real one, and it runs in your browser. The partner's PDF is a real PDF, and it gets read there too.",
         ],
         gaps: [
+          "I'm the only one who runs the real one so far. I built it so others could run it, but nobody has tried yet. A colleague would need access before they could.",
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "The real one watches a downloads folder. A web page can't do that, so in the demo you hand it the file.",
-          "I'm the only one who runs the real one so far. I built it so others could run it, but nobody has tried yet.",
         ],
       },
       next: "Have somebody else run it, start to finish, without me.",
+      owner: "Who would own this at work, and what it would cost to keep going, is an open question, and the app's own build brief marks both \"to be decided\".",
     },
     {
       slug: "productfoundry-ai",
       title: "ProductFoundry",
       headline: "We knew which ad won. Nobody knew what it said.",
       payoff: "Nobody knew what it said.",
-      oneLiner: "Put the words next to the numbers, then test what you learn.",
-      role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based, and the AI in it is simulated.",
+      oneLiner: "Find out which ad words work, then test what you learn.",
+      role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based, and the AI in it is simulated. A real one was tested separately, on 50 made-up ads.",
       company: "Larder, made up. A recipe app that runs ads for its own classes and kitchen gear.",
       status: "The live demo is the version on this page.",
       earlier: { text: "The earlier version, about why people quit setup, is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/second-version/" },
       demoLabel: "Open ProductFoundry",
+      aiTest: {
+        title: "Can a real AI read the ads?",
+        measured: "A real AI read 50 made-up ads. Did it copy the headline, text and button exactly, make anything up, and know what kind of ad it was? The pass mark was written down first.",
+        result: "50 of 50 right on every count. A second run gave the same answers.",
+        mistake: "The AI made none, so there isn't one to show. The app's own rules missed something, though: 8 ads had words cut off, and the rules flagged 4.",
+        limit: "50 is a small test. It could still get as many as 1 in 14 wrong. A script drew the ads, so they're cleaner than real ones. And Claude, an AI, wrote the ads and the scoring, then took the test.",
+        label: "See the whole test",
+        url: "https://jesseliebman.github.io/productfoundry-ai/ai-test/",
+      },
       short: {
         problem: "One big sheet listed our ads. How they did was in a dashboard. What they said was in screenshots.",
         did: "I built an agent that turned the screenshots into text, checked every ad and answered questions about how they did.",
@@ -256,27 +281,27 @@ export const site: Site = {
         title: "Which ads do better?",
         intro: "Pick one. One of them falls apart.",
         choices: [
-          { label: "Ads that say \"you\"", answer: "It holds up.", seen: "Two ads ran with both headlines.", note: "The one that says \"you\" won each time. It's the fairest comparison in the demo." },
+          { label: "Ads that say \"you\"", answer: "Worth testing.", seen: "Two ads ran with both headlines.", note: "The one that says \"you\" won each time. It's the fairest comparison in the demo, but it's only two ads." },
           { label: "Ads with a deadline", answer: "It falls apart.", seen: "37 clicks for every 1,000 views. All the others got 17.", note: "One holiday ad did that alone. Take it out and it's 14 against 17." },
-          { label: "Ads with a rating", answer: "It isn't proven.", seen: "They got twice the signups for every click.", note: "Better products get better ratings. It may be the product, not the words. So you test it." },
+          { label: "Ads with a rating", answer: "It isn't proven.", seen: "They got twice the signups for every click.", note: "No ad ran both with a rating and without one. Better products get better ratings, so it may be the product, not the words." },
         ],
       },
-      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry after the first pass: the sheet said all 14 ads were live, but three are cut off, one isn't showing and one never ran.", caption: "What the sheet didn't say. Made-up company, made-up numbers." },
+      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry after the first pass: the sheet said all 14 ads were live, but three are cut off, one isn't showing and one never ran.", caption: "5 had a problem, and nobody knew. Made-up company, made-up numbers." },
       calls: [
         { call: "Text first, questions second.", why: "Nothing can compare words that are stuck in an image.", passed: "Asking AI to pick", cost: "A step before the fun part" },
         { call: "Same rules for every ad.", why: "A rule counts the letters. It doesn't get tired by the last ad.", passed: "Checking by eye", cost: "Rules to write first" },
-        { call: "Take out the biggest one.", why: "One great week can make a bad idea look good. The AI falls for it on purpose.", passed: "Trusting the average", cost: "A less exciting chart" },
-        { call: "Change one thing in the test.", why: "If the headline and the text both change, you can't say which one worked.", passed: "Rewriting it all at once", cost: "It's slower" },
+        { call: "Take out the biggest one.", why: "One great week can make a bad idea look good. The AI falls for it on purpose. Then the app asks why that ad worked.", passed: "Trusting the average", cost: "A less exciting chart" },
+        { call: "Change one thing in the test.", why: "If the headline and the text both change, you can't say which one worked. In the app, \"Save 20% on a knife set\" becomes \"You save 20% on a knife set\".", passed: "Rewriting it all at once", cost: "It's slower" },
       ],
       learned: [
-        { before: "I made it about why people quit setup.", after: "I'd built that labyrinth myself. But it didn't show the work I've done with AI. So I rebuilt it." },
+        { before: "I made it about why people quit setup.", after: "I once built a setup that was a labyrinth, so I knew the problem. But it didn't show the work I've done with AI. So I rebuilt it." },
         { before: "I made it about AI mistakes.", after: "That isn't what happened. The surprise was in the ads: some were cut off, and some had never run. Now that's the screen." },
         { before: "One button made no sense.", after: "It asked, \"Does talking to you help?\" Now every button is a whole question." },
       ],
       ai: {
         helped: "It drafted the code, the tests and the write-ups, and it went looking for what was wrong. Nothing stayed until it had been run and checked.",
         kept: "The story, the order it happened in, and what to test. If a person didn't decide it, it isn't decided.",
-        inside: "The AI in the app is simulated, and the page says so. Its text and headlines were written in advance.",
+        inside: "The AI in the app is simulated, and the page says so. Its text and headlines were written in advance. The test with a real AI is on its own page, and shows saved answers.",
       },
       proof: {
         plain: "Every number on the page is worked out from the 14 ads, and you can look through all of them.",
@@ -284,12 +309,14 @@ export const site: Site = {
           "This version has its own rules, and has its own tests in a real browser.",
         ],
         gaps: [
+          "A real AI read 50 made-up ads without a mistake, so I still don't know where it breaks. It hasn't been tried on real screenshots.",
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "It has three questions to ask. The simulated AI can't answer something new.",
         ],
       },
-      next: "Put a real AI model behind it, so you can bring your own screenshots.",
+      next: "Try a real AI on real screenshots, and make the test harder until it fails.",
+      owner: "Who would own this at work, and what it would cost to keep going, is an open question, and all I have is a rough estimate: about 1.6 cents for a real AI to read one ad.",
     },
     {
       slug: "capability-atlas",
@@ -301,6 +328,13 @@ export const site: Site = {
       company: "None named. It could be any team with a page of links, and the files shown are made up.",
       status: "The live demo is the version on this page.",
       demoLabel: "Open Capability Atlas",
+      also: {
+        intro: "An earlier version does two things this one doesn't. It uses a different made-up company, a site that reviews mattresses.",
+        links: [
+          { label: "Ask it your own question", url: "https://jesseliebman.github.io/capability-atlas/second-version/#ask/test" },
+          { label: "See a new document fill a gap", url: "https://jesseliebman.github.io/capability-atlas/second-version/#new-document" },
+        ],
+      },
       short: {
         problem: "People ask what your team does. All you have is a list of links.",
         did: "I built four screens. You hunt for an answer in a pile of files, then sort the pile by what people ask.",
@@ -339,19 +373,20 @@ export const site: Site = {
         inside: "There's no AI model inside. What each file says was written ahead of time.",
       },
       proof: {
-        plain: "Hunt for the answer yourself. At the end, it tells you how many files you opened, whatever the number was.",
+        plain: "Hunt for the answer yourself. At the end, it tells you how many files you opened.",
         facts: [
           "End-to-end tests go through this version in a real browser, by keyboard too. The count at the end has to match what you pressed.",
           "Every screen has a limit on how many words it can show.",
         ],
         gaps: [
+          "It shows how a pile gets sorted. It doesn't show that sorting it saves anybody time at work, because I haven't measured that.",
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
           "Nobody has seen it for the first time while I watched.",
-          "It shows how a pile gets sorted. It doesn't show that sorting it saves anybody time at work, because I haven't measured that.",
         ],
       },
-      next: "Work out who keeps the menu up to date.",
+      next: "Give each item an owner and a check-by date, so the menu stays current.",
+      owner: "Who would own this at work, and what it would cost to keep going, is an open question, and the app says so too: nobody has a plan to keep the menu current.",
     },
   ],
 };

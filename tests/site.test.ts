@@ -133,20 +133,27 @@ describe("content honesty and safety", () => {
     const order = ["short", "story", "try", "calls", "learned", "ai", "proof", "next"].map((id) => html.indexOf(`<h2 id="${id}">`));
     expect(order.every((x, i) => x > (order[i - 1] ?? 0))).toBe(true);
     expect(html).toContain("<h3>So what?</h3>");
-    expect(html).toContain("Known gaps");
+    expect(html).toContain("The most important known gap");
     expect(html.match(/<details name="try"/g)).toHaveLength(3);
     expect(html.match(/<details name="try" open>/g)).toHaveLength(1);
     expect(cs.learned.length).toBeGreaterThanOrEqual(3);
     expect(existsSync(new URL(`../src/assets/${cs.picture.file}`, import.meta.url))).toBe(true);
   });
-  it.each(site.caseStudies.map((c) => c.slug))("%s: the short version, the choices and the calls are open; the rest is one press away under a label that names it", (slug) => {
+  it.each(site.caseStudies.map((c) => c.slug))("%s: the first mistake and the most important gap show without a press; the rest is one press away under a label that names it", (slug) => {
     const html = pages.get(`case-studies/${slug}/index.html`)!;
     const section = (id: string) => new RegExp(`<section[^>]*aria-labelledby="${id}">.*?</section>`, "s").exec(html)![0];
-    for (const id of ["story", "learned", "ai", "proof"]) expect(section(id), id).toMatch(new RegExp(`<details><summary><h2 id="${id}">`));
+    for (const id of ["story", "ai"]) expect(section(id), id).toMatch(new RegExp(`<details><summary><h2 id="${id}">`));
     for (const id of ["short", "calls", "next"]) expect(section(id), id).not.toContain("<details");
+    // These two used to be closed. Now the first of each is in the open, and the rest is folded.
+    const cs = site.caseStudies.find((c) => c.slug === slug)!;
+    for (const [id, items] of [["learned", cs.learned.map((l) => l.after)], ["proof", cs.proof.gaps]] as const) {
+      const [shown, folded] = section(id).split("<details") as [string, string];
+      expect(shown, id).toContain(esc(items[0]!));
+      for (const later of items.slice(1)) { expect(shown, id).not.toContain(esc(later)); expect(folded, id).toContain(esc(later)); }
+    }
     const label = (id: string) => text(/<summary>(.*?)<\/summary>/s.exec(section(id))![1]!);
-    expect(label("learned")).toContain("What I got wrong first");
-    expect(label("proof")).toContain("Known gaps");
+    expect(label("learned")).toBe(`See ${cs.learned.length - 1} more mistakes`);
+    expect(label("proof")).toContain("other known gaps");
     expect(html).not.toContain("<script");
   });
   it.each(site.caseStudies.map((c) => c.slug))("%s: says what I decided, what AI drafted and that the app is rule-based, near the top and without a press", (slug) => {
@@ -211,7 +218,8 @@ describe("content honesty and safety", () => {
   it("states career figures the way they were confirmed", () => {
     const all = JSON.stringify(site);
     expect(all).toContain("of the folks who finished the free trial and the setup, more than nine in ten became customers");
-    expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run");
+    // The message is confirmed. Whether the number was right isn't, so the page says whose number it is.
+    expect(all).toContain("The database admin pinged me in a nanosecond: that could cost $2.5 million to run, you need a `LIMIT`. That was the admin's number, and I can't vouch for it.");
     expect(all).toContain("I built it so others could run it, but nobody has tried yet.");
     expect(all).not.toMatch(/\$1\.5 million|15 minutes|anybody could/);
   });
@@ -225,7 +233,11 @@ describe("content honesty and safety", () => {
     expect(pf).toContain("has its own tests in a real browser");
     expect(pf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
-    // Atlas only talks about the version its button opens.
+    // Atlas describes the version its button opens. It links to the second version for the two things only that one does,
+    // and says it's an earlier version with a different made-up company. The first version stays off the page.
+    const atlasLinks = hrefs(pages.get("case-studies/capability-atlas/index.html")!).filter((h) => /\/capability-atlas\/./.test(h) && h.includes("github.io"));
+    expect(atlasLinks).toEqual(["https://jesseliebman.github.io/capability-atlas/second-version/#ask/test", "https://jesseliebman.github.io/capability-atlas/second-version/#new-document"]);
+    expect(ca).toContain("An earlier version does two things this one doesn&#39;t. It uses a different made-up company");
     expect(ca).toContain("The count at the end has to match what you pressed.");
     expect(ca).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     // Told as a kind of problem: no employer, no real counts, and no result nobody has seen.
@@ -233,10 +245,39 @@ describe("content honesty and safety", () => {
     expect(atlas).not.toMatch(/pillow fort|marigold|slider|goodbye interview|obsidian/i);
     expect(atlas).toContain("because I haven't measured that");
   });
+  it("the ProductFoundry study uses the app's verdicts, and its rule is true of the app's own test", () => {
+    const cs = site.caseStudies.find((c) => c.slug === "productfoundry-ai")!;
+    expect(cs.tryIt.choices.map((c) => c.answer)).toEqual(["Worth testing.", "It falls apart.", "It isn't proven."]);
+    const [, before, after] = /"(Save [^"]+)" becomes "([^"]+)"/.exec(cs.calls.find((c) => c.call === "Change one thing in the test.")!.why)!;
+    // One word is added and nothing is taken away.
+    expect(after!.toLowerCase()).toBe(`you ${before!.toLowerCase()}`);
+  });
+  it("the real AI test says what was measured, that there were no mistakes, and what it can't tell you", () => {
+    const html = pages.get("case-studies/productfoundry-ai/index.html")!, part = /<section[^>]*aria-labelledby="ai-test">.*?<\/section>/s.exec(html)![0];
+    expect(part).not.toContain("<details");
+    for (const said of ["50 made-up ads", "50 of 50 right on every count", "there isn&#39;t one to show", "8 ads had words cut off, and the rules flagged 4", "as many as 1 in 14 wrong", 'href="https://jesseliebman.github.io/productfoundry-ai/ai-test/"']) expect(part).toContain(said);
+  });
+  it("never says an AI is only simulated without room for the one real test", () => {
+    const home = text(pages.get("index.html")!);
+    expect(home).toContain("None calls an AI model while you use it.");
+    expect(home).toContain("One test shows a real model's saved answers.");
+    expect(home).not.toContain("where one plays a part, it's simulated");
+  });
+  it("the QueryForge study says what stops a colleague from running the real one, and links to both places the third question lives", () => {
+    const cs = site.caseStudies.find((c) => c.slug === "queryforge")!;
+    expect(cs.proof.gaps[0]).toContain("A colleague would need access before they could.");
+    // It says there is a real one, and not where it's used.
+    expect(JSON.stringify(cs)).not.toMatch(/(use|run)s? (it )?at work/i);
+    expect(cs.also!.links.map((l) => l.url)).toEqual(["https://jesseliebman.github.io/queryforge/#step=stay", "https://jesseliebman.github.io/queryforge/second-version/"]);
+  });
+  it.each(site.caseStudies.map((c) => [c.slug, c] as const))("%s: says in one sentence who would own it and what it costs, as an open question until Jesse says", (_slug, cs) => {
+    expect(cs.owner).toMatch(/^Who would own this at work, and what it would cost to keep going, is an open question, and .*\.$/);
+    expect(cs.owner).not.toMatch(/\. [A-Z]/);
+  });
   it("the QueryForge study tells the mistake that taught the app to refuse, in the past tense", () => {
     const qf = text(pages.get("case-studies/queryforge/index.html")!);
     expect(qf).toContain("Right number, wrong question.");
-    // That version took typed questions. The one on the page doesn't, so it can't be told as something it does now.
+    // That version is gone, so the mistake is told as something that happened, not as something the app does now.
     expect(qf).toContain("An early version was asked for results by country");
   });
   it("the QueryForge case study describes the version it ships with, not the ones it replaced", () => {

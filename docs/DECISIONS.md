@@ -205,3 +205,17 @@
 - The ad story says the main thing the system got wrong, and what I did about it.
 - The Family Quest page says the kids refused nothing, and why. Rejected: looking for a refusal to make a better story.
 - The ProductFoundry and QueryForge studies no longer say how an employer's systems were set up. A test holds the words. Cost: a little less detail about how the work was done.
+
+## The case studies match the apps again, and show more without a press
+
+- **The first mistake and the most important gap are open on every case study.** The rest of each is one press away. They used to be closed, so somebody in a hurry never saw them. This replaces the part of ADR-007's layout that folded both. Rejected: opening all of them, which would push the last sections far down a phone. Cost: each page is longer before anybody presses anything.
+- **ProductFoundry's verdicts are the app's.** "It holds up" is now "Worth testing", and the page says only two ads ran both ways. "Change one thing in the test" now gives the app's own example, which adds one word.
+- **The test of a real AI has its own section.** The plan was to show one of its mistakes. It made none in 50 ads, so the page says that and shows what the app's own rules missed instead: 8 ads had words cut off, and the rules flagged 4. Rejected: calling a hard ad a mistake. It also says why 50 out of 50 isn't proof. Cost: the page is about 500px longer.
+- **QueryForge links to two places for "Same players, opposite winner".** That question and the typed questions are back in the current app, so the first link goes there and the second to the earlier version. Rejected: only the earlier version, whose own label sends people to the current screen.
+- **Capability Atlas links to its second version again.** A test kept older versions off the page. It now allows two links, to the question box and to the new document that fills a gap, because the app links to the same two. The page says it's an earlier version with a different made-up company. The first version stays off. Cost: a visitor changes company halfway.
+- **The $2.5 million is the admin's number.** The message is confirmed, but whether the figure was right isn't. So the number stays, with a line that says whose it is and that I can't vouch for it. Rejected: cutting it, because the message did say it.
+- **The homepage footer says what is true of a visit.** No app calls an AI model while somebody uses it. "Where one plays a part, it's simulated" stopped being true: AI prepared QueryForge's queries, and one test shows a real model's saved answers. The footer was also cut, so the phone homepage stays under 5,000px with the career links on it. Rejected: raising that limit. Cost: it no longer says that ProductFoundry's AI is simulated, but the app and its case study both do.
+- **QueryForge says "the real one", not "the one I use at work".** Jesse asked for it to be vaguer. Rejected: taking the lines out, because they say how the demo differs from the real one. Cost: a reader isn't told it's in use at a job.
+- **Who would own each app, and what it would cost to keep going, is an open question** on every page until Jesse answers it.
+- The Atlas line on how it was tested is shorter ("whatever the number was" is gone), so it fits one line now that it shows without a press.
+- The app pictures were taken again from the live apps. No headline changed, so the share pictures didn't either.
