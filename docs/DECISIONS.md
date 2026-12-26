@@ -213,3 +213,4 @@
 - The labels beside the drawings all name a kind of company: "Mattress review company" and "Large company" replace "Mattress reviews" and "A large company".
 - Rejected: the figure, its dates and what helped in the row as well, and a longer row about the 20 partners. Both put the homepage over its 5,000px limit on a phone.
 - Cost: the row doesn't give a result any more, and the card's label is two lines.
+- The story says who called me the experiment and why: leadership, because the role and department were new. It also says the old format was my boss's report and template. Jesse confirmed both. Before, "they" read as the partners, and "the old format" had nothing before it. Cost: two more sentences.
