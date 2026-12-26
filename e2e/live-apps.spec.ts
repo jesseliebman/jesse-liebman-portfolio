@@ -64,6 +64,39 @@ test("the second launch does what the QueryForge case study says it does", async
 
 const PF = "https://jesseliebman.github.io/productfoundry-ai/", CA = "https://jesseliebman.github.io/capability-atlas/", HOME = "https://jesseliebman.github.io/jesse-liebman-portfolio/";
 
+test("everything the case studies link to in an app is there, and does what the link says", async ({ page }) => {
+  live();
+  const main = page.locator("main");
+  const to = async (study: string, name: string) => {
+    await open(page, `case-studies/${study}/index.html`);
+    await page.getByRole("link", { name, exact: true }).click();
+  };
+  await to("queryforge", "See which players stay");
+  await expect(main).toContainText("Same players, opposite winner.");
+  await page.getByLabel("Type a question about these players").fill("retention by country");
+  await page.getByRole("button", { name: "Get an answer" }).click();
+  await expect(main).toContainText('This data cannot be limited to or split by "country"');
+  await to("queryforge", "Open the earlier version");
+  await expect(page.getByRole("heading", { name: "Which players stay?" })).toBeVisible();
+  await to("capability-atlas", "Ask it your own question");
+  await expect(main).toContainText("Now ask your own.");
+  await to("capability-atlas", "See a new document fill a gap");
+  await expect(main).toContainText("A new document arrived.");
+  await to("productfoundry-ai", "See the whole test");
+  for (const said of ["A real AI read all 50 ads exactly right.", "There are no mistakes to show", "8 ads had words cut off. The rules flagged only 4.", "as many as 1 in 14 wrong", "1.6 cents"]) await expect(main).toContainText(said);
+});
+
+test("the test ProductFoundry proposes changes one thing, as the case study says", async ({ page }) => {
+  live();
+  await open(page, "case-studies/productfoundry-ai/index.html");
+  const [, before, after] = /"(Save [^"]+)" becomes "([^"]+)"/.exec((await page.locator("#calls").locator("xpath=../..").innerText()))!;
+  await page.goto(PF);
+  for (const name of ["Turn the screenshots into text", "Read the first one", "Turn it into text", "Check all 14 ads", "Connect the numbers", "Do ads with a deadline do better?", "Take out Holiday pies", "Pick a trend", "Test this first", "It's a hunch. I haven't checked.", "See your test"]) await page.getByRole("button", { name }).first().click();
+  await expect(page.locator("main")).toContainText(before!);
+  await expect(page.locator("main")).toContainText(after!);
+  await expect(page.locator("main")).toContainText("Worth testing.");
+});
+
 /** The question on each homepage card, by the address it opens. */
 async function cards(page: Page): Promise<Record<string, string>> {
   await open(page, "index.html");
