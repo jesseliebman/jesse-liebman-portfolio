@@ -277,3 +277,12 @@ test.describe("without scripts", () => {
     await expect(page.getByRole("link", { name: "Start the demo" })).toHaveAttribute("href", "https://familia-quest-demo.web.app");
   });
 });
+
+for (const width of [320, 345, 1440]) test(`the stories without a drawing are on the homepage, one line each and big enough to press, at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto("index.html");
+  const heights = await page.locator("#stories .others a").evaluateAll((all) => all.map((a) => a.getBoundingClientRect().height));
+  expect(heights).toHaveLength(5);
+  // 44px is one line. A second line would make it 68.
+  for (const h of heights) { expect(h).toBeGreaterThanOrEqual(44); expect(h).toBeLessThan(60); }
+});
