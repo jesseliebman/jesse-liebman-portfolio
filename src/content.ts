@@ -220,7 +220,7 @@ export const site: Site = {
       ai: {
         helped: "It drafted the code, the queries, the tests and the write-ups. Nothing stayed until it had been run and checked.",
         kept: "What a number means, what the report leads with, and who gets it.",
-        inside: "There's no AI model inside the demo. The queries and the emails were prepared ahead. In the one I use at work, AI writes the queries and I run them.",
+        inside: "There's no AI model inside the demo. The queries and the emails were prepared ahead. In the real one, AI writes the queries and I run them.",
       },
       proof: {
         plain: "If the file is old, cut short or a day behind, you don't get a report. Try to break it and see.",
@@ -235,7 +235,7 @@ export const site: Site = {
           "I'm the only one who runs the real one so far. I built it so others could run it, but nobody has tried yet. A colleague would need access before they could.",
           "This version is tested in Chrome, in Firefox, and in the engine Safari is built on. Not in Safari itself, and not on a real phone.",
           "Nobody has gone through it with a real screen reader yet.",
-          "The one I use at work watches my downloads folder. A web page can't do that, so in the demo you hand it the file.",
+          "The real one watches my downloads folder. A web page can't do that, so in the demo you hand it the file.",
         ],
       },
       next: "Have somebody else run it, start to finish, without me.",

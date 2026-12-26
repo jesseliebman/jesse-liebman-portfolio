@@ -195,6 +195,7 @@
 - **Capability Atlas links to its second version again.** A test kept older versions off the page. It now allows two links, to the question box and to the new document that fills a gap, because the app links to the same two. The page says it's an earlier version with a different made-up company. The first version stays off. Cost: a visitor changes company halfway.
 - **The $2.5 million is the admin's number.** The message is confirmed, but whether the figure was right isn't. So the number stays, with a line that says whose it is and that I can't vouch for it. Rejected: cutting it, because the message did say it.
 - **The homepage footer says what is true of a visit.** No app calls an AI model while somebody uses it. "Where one plays a part, it's simulated" stopped being true: AI prepared QueryForge's queries, and one test page shows a real model's saved answers.
+- **QueryForge says "the real one", not "the one I use at work".** Jesse asked for it to be vaguer. Rejected: taking the lines out, because they say how the demo differs from the real one. Cost: a reader isn't told it's in use at a job.
 - **Who would own each app, and what it would cost to keep going, is an open question** on every page until Jesse answers it.
 - The Atlas line on how it was tested is shorter ("whatever the number was" is gone), so it fits one line now that it shows without a press.
 - The app pictures were taken again from the live apps. No headline changed, so the share pictures didn't either.

@@ -262,6 +262,8 @@ describe("content honesty and safety", () => {
   it("the QueryForge study says what stops a colleague from running the real one, and links to both places the third question lives", () => {
     const cs = site.caseStudies.find((c) => c.slug === "queryforge")!;
     expect(cs.proof.gaps[0]).toContain("A colleague would need access before they could.");
+    // It says there is a real one, and not where it's used.
+    expect(JSON.stringify(cs)).not.toMatch(/(use|run)s? (it )?at work/i);
     expect(cs.also!.links.map((l) => l.url)).toEqual(["https://jesseliebman.github.io/queryforge/#step=stay", "https://jesseliebman.github.io/queryforge/second-version/"]);
   });
   it.each(site.caseStudies.map((c) => [c.slug, c] as const))("%s: says in one sentence who would own it and what it costs, as an open question until Jesse says", (_slug, cs) => {
