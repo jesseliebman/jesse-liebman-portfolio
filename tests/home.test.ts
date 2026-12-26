@@ -175,7 +175,7 @@ describe("homepage and work stories", () => {
     expect(t).toMatch(/Mattress affiliate revenue, 2020 5\.3x the previous year\. Pandemic shopping \+ Google tailwinds See the system I built $/);
     // One square for the year before, then five and a slice.
     expect(hero.match(/<i><\/i>/g)).toHaveLength(7);
-    expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain(".grew i:last-child { width: 30%;");
+    expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain("grid-template-columns: repeat(5, var(--s)) calc(.3 * var(--s))");
     const story = plain(pages.get("stories/four-sites/index.html")!);
     for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day through Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
     expect(hero).toContain('href="stories/four-sites/index.html">See the system I built</a>');
