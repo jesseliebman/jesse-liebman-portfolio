@@ -54,7 +54,7 @@ const shareTags = (o: { title: string; description: string; share: Share }) => {
 
 const NAV: [string, string][] = [["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]];
 
-function layout(site: Site, o: { title: string; description: string; root: string; body: string; share?: Share }): string {
+function layout(site: Site, o: { title: string; description: string; root: string; body: string; share?: Share; script?: string }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -74,7 +74,7 @@ function layout(site: Site, o: { title: string; description: string; root: strin
 <main id="main">
 ${o.body}
 </main>
-<footer><div class="wrap"><p>${esc(site.dataNote)}</p></div></footer>
+<footer><div class="wrap"><p>${esc(site.dataNote)}</p></div></footer>${o.script ? `\n<script type="module" src="${o.root}assets/${o.script}"></script>` : ""}
 </body>
 </html>
 `;
@@ -137,6 +137,8 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const fold = (id: string, title: string, inner: string, cls = "") => `<section class="fold ${cls}" aria-labelledby="${id}"><div class="wrap"><details><summary><h2 id="${id}">${esc(title)}</h2></summary><div class="inside">${inner}</div></details></div></section>`;
   /** The first one is open, and the rest are one press away. */
   const rest = (label: string, inner: string) => `<details class="look"><summary>${esc(label)}</summary><div class="inside">${inner}</div></details>`;
+  /** Only a phone shows this button. A laptop, or a browser without the script, shows what it opens. */
+  const unfold = (id: string, label: string) => `<button type="button" class="unfold" aria-expanded="false" aria-controls="${id}">${esc(label)}</button>`;
   const wrong = (l: CaseStudy["learned"][number]) => `<li><div><b>First</b><h3>${esc(l.before)}</h3></div><div class="now"><b>What happened</b><p>${esc(l.after)}</p></div></li>`;
   const [firstWrong, ...otherWrong] = cs.learned, [mainGap, ...otherGaps] = cs.proof.gaps;
   const also = cs.also ? `<div class="also-try"><p>${esc(cs.also.intro)}</p><p class="actions">${cs.also.links.map((l) => out(l.url, l.label)).join("")}</p></div>` : "";
@@ -153,14 +155,14 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
 ${section("short", "The short version", `<div class="brief"><div><h3>The problem</h3><p>${esc(cs.short.problem)}</p></div><div class="did"><h3>What I did</h3><p>${esc(cs.short.did)}</p></div><div class="so"><h3>So what?</h3><p>${esc(cs.short.soWhat)}</p></div></div>`)}
 ${fold("story", "Where this comes from", `<div class="story">${told(cs.story)}</div>`, "bone")}
 ${section("try", cs.tryIt.title, `<p class="lede">${esc(cs.tryIt.intro)}</p><div class="try">${cs.tryIt.choices.map(choice).join("")}</div><p class="made-up">The example and everything in it are made up.</p><details class="look"><summary>See what the app looks like</summary><figure><img src="${root}assets/${esc(cs.picture.file)}" alt="${esc(cs.picture.alt)}" width="1200" height="750" loading="lazy"><figcaption>${esc(cs.picture.caption)}</figcaption></figure></details>${also}`)}
-${section("calls", "The calls I made", `<ul class="calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><dl class="trade"><div><dt>Instead of</dt><dd>${esc(c.passed)}</dd></div><div><dt>What it cost</dt><dd>${esc(c.cost)}</dd></div></dl></li>`).join("")}</ul>`, "bone")}
+${section("calls", "The calls I made", `<ul class="calls tuck-rest" id="all-calls">${cs.calls.map((c) => `<li><h3>${esc(c.call)}</h3><p>${esc(c.why)}</p><dl class="trade"><div><dt>Instead of</dt><dd>${esc(c.passed)}</dd></div><div><dt>What it cost</dt><dd>${esc(c.cost)}</dd></div></dl></li>`).join("")}</ul>${unfold("all-calls", `See ${cs.calls.length - 1} more calls`)}`, "bone")}
 ${aiTest}${section("learned", "What I got wrong first", `<ol class="learned">${firstWrong ? wrong(firstWrong) : ""}</ol>${rest(`See ${otherWrong.length} more mistakes`, `<ol class="learned" start="2">${otherWrong.map(wrong).join("")}</ol>`)}`)}
 ${fold("ai", "Where AI helped, and where it stopped", `<div class="grid three"><div><h3>What it did</h3><p>${esc(cs.ai.helped)}</p></div><div><h3>What I kept</h3><p>${esc(cs.ai.kept)}</p></div><div><h3>What's in the app</h3><p>${esc(cs.ai.inside)}</p></div></div>`)}
 ${section("proof", "How I know it works", `<p class="lede">${esc(cs.proof.plain)}</p><div class="gap"><h3>The most important known gap</h3><p>${esc(mainGap ?? "")}</p></div>${rest("What was tested, and the other known gaps", `<div class="two"><div><h3>What was tested</h3>${list(cs.proof.facts)}</div><div><h3>Other known gaps</h3>${list(otherGaps)}</div></div>
 <dl class="meta"><div><dt>The company</dt><dd>${esc(cs.company)}</dd></div><div><dt>Where it stands</dt><dd>${stands}</dd></div></dl>`)}`, "bone")}
 ${section("next", "What I'd do next", `<p class="lede">${esc(cs.next)}</p><p class="owner">${esc(cs.owner)}</p><p class="actions"><a class="btn" href="${root}case-studies/${esc(following.slug)}/index.html">Next: ${esc(following.title)}</a><a href="${root}index.html#work">All the systems I created</a></p>`)}
 </article>`;
-  return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body,
+  return layout(site, { title: `${cs.title} case study · ${site.name}`, description: cs.oneLiner, root, body, script: "unfold.js",
     share: { path: `case-studies/${cs.slug}/`, image: `share-${cs.slug}.png`, alt: `${cs.title}, a case study by ${site.name}: ${cs.headline}` } });
 }
 

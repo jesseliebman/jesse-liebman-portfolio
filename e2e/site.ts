@@ -28,6 +28,11 @@ export async function inEveryState(page: Page, check: (state: string) => Promise
     await check("report card pressed");
   }
 
+  // Only a phone shows these buttons.
+  const unfolds = page.locator(".unfold:visible");
+  for (const button of await unfolds.all()) await button.click();
+  if (await unfolds.count()) await check("phone folds opened");
+
   if (!(await page.locator("details").count())) return;
   // Folds first. The "try it" choices share a name, so only one of those is open at a time.
   await page.evaluate(() => { for (const d of document.querySelectorAll("details")) if (d.name !== "try") d.open = true; });

@@ -35,7 +35,8 @@ Two typefaces, bundled under the SIL Open Font License. Nothing loads from anoth
 - In the apps, a good choice and a weak one never look or read alike: a check on green, a cross on red, a dash on pale yellow, always with a word.
 - Say less. Every homepage line, apart from the footer, fits on one line on a laptop. On a 390px phone, headings, labels and buttons do too, and the sentence under a heading gets two lines, so it can make sense by itself. The ad row is told in sentences: one line on a laptop, two on a phone. Stories without a drawing are links by name under "More stories". The Family Quest story is three short headings, each with one line under it. The line on who chose what is told in sentences too. A test holds this.
 - Long text is dark on light. White text is for short labels.
-- Up to nine sizes on a page.
+- Up to nine sizes on a laptop page.
+- On a phone, up to 480px: Overpass only, and four sizes. 28 for the headline, 22 for sections, 18 for small headlines, 16 for the rest. The menu is 15. The apps use 26, 18 and 16.
 - Lines of text stop at about 60 characters.
 - Sentence case. No all-caps labels.
 
@@ -59,6 +60,8 @@ Two typefaces, bundled under the SIL Open Font License. Nothing loads from anoth
 | Capability Atlas | Red `#a82e18` | 6.8:1 | 4.6:1 |
 | Family Quest section | Purple `#40267a` | 11.8:1 | 8.0:1 |
 
+On a phone, the homepage is ink, gray, bone and yellow. A product's color starts on its own page.
+
 Rules for accents:
 
 - A product uses its own accent and nobody else's. A new product gets a new one.
@@ -71,7 +74,7 @@ Rules for accents:
 - Content is up to 1160px wide, with side margins of 4vw and at least 18px.
 - Sections have `clamp(44px, 5.6vw, 80px)` above and below, and alternate white and bone.
 - Corners are 6px on controls and 8px on panels. No pills, no shadows.
-- Everything works at 320px with no sideways scroll. Columns stack; nothing is hidden on a phone.
+- Everything works at 320px with no sideways scroll. Columns stack. Supporting detail on a phone waits behind a button that names it, or is on the page the line links to.
 
 ## 5. Navigation
 

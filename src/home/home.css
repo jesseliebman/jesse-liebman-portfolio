@@ -114,3 +114,23 @@ footer { background: var(--bone); border-top: 1px solid var(--line); } footer .i
 .story.fq h1 + .point { margin-top: 14px; }
 /* The smallest phones: the QueryForge question keeps to two lines, and the three cards keep one size. */
 @media (max-width: 344px) { .apps h3 { font-size: 18px; } }
+
+/* A phone is quiet on purpose. One typeface, four sizes (28, 22, 18, 16), and a second color only where it means something.
+   What backs a line up waits behind a button that names it. Without scripts, or on a laptop, all of it shows. */
+.unfold { display: none; }
+@media screen and (max-width: 480px) and (scripting: enabled) { .tuck:not(.open), .tuck-rest:not(.open) > :nth-child(n+2) { display: none; }
+  .unfold { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/1.3 Overpass, Arial, sans-serif; text-align: left; cursor: pointer; } .unfold::after { content: "+"; font-size: 22px; line-height: 1; } .unfold[aria-expanded=true]::after { content: "\2212"; } }
+@media (max-width: 480px) { :root { --voice: 400 1em/1.45 Overpass, Arial, sans-serif; }
+  body, .sub, .title + .sub, h2 + .sub, .career .sub, .read .point, small, figcaption, .me ~ nav:not([aria-label="On this page"]) a, .where, .says, .report-h, .note, .shows :is(dt, dd, td, caption, thead th), .lead .why, .two i, .two p, .chain li, .tag, .so, .demo-top p, .rules li::before, .steps li::before, .rulecards li::before, footer p, .unfold { font-size: 16px; }
+  .me, h3, .apps h3, .facts h3, .jobs h2, .rulecards h2, .learn h2, .ai, .tour-steps h2 { font-size: 18px; } .ai { font-weight: 650; }
+  h2, .read .h, .read .say, .big, .lead .big, .result .big, .two b { font-size: 22px; line-height: 1.25; } .read .say { font-weight: 650; color: var(--ink); }
+  /* The four menu labels stay at 15px, because at 16 they spill out of their boxes. */
+  .me { display: inline-flex; align-items: center; min-height: 45px; }
+  h1, .career h1, .read h1 { font-size: 28px; line-height: 1.2; }
+  /* The homepage is ink, gray, bone and yellow. Each product's color starts on its own page, where it is the only one. */
+  .hero .lead, .apps li, #stories .shift, #family-quest { --own: var(--ink); --tint: var(--bone); } #family-quest { background: var(--bone); }
+  .shows :is(dt, caption) { color: var(--soft); font-weight: 400; } .rulecards h2, .kinds b { color: var(--ink); }
+  /* The story says the rest, one press away. */
+  #stories .rows h3 + p, #how .rules p { display: none; } #how .rules li { padding-block: 12px; } #how .rules h3 { line-height: 28px; }
+  .hero .acts { gap: 2px 12px; } .hero .acts .btn { padding-inline: 14px; } #how .rules h3 { text-wrap: balance; }
+  .apps li { gap: 0; } .apps .shows { margin-top: 8px; } #at-home .facts { margin-top: 8px; } }

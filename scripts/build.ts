@@ -15,7 +15,7 @@ mkdirSync(join(dist, "assets"), { recursive: true });
 cpSync(join(root, "src", "style.css"), join(dist, "assets", "style.css"));
 cpSync(join(root, "src", "assets"), join(dist, "assets"), { recursive: true });
 
-for (const f of ["home.css", "home.js", "tour.js"]) cpSync(join(root, "src", "home", f), join(dist, "assets", f));
+for (const f of ["home.css", "home.js", "tour.js", "unfold.js"]) cpSync(join(root, "src", "home", f), join(dist, "assets", f));
 
 /**
  * GitHub Pages lets a browser keep a file for ten minutes, so somebody who comes back right after a release could get a

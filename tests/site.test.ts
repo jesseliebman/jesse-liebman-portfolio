@@ -154,7 +154,10 @@ describe("content honesty and safety", () => {
     const label = (id: string) => text(/<summary>(.*?)<\/summary>/s.exec(section(id))![1]!);
     expect(label("learned")).toBe(`See ${cs.learned.length - 1} more mistakes`);
     expect(label("proof")).toContain("other known gaps");
-    expect(html).not.toContain("<script");
+    // On a phone the calls after the first wait behind a button. Its script is the only one, and without it every call shows.
+    expect(html.match(/<script/g)).toHaveLength(1);
+    expect(html).toContain('src="../../assets/unfold.js"');
+    expect(section("calls")).toContain(`aria-controls="all-calls">See ${cs.calls.length - 1} more calls</button>`);
   });
   it.each(site.caseStudies.map((c) => c.slug))("%s: says what I decided, what AI drafted and that the app is rule-based, near the top and without a press", (slug) => {
     const top = /<div class="case-top">.*?<section/s.exec(pages.get(`case-studies/${slug}/index.html`)!)![0];

@@ -237,3 +237,14 @@
 - Rejected: the figure, its dates and what helped in the row as well, and a longer row about the 20 partners. Both put the homepage over its 5,000px limit on a phone.
 - Cost: the row doesn't give a result any more, and the card's label is two lines.
 - The story says who called me the experiment and why: leadership, because the role and department were new. It also says the old format was my boss's report and template. Jesse confirmed both. Before, "they" read as the partners, and "the old format" had nothing before it. Cost: two more sentences.
+
+## A phone gets a quieter version of the same pages
+
+- Jesse said the site looks great on a laptop and falls apart on a phone: too much text, and sizes and colors that keep changing. The phone homepage had 18 type styles and all 542 words at once. Up to 480px it now has one typeface, four sizes (28, 22, 18 and 16) and about 350 words before you press anything. Laptop pages didn't change.
+- **Color.** The phone homepage is ink, gray, bone and yellow. On a laptop the product colors sit side by side. On a phone they arrive one after another, so each one now starts on its own page. Cost: the three app cards look alike on a phone.
+- **Text that waits behind a button:** each app's one result, how the family uses Family Quest, and the calls after the first on a case study. Without scripts, all of it shows. Case studies had no script before, and now have one small one.
+- **Text a phone leaves out:** the line under each story's name and under each rule in How I work. The stories and "Where I learned this" tell the same things. This replaces "nothing is hidden on a phone" in the design system.
+- The menu labels stay at 15px, because at 16 they spill out of their boxes.
+- Rejected: folding "More stories", because Jesse asked for those on the homepage. Also rejected: cutting the stories themselves, because somebody who opens one came to read it.
+- Cost: somebody on a phone who presses nothing doesn't see that one ad changes the answer, or how much time AI saved.
+- Tests hold the sizes, the typeface, the word count, the buttons, and that a laptop shows everything.

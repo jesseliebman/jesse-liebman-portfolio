@@ -4,7 +4,8 @@ import { homePages } from "../src/home.ts";
 
 const pages = homePages();
 const home = pages.get("index.html")!;
-const plain = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#39;/g, "'").replace(/\s+/g, " ");
+/** The buttons that unfold something only show on a phone, so they aren't part of what the page says. */
+const plain = (h: string) => h.replace(/<button type="button" class="unfold".*?<\/button>/gs, "").replace(/<[^>]+>/g, " ").replace(/&#39;/g, "'").replace(/\s+/g, " ");
 const text = plain(home), all = plain([...pages.values()].join(" "));
 
 const section = (id: string) => new RegExp(`<section[^>]* id="${id}".*?</section>`, "s").exec(home)![0];
@@ -286,7 +287,7 @@ describe("homepage and work stories", () => {
     // Then it was 455. The budget tool got its own "Read the story" link, 3 words.
     // Then it was 458. The approved fact and wording corrections are 3 more.
     // The limit held when the mattress story moved to the top. Repeated "Read the story" links and the app sublines paid for it.
-    const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows">.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
+    const words = plain(/<main.*<\/main>/s.exec(home)![0].replace(/<(div|dl) class="shows tuck"[^>]*>.*?<\/\1><\/li>/gs, "")).trim().split(" ").length;
     expect(words).toBeLessThanOrEqual(461);
     expect(home.match(/<section/g)!.length).toBeLessThanOrEqual(5);
   });
@@ -297,7 +298,7 @@ describe("homepage and work stories", () => {
     expect([...pages.values()].join()).not.toMatch(/github\.com\/jesseliebman\/[^"]*(quest|familia)/i);
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
-    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
+    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js", "unfold.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
     // "Stop preview" is a button in the Family Quest demo.
     expect(src.replaceAll("<b>Stop preview</b>", "")).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);

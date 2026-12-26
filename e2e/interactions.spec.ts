@@ -46,6 +46,7 @@ test.describe("the report card on the homepage", () => {
 for (const width of [390, 1362]) test(`no line on the homepage breaks onto a second line at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await open(page, "index.html");
+  for (const button of await page.locator(".unfold:visible").all()) await button.click();
   // The QueryForge question is kept word for word, because the app answers it. On a phone it gets two lines, and so does
   // the sentence under a heading, because cut to one line some of them only made sense if you knew the story.
   // The lines marked .told, such as the budget tool's and the ad system's, get two lines on a laptop and four on a phone.
@@ -285,4 +286,65 @@ for (const width of [320, 345, 1440]) test(`the stories without a drawing are on
   expect(heights).toHaveLength(5);
   // 44px is one line. A second line would make it 68.
   for (const h of heights) { expect(h).toBeGreaterThanOrEqual(44); expect(h).toBeLessThan(60); }
+});
+
+const phonePages = ["index.html", "career/index.html", "stories/four-sites/index.html", "stories/how-i-learned/index.html", "stories/family-quest/index.html", ...caseStudies];
+for (const path of phonePages) test(`${path}: a phone gets one typeface and four sizes, open or folded`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, path);
+  for (const button of await page.locator(".unfold:visible").all()) await button.click();
+  await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+  const odd = await page.evaluate(() => {
+    const out = new Set<string>(), words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (words.nextNode()) {
+      const e = words.currentNode.parentElement!;
+      // Words inside a drawing scale with the drawing.
+      if (!words.currentNode.textContent!.trim() || !e.checkVisibility() || e.closest("script, svg, code")) continue;
+      // Four labels across a phone fit at 15px and spill out at 16.
+      if (e.matches("header nav a")) continue;
+      const { fontSize, fontStyle, fontFamily } = getComputedStyle(e);
+      if (!["16px", "18px", "22px", "28px"].includes(fontSize) || fontStyle !== "normal" || !fontFamily.startsWith("Overpass")) out.add(`${fontSize} ${fontStyle} ${fontFamily}: ${e.textContent!.trim().slice(0, 40)}`);
+    }
+    return [...out];
+  });
+  expect(odd).toEqual([]);
+});
+
+test("the homepage on a phone starts at 380 words or fewer, and every fold opens and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 345, height: 740 });
+  await open(page, "index.html");
+  // It was 542 words, all at once.
+  expect((await page.locator("body").innerText()).split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(380);
+  const buttons = page.locator(".unfold");
+  await expect(buttons).toHaveCount(4);
+  for (const button of await buttons.all()) {
+    const what = page.locator(`#${await button.getAttribute("aria-controls")}`);
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(what).toBeHidden();
+    await button.press("Enter");
+    await expect(what).toBeVisible();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await button.press("Enter");
+    await expect(what).toBeHidden();
+  }
+});
+
+test("a laptop shows everything, with no fold buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["index.html", ...caseStudies]) {
+    await open(page, path);
+    await expect(page.locator(".unfold:visible")).toHaveCount(0);
+    for (const e of await page.locator(".tuck, .tuck-rest > li, #stories .rows p, #how .rules p").all()) await expect(e).toBeVisible();
+  }
+});
+
+test.describe("a phone without scripts", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 345, height: 740 } });
+  test("shows what the folds hold, and no dead button", async ({ page }) => {
+    for (const path of ["index.html", ...caseStudies]) {
+      await page.goto(path);
+      await expect(page.locator(".unfold:visible")).toHaveCount(0);
+      for (const e of await page.locator(".tuck, .tuck-rest > li").all()) await expect(e).toBeVisible();
+    }
+  });
 });
