@@ -139,6 +139,12 @@ test("the homepage is 5,000px or less on a 345px phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(5000);
 });
 
+test("the career page is one screen on a laptop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "career/index.html");
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(900);
+});
+
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
 
 for (const path of caseStudies) {
@@ -186,7 +192,7 @@ for (const width of [320, 345, 390, 430]) {
   });
 }
 
-const reading = [...caseStudies, ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest"].map((s) => `stories/${s}/index.html`)];
+const reading = [...caseStudies, "career/index.html", ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest"].map((s) => `stories/${s}/index.html`)];
 for (const path of reading)
   test(`${path}: headings and labels hold one line on a laptop, and no big block is bright yellow`, async ({ page }) => {
     await page.setViewportSize({ width: 1362, height: 800 });
