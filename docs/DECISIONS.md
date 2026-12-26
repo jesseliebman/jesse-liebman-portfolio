@@ -203,3 +203,13 @@
 - The ad story says the main thing the system got wrong, and what I did about it.
 - The Family Quest page says the kids refused nothing, and why. Rejected: looking for a refusal to make a better story.
 - The ProductFoundry and QueryForge studies no longer say how an employer's systems were set up. A test holds the words. Cost: a little less detail about how the work was done.
+
+## One way to say 5.3x
+
+- The homepage card said "2020" and the row said "2019's affiliate revenue", which both read as a full year. The figure covers Memorial Day to Cyber Week, as the story always said. The card now gives those dates too.
+- The card and the story both say "5.3x the previous year", the words Jesse picked for the card. This replaces the line above that kept "5.3 times" on the story and the row.
+- The row no longer repeats the figure. It says what the system was and who came after, which is what its drawing shows. So the homepage says the figure once, with the pandemic and Google right under it. A test holds this.
+- The story now names the pandemic, as the card does, and says what affiliate revenue is. Its heading says "one set of numbers", like its title.
+- The labels beside the drawings all name a kind of company: "Mattress review company" and "Large company" replace "Mattress reviews" and "A large company".
+- Rejected: the figure, its dates and what helped in the row as well, and a longer row about the 20 partners. Both put the homepage over its 5,000px limit on a phone.
+- Cost: the row doesn't give a result any more, and the card's label is two lines.

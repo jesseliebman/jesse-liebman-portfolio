@@ -34,7 +34,7 @@ nav { display: flex; flex-wrap: wrap; gap: 10px; } nav a { display: inline-flex;
 .result { margin-top: 14px; min-height: 66px; line-height: 1.45; } .big { font-size: 26px; margin-bottom: 4px; }
 
 /* the first proof: a picture first, then what happened, then what else was going on */
-.lead { background: var(--bone); border-radius: 8px; padding: clamp(18px, 2vw, 26px); } .lead .btn { margin-top: 14px; } .lead .report-h { line-height: 25px; } .lead .big { margin: 14px 0 0; line-height: 32px; } .lead .why { font: var(--voice); font-size: clamp(15px, 4.45vw, 17px); line-height: 24px; text-wrap: balance; color: var(--soft); margin-top: 2px; }
+.lead { background: var(--bone); border-radius: 8px; padding: clamp(18px, 2vw, 26px); } .lead .btn { margin-top: 14px; } .lead .report-h { line-height: 25px; } .lead .report-h:first-child { margin-bottom: 0; } .lead .big { margin: 14px 0 0; line-height: 32px; } .lead .why { font: var(--voice); font-size: clamp(15px, 4.45vw, 17px); line-height: 24px; text-wrap: balance; color: var(--soft); margin-top: 2px; }
 /* One square is the year before. The row under it is 5.3 of the same square. Every height in this card is a whole pixel, so
    the page below it isn't pushed down by a fraction, which left a sliver of the 21 days button cut off in Firefox and Safari. */
 .grew { --s: 48px; display: grid; grid-template-columns: repeat(5, var(--s)) calc(.3 * var(--s)); grid-auto-rows: var(--s); gap: 6px; } .grew i { border-radius: 4px; background: var(--own); animation: grow .3s both; } .grew i:first-child { grid-column: 1 / -1; width: var(--s); background: #77736a; animation: none; } .grew i:last-child { border-radius: 3px; }
