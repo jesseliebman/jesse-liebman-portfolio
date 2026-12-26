@@ -116,6 +116,23 @@ for (const width of [320, 345, 390, 430]) test(`the homepage menu stays in reach
   }
 });
 
+for (const width of [345, 1440]) test(`the Family Quest picture holds its space before it loads, at ${width}px`, async ({ page }) => {
+  // Firefox sizes a picture by its alt text until it loads. The page grew as you scrolled, and a press on the 21 days button could miss.
+  await page.setViewportSize({ width, height: 800 });
+  const height = () => page.locator("#family-quest").evaluate((e) => e.getBoundingClientRect().height);
+  let send = () => {};
+  const held = new Promise<void>((done) => { send = done; });
+  await page.route("**/family-quest.jpg", async (route) => { await held; await route.continue(); });
+  await page.goto("index.html", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => document.fonts.ready);
+  const before = await height();
+  send();
+  const picture = page.locator("#family-quest img");
+  await picture.scrollIntoViewIfNeeded();
+  await expect.poll(() => picture.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+  expect(await height()).toBeCloseTo(before, 1);
+});
+
 test("the homepage is 5,000px or less on a 345px phone", async ({ page }) => {
   await page.setViewportSize({ width: 345, height: 740 });
   await open(page, "index.html");
