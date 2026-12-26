@@ -72,7 +72,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "5.3 times 2019's affiliate revenue as online shopping boomed, then five hires."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "One weekly report, then five hires."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("draws a before and after for every system, using only what the site already says", () => {
@@ -116,12 +116,15 @@ describe("homepage and work stories", () => {
   });
   it("tells the four-site story in the approved words, and doesn't credit the revenue to the team hired after it", () => {
     const html = pages.get("stories/four-sites/index.html") ?? "", t = plain(html);
-    for (const s of ["Good relationships don't tell you what's working.", "They called me an experiment.", "From Memorial Day through Cyber Week, affiliate revenue was 5.3 times the year before. More people were shopping online, and I'd joined partway through. I picked which products we featured and in what order, and my VP signed off.", "Google helped too. It has changed how it ranks reviews since then.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
+    for (const s of ["Good relationships don't tell you what's working.", "My role and department were new, and leadership wasn't sure they needed them. They called me the experiment.", "I started out doing my boss's report, in my boss's template.", "Other teams started asking for my template.", "From Memorial Day to Cyber Week, affiliate revenue was 5.3x the previous year. That's the money a site earns when a reader clicks through and buys. More people were shopping online in the pandemic, and I'd joined partway through. I picked which products we featured and in what order, and my VP signed off.", "Google helped too. It has changed how it ranks reviews since then.", "The next spring I hired five people, and all five were up and running in three months.", "By my estimate, getting somebody new up to speed took 90% less time.", "The system is finished when somebody else can make it better."]) expect(t).toContain(s);
     // The team was hired the spring after, so the figure comes first and once. It is a multiple, never a percentage.
-    expect(t.match(/5\.3 times/g)).toHaveLength(1);
+    expect(t.match(/5\.3x the previous year/g)).toHaveLength(1);
+    // The homepage card and the story say the figure, and the dates it covers, the same way. The homepage says it once.
+    expect(plain(home).match(/5\.3x/g)).toHaveLength(1);
+    expect(all).not.toMatch(/5\.3 times|2019's|affiliate revenue, 2020/);
     expect(all).not.toMatch(/[2-9]\d\d%/);
-    expect(t.indexOf("5.3 times")).toBeLessThan(t.indexOf("I hired five people"));
-    expect(t).not.toMatch(/\d(\.\d)?x\b|times (more|as)|report (grew|drove|raised|led to)|\bCEO\b/i);
+    expect(t.indexOf("5.3x")).toBeLessThan(t.indexOf("I hired five people"));
+    expect(t.replace("5.3x the previous year", "")).not.toMatch(/\d(\.\d)?x\b|times (more|as)|report (grew|drove|raised|led to)|\bCEO\b/i);
     // The picture has the same partners on both sides, and no values.
     const [before, after] = [...html.matchAll(/<svg.*?<\/svg>/gs)].map((m) => m[0]);
     for (const side of [before, after]) expect(side?.match(/<circle/g)).toHaveLength(20);
@@ -129,7 +132,7 @@ describe("homepage and work stories", () => {
     expect(after).not.toMatch(/<text/);
   });
   it("says what the ad budget tool changed, without claiming its product decisions", () => {
-    const row = plain(/<li><p class="where">A large company.*?<\/li>/s.exec(section("stories"))![0]);
+    const row = plain(/<li><p class="where">Large company.*?<\/li>/s.exec(section("stories"))![0]);
     expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used for Monday meetings, then checked every quarter.");
     // "Much bigger" only made sense next to the row above it.
     expect(all).not.toMatch(/much bigger company/i);
@@ -194,12 +197,12 @@ describe("homepage and work stories", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
     expect(t).toMatch(/Sr\. Technical Product Manager Data (?:&amp;|&) AI Tools I turn scattered numbers and notes into something you can use\./);
     // The picture does the work, so the words stay few. What else was going on stays right under the number: pandemic shopping and Google both helped.
-    expect(t).toMatch(/Mattress affiliate revenue, 2020 5\.3x the previous year\. Pandemic shopping \+ Google tailwinds See the system I built $/);
+    expect(t).toMatch(/Mattress affiliate revenue Memorial Day to Cyber Week, 2020 5\.3x the previous year\. Pandemic shopping \+ Google tailwinds See the system I built $/);
     // One square for the year before, then five and a slice.
     expect(hero.match(/<i><\/i>/g)).toHaveLength(7);
     expect(readFileSync(new URL("../src/home/home.css", import.meta.url), "utf8")).toContain("grid-template-columns: repeat(5, var(--s)) calc(.3 * var(--s))");
     const story = plain(pages.get("stories/four-sites/index.html")!);
-    for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day through Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
+    for (const said of ["I was the only analyst", "about 20 partners into one weekly report", "I started in August", "From Memorial Day to Cyber Week", "I'd joined partway through", "I hired five people", "it didn't break"]) expect(story).toContain(said);
     expect(hero).toContain('href="stories/four-sites/index.html">See the system I built</a>');
   });
   it("shows the 21 days to 3 under How I work, as where it started", () => {
