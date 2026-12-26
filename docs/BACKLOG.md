@@ -8,9 +8,6 @@ None of this blocks a release. A release waits only for something broken, mislea
 - Test in Safari itself.
 - Watch somebody use each app for the first time, with nobody helping.
 
-## Apps
-- ProductFoundry and Atlas: decide how long to keep the first versions at `first-version/`.
-
 ## Portfolio
 - The homepage and the case studies have separate stylesheets. Share one.
 - Remove the earlier generated homepage and its content once nobody needs it.

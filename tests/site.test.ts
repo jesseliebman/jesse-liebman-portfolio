@@ -58,8 +58,8 @@ describe("links", () => {
     const nav = /<nav[^>]*>(.*?)<\/nav>/s.exec(html)![1]!;
     expect([...nav.matchAll(/<a href="[^"]*#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])).toEqual([["work", "Systems I created"], ["stories", "Systems I scaled"], ["family-quest", "Family Quest"], ["how", "How I work"]]);
   });
-  it("productfoundry-ai: saying the earlier version is still there links to it", () => {
-    expect(pages.get("case-studies/productfoundry-ai/index.html")).toContain(`<a href="https://jesseliebman.github.io/productfoundry-ai/second-version/" rel="noopener noreferrer">The earlier version, about why people quit setup, is still there too.</a>`);
+  it("sends nobody to another version of an app, and never mentions one", () => {
+    for (const [path, html] of pages) { expect(html, path).not.toMatch(/(first|second)-version/); expect(text(html), path).not.toMatch(/(earlier|older|first|second) version of (this|the) (app|demo)|open the earlier version|an earlier version (does|is only)|earlier version, about/i); }
   });
   it("renders no demo link when a demo URL is unset, and says so", () => {
     const s: Site = { ...site, projects: site.projects.map((p) => ({ ...p, demoUrl: null })) };
@@ -229,15 +229,12 @@ describe("content honesty and safety", () => {
     expect(qf).toContain("Every rule it has to follow is written down, numbered and testable.");
     expect(qf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)/);
     const pf = text(pages.get("case-studies/productfoundry-ai/index.html")!);
-    // The version it links to is the second one, so counts from the first would be read as that one's.
     expect(pf).toContain("has its own tests in a real browser");
     expect(pf).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     const ca = text(pages.get("case-studies/capability-atlas/index.html")!);
-    // Atlas describes the version its button opens. It links to the second version for the two things only that one does,
-    // and says it's an earlier version with a different made-up company. The first version stays off the page.
+    // Two side paths, both in the app its button opens.
     const atlasLinks = hrefs(pages.get("case-studies/capability-atlas/index.html")!).filter((h) => /\/capability-atlas\/./.test(h) && h.includes("github.io"));
-    expect(atlasLinks).toEqual(["https://jesseliebman.github.io/capability-atlas/second-version/#ask/test", "https://jesseliebman.github.io/capability-atlas/second-version/#new-document"]);
-    expect(ca).toContain("An earlier version does two things this one doesn&#39;t. It uses a different made-up company");
+    expect(atlasLinks).toEqual(["https://jesseliebman.github.io/capability-atlas/#ask", "https://jesseliebman.github.io/capability-atlas/#new-file"]);
     expect(ca).toContain("The count at the end has to match what you pressed.");
     expect(ca).not.toMatch(/\d+ (acceptance criteria|automated|end-to-end)|first version|first-version/i);
     // Told as a kind of problem: no employer, no real counts, and no result nobody has seen.
@@ -263,12 +260,12 @@ describe("content honesty and safety", () => {
     expect(home).toContain("One test shows a real model's saved answers.");
     expect(home).not.toContain("where one plays a part, it's simulated");
   });
-  it("the QueryForge study says what stops a colleague from running the real one, and links to both places the third question lives", () => {
+  it("the QueryForge study says what stops a colleague from running the real one, and links to the third question in the app", () => {
     const cs = site.caseStudies.find((c) => c.slug === "queryforge")!;
     expect(cs.proof.gaps[0]).toContain("A colleague would need access before they could.");
     // It says there is a real one, and not where it's used.
     expect(JSON.stringify(cs)).not.toMatch(/(use|run)s? (it )?at work/i);
-    expect(cs.also!.links.map((l) => l.url)).toEqual(["https://jesseliebman.github.io/queryforge/#step=stay", "https://jesseliebman.github.io/queryforge/second-version/"]);
+    expect(cs.also!.links.map((l) => l.url)).toEqual(["https://jesseliebman.github.io/queryforge/#step=stay"]);
   });
   it.each(site.caseStudies.map((c) => [c.slug, c] as const))("%s: says in one sentence who would own it and what it costs, as an open question until Jesse says", (_slug, cs) => {
     expect(cs.owner).toMatch(/^Who would own this at work, and what it would cost to keep going, is an open question, and .*\.$/);

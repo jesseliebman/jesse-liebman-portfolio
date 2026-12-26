@@ -47,10 +47,8 @@ export interface CaseStudy {
   role: string;
   company: string;
   status: string;
-  /** Where the earlier version still runs, and the sentence that links to it. */
-  earlier?: { text: string; url: string };
   demoLabel: string;
-  /** Something more to try, in the app or in its earlier version. Shown under the choices. */
+  /** Something more to try in the same app. Shown under the choices. */
   also?: { intro: string; links: { label: string; url: string }[] };
   /** A test of a real AI model, with what it can't tell you. */
   aiTest?: { title: string; measured: string; result: string; mistake: string; limit: string; label: string; url: string };
@@ -171,10 +169,9 @@ export const site: Site = {
       status: "The live demo is the version on this page.",
       demoLabel: "Open QueryForge",
       also: {
-        intro: "Same players, opposite winner. The app also asks which players stay, and the winner changes with what \"stay\" means. You can type your own question there. An earlier version is only about that.",
+        intro: "Same players, opposite winner. The app also asks which players stay, and the winner changes with what \"stay\" means. You can type your own question there.",
         links: [
           { label: "See which players stay", url: "https://jesseliebman.github.io/queryforge/#step=stay" },
-          { label: "Open the earlier version", url: "https://jesseliebman.github.io/queryforge/second-version/" },
         ],
       },
       short: {
@@ -250,7 +247,6 @@ export const site: Site = {
       role: "I chose the problem, the rules and the tests. AI drafted the code. This app is rule-based, and the AI in it is simulated. A real one was tested separately, on 50 made-up ads.",
       company: "Larder, made up. A recipe app that runs ads for its own classes and kitchen gear.",
       status: "The live demo is the version on this page.",
-      earlier: { text: "The earlier version, about why people quit setup, is still there too.", url: "https://jesseliebman.github.io/productfoundry-ai/second-version/" },
       demoLabel: "Open ProductFoundry",
       aiTest: {
         title: "Can a real AI read the ads?",
@@ -275,7 +271,7 @@ export const site: Site = {
         "## Then I could ask",
         "I gave the agent how each ad was doing and asked it about trends. That helped me build the report. The report became a proposal: rewrite the words, test them, and have the numbers behind every change.",
         "## What came before it",
-        "The earlier version of this app asked why people quit setup. I once worked on software for people who sell online. I built the setup, and it was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
+        "This app first asked why people quit setup. I once worked on software for people who sell online. I built the setup, and it was a labyrinth. But of the folks who finished the free trial and the setup, more than nine in ten became customers.",
       ],
       tryIt: {
         title: "Which ads do better?",
@@ -329,10 +325,10 @@ export const site: Site = {
       status: "The live demo is the version on this page.",
       demoLabel: "Open Capability Atlas",
       also: {
-        intro: "An earlier version does two things this one doesn't. It uses a different made-up company, a site that reviews mattresses.",
+        intro: "The menu does two more things. Ask it something, and it says so when it can't help. Then a new file fills a gap, and you decide what to believe.",
         links: [
-          { label: "Ask it your own question", url: "https://jesseliebman.github.io/capability-atlas/second-version/#ask/test" },
-          { label: "See a new document fill a gap", url: "https://jesseliebman.github.io/capability-atlas/second-version/#new-document" },
+          { label: "Ask it your own question", url: "https://jesseliebman.github.io/capability-atlas/#ask" },
+          { label: "See a new file fill a gap", url: "https://jesseliebman.github.io/capability-atlas/#new-file" },
         ],
       },
       short: {

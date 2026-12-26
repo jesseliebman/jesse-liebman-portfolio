@@ -76,12 +76,10 @@ test("everything the case studies link to in an app is there, and does what the 
   await page.getByLabel("Type a question about these players").fill("retention by country");
   await page.getByRole("button", { name: "Get an answer" }).click();
   await expect(main).toContainText('This data cannot be limited to or split by "country"');
-  await to("queryforge", "Open the earlier version");
-  await expect(page.getByRole("heading", { name: "Which players stay?" })).toBeVisible();
   await to("capability-atlas", "Ask it your own question");
-  await expect(main).toContainText("Now ask your own.");
-  await to("capability-atlas", "See a new document fill a gap");
-  await expect(main).toContainText("A new document arrived.");
+  await expect(main).toContainText("Ask it your own question.");
+  await to("capability-atlas", "See a new file fill a gap");
+  await expect(main).toContainText("A new file arrived.");
   await to("productfoundry-ai", "See the whole test");
   for (const said of ["A real AI read all 50 ads exactly right.", "There are no mistakes to show", "8 ads had words cut off. The rules flagged only 4.", "as many as 1 in 14 wrong", "1.6 cents"]) await expect(main).toContainText(said);
 });

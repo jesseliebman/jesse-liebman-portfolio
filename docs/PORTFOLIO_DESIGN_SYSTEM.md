@@ -86,7 +86,7 @@ Every surface has the same ink header, in the same order:
 - On a phone, the homepage menu stays at the top in one 54px row while the name scrolls away. A link lands below it, so it never covers a heading.
 - On the homepage, a story opens from its own underlined headline. There is no separate "Read the story".
 - A picture on a card has to be readable at the size it shows. If it isn't, write the result out.
-- A button says where it goes. If it opens an older version, it says that.
+- A button says where it goes. Each app has one version, and nothing links to an older one.
 
 ## 6. Interaction
 

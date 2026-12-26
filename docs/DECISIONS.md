@@ -237,3 +237,10 @@
 - Rejected: the figure, its dates and what helped in the row as well, and a longer row about the 20 partners. Both put the homepage over its 5,000px limit on a phone.
 - Cost: the row doesn't give a result any more, and the card's label is two lines.
 - The story says who called me the experiment and why: leadership, because the role and department were new. It also says the old format was my boss's report and template. Jesse confirmed both. Before, "they" read as the partners, and "the old format" had nothing before it. Cost: two more sentences.
+
+## One version of each app
+
+- **No case study links to an earlier version or mentions one.** Jesse found them confusing: they had other companies and other screens, and didn't help show what an app is for. This replaces the lines above on ProductFoundry's earlier version, on QueryForge's second link and on Capability Atlas's second version.
+- **The extra things to try are in the same app.** QueryForge links to "Which players stay?". Capability Atlas links to its question box and to a new file that fills a gap, both now part of the app with the same files.
+- The story of the setup stays in the ProductFoundry study, as what the app was about first. A test holds the career fact in it.
+- Rejected: keeping the links and explaining them better. Cost: nobody can see how much each app changed, except in what I learned.

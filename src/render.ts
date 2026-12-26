@@ -25,7 +25,7 @@ const ext = (url: string, label: string) => {
   const u = safeUrl(url);
   return u ? `<a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(label)}<span class="sr"> (opens in a new tab)</span></a>` : "";
 };
-/** Apps, their code and earlier versions open in the same tab, as they do from the homepage, so Back works. */
+/** Apps and their code open in the same tab, as they do from the homepage, so Back works. */
 const out = (url: string, label: string, cls = "") => {
   const u = safeUrl(url);
   return u ? `<a${cls && ` class="${cls}"`} href="${esc(u)}" rel="noopener noreferrer">${esc(label)}</a>` : "";
@@ -141,7 +141,7 @@ export function renderCaseStudy(site: Site, cs: CaseStudy): string {
   const [firstWrong, ...otherWrong] = cs.learned, [mainGap, ...otherGaps] = cs.proof.gaps;
   const also = cs.also ? `<div class="also-try"><p>${esc(cs.also.intro)}</p><p class="actions">${cs.also.links.map((l) => out(l.url, l.label)).join("")}</p></div>` : "";
   const aiTest = cs.aiTest ? section("ai-test", cs.aiTest.title, `<div class="brief"><div><h3>What was measured</h3><p>${esc(cs.aiTest.measured)}</p></div><div class="did"><h3>The result</h3><p>${esc(cs.aiTest.result)}</p></div><div class="so"><h3>The mistakes</h3><p>${esc(cs.aiTest.mistake)}</p></div></div><p class="limit">${esc(cs.aiTest.limit)}</p><p class="actions">${out(cs.aiTest.url, cs.aiTest.label)}</p>`) : "";
-  const stands = `${esc(cs.status)}${cs.earlier ? ` ${out(cs.earlier.url, cs.earlier.text)}` : ""}`;
+  const stands = esc(cs.status);
   const body = `<article class="case" style="--accent:${esc(project?.accent ?? "#0a47ad")}">
 <div class="case-top"><div class="wrap">
 <p class="name">${esc(cs.title)}</p>
