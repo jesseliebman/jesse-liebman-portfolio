@@ -188,12 +188,13 @@
 
 ## The career page
 
-- Eight jobs, each with a title, a kind of company, years and one line about it. It is linked from the first screen and from How I work. A test holds the titles, which job is marked, and that every job has the same shape.
+- Eight jobs, each with a title, a kind of company, years and one line about it. It is linked from the first screen. A test holds the titles, which job is marked, and that every job has the same shape.
 - Update (2026-12-26): it's laid out like the past work on the homepage. Years and kind of company are on the left, the job is on the right, and the title is the one bold thing in a row. A test holds the match. Rejected: the first layout, three tight columns that fit all eight jobs on one laptop screen, because it was hard to read. Also rejected: drawings, because only three jobs had a story to draw then. Cost: on a laptop you now scroll to see the oldest jobs.
 - The titles are the ones on Jesse's résumé. "Director" and "Interim General Manager" didn't match it, so somebody comparing the two would have wondered. The interim role is in the travel site's line. Cost: two titles are long, and wrap on a phone.
 - Every story has one name, in the same words on the homepage, the career page, its own page and the button that leads to it. The names all start with "How" and say what happened. Rejected: "A line everyone could see" and "Experts in our own voice", which only made sense if you'd read the story. Companies are described the same way in both lists, and a multiple is always written like 2.5x. A test holds all three. Jesse picked "How we raised our domain authority" and "How I made data digestible and pretty". Domain authority is a technical term, so its story explains it. Cost: headlines such as "Four sites, one set of numbers" are gone.
 - Every job has one link to one story. The links had come out, because three jobs had one or two and five had none, so the list felt broken up. Now five new stories fill the gaps. Rejected: two links on the channel job. It links to the ad story, which matches its line, and the current job's story links to the onboarding one. Cost: each job is a line taller, so the laptop limit went from 1,400px to 1,600px.
-- The five new stories are linked from the career page only, and go back to it. Rejected: adding them to the homepage, which is at its word and height limits. Cost: somebody who never opens the career page won't see them.
+- Update (2026-12-26): the five new stories are on the homepage too, because Jesse asked for them there. They're under "More stories", by name only, below the five that have a drawing. Like every story in that list, the link at the top of each goes back to it. The button at the end still goes to the career page. Rejected: raising the 461-word and 5,000px limits, and giving each new story a drawing and a line, which would have added far more height than the page has.
+- What came out to make room: the second "My career" link, under How I work. Five lines are shorter: the budget tool, the clothing email, the daily data rating, the agency, and the interview. Cost: the homepage no longer says budgets ran on feel or that the tool was used on Mondays, that the email featured slow sellers, or that the head of content asked for the ratings. Their stories do. Rows are also a little closer together on a phone.
 - The current job's story leaves out how many pages the wiki has and how many of AI's suggestions were accepted. Jesse chose to keep it vague.
 - The travel site story is about a mistake: not asking what number would count as a win. Rejected: ending on the numbers climbing, because that isn't how it ended.
 - The vitamin story says domain authority rose in 30 days and revenue in 60, and that Jesse doesn't know how much of the revenue came from search. The influencer story says another person helped, and that the $1.5 million came from clients who renewed.
@@ -203,7 +204,7 @@
 - Job titles are written the way titles are, with capitals. That widens the one exception to sentence case.
 - The synthetic-data note isn't on this page, for the reason it isn't on the stories: they are about real jobs and show no made-up data. The test now says so.
 - No résumé download and no email. A résumé names every company the site leaves out.
-- Cost: on a phone, "My career" sits on its own line under the two buttons, in the first screen and in How I work.
+- Cost: on a phone, "My career" sits on its own line under the two buttons in the first screen.
 
 ## What the stories say about use, checking and what isn't known
 
