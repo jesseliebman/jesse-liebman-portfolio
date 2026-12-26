@@ -188,9 +188,9 @@
 
 ## The career page
 
-- Seven jobs on one laptop screen, each with a title, a kind of company, years and one result. It is linked from the first screen and from How I work. A test holds the one screen, the titles, which job is marked, and which story sits beside which job.
+- Eight jobs on one laptop screen, each with a title, a kind of company, years and one line about it. It is linked from the first screen and from How I work. A test holds the one screen, the titles, which job is marked, and which story sits beside which job.
 - Only the current job is marked as a product job, because it is the first with a formal product title. The travel site says what I decided there instead.
-- A job with no confirmed result shows none. Rejected: filling the gap with a line from a résumé.
+- A result goes in only once Jesse confirms it. The current job has none, and says it's the first with product in the title. Rejected: filling the gap with a line from a résumé.
 - The kinds of company are broad on purpose, because a narrow one beside a year can point at a single company.
 - Job titles are written the way titles are, with capitals. That widens the one exception to sentence case.
 - The synthetic-data note isn't on this page, for the reason it isn't on the stories: they are about real jobs and show no made-up data. The test now says so.

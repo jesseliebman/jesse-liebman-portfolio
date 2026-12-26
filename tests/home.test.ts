@@ -172,15 +172,16 @@ describe("homepage and work stories", () => {
     const career = pages.get("career/index.html")!, hero = /<section class="hero">.*?<\/section>/s.exec(home)![0];
     for (const part of [hero, section("how")]) expect(part).toContain('href="career/index.html">My career</a>');
     const jobs = [...career.matchAll(/<li>.*?<\/li>/gs)].map((m) => m[0]);
-    expect(jobs.map((j) => plain(/<h2>(.*?)<\/h2>/.exec(j)![1]!).trim())).toEqual(["Sr. Technical Product Manager", "Channel Manager", "Data Science Program Manager", "Data Science Program Manager", "Technical Marketing Manager", "Director", "Interim General Manager"]);
+    expect(jobs.map((j) => plain(/<h2>(.*?)<\/h2>/.exec(j)![1]!).trim())).toEqual(["Sr. Technical Product Manager", "Channel Manager", "Data Science Program Manager", "Data Science Program Manager", "Technical Marketing Manager", "Director of Marketing", "Director", "Interim General Manager"]);
     // The current job is the first with a formal product title, so it is the only one marked.
-    expect(jobs.map((j) => j.includes("Product job"))).toEqual([true, false, false, false, false, false, false]);
+    expect(jobs.map((j) => j.includes("Product job"))).toEqual([true, false, false, false, false, false, false, false]);
     expect(plain(jobs[0]!)).toContain("My first job with product in the title.");
-    // This one is missing a confirmed result. Add it here when Jesse confirms it.
-    expect(plain(jobs[2]!).trim()).toBe("2024 to 2025 Data Science Program Manager Large retailer");
+    // Jesse confirmed both of these. The revenue was the whole company's, and he helped grow it.
+    expect(plain(jobs[2]!)).toContain("I moved tracking for five programs out of spreadsheets, so the team could see its capacity.");
+    expect(plain(jobs[5]!)).toContain("I led a team of three across nine marketing channels. In 60 days, we helped bring revenue to 2.5 times where it started.");
     // A story sits beside the job it came from.
-    expect(jobs.map((j) => [...j.matchAll(/stories\/([^/]+)\//g)].map((m) => m[1]))).toEqual([[], ["best-ad", "no-onboarding"], [], ["budget-tool"], [], ["four-sites"], []]);
-    // No size, money or percentage: none of those is confirmed for this page.
+    expect(jobs.map((j) => [...j.matchAll(/stories\/([^/]+)\//g)].map((m) => m[1]))).toEqual([[], ["best-ad", "no-onboarding"], [], ["budget-tool"], [], [], ["four-sites"], []]);
+    // No money or percentage: neither is confirmed for this page.
     expect(plain(/<main.*<\/main>/s.exec(career)![0])).not.toMatch(/[%$]|million|\bx\b/i);
   });
   it("says something about Nana's phone that is true on every day of the week", () => {
