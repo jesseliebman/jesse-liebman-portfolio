@@ -72,7 +72,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "Four sites, one set of numbers", "One weekly report, then five hires."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "How I put four sites in one report", "About 20 partners, then five hires."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("draws a before and after for every system, using only what the site already says", () => {
@@ -103,7 +103,7 @@ describe("homepage and work stories", () => {
     // Jesse confirmed the figure is for people who finished both the trial and the setup. How many did is an estimate, and says so.
     expect(all).not.toMatch(/finished the (free |software )?trial(?! and the setup)/);
     expect(all).toContain("By my estimate, only about one in five people finished the free trial and the setup.");
-    expect(plain(section("stories"))).toContain("I wrote the job down and built three AI assistants from it.");
+    expect(plain(section("stories"))).toContain("Then I built three AI assistants from it.");
     expect(all).toContain("On a scale of 1 to 10, how much do you trust this data?");
   });
   it("tells the advice not to use AI right after the line it shows, outside the numbered rules", () => {
@@ -132,8 +132,8 @@ describe("homepage and work stories", () => {
     expect(after).not.toMatch(/<text/);
   });
   it("says what the ad budget tool changed, without claiming its product decisions", () => {
-    const row = plain(/<li><p class="where">Large company.*?<\/li>/s.exec(section("stories"))![0]);
-    expect(row).toContain("An ad budget tool in six months Budgets used to run on feel. I kept five of us on one job until it shipped. Used for Monday meetings, then checked every quarter.");
+    const row = plain(/<li><p class="where">Large consumer brand.*?<\/li>/s.exec(section("stories"))![0]);
+    expect(row).toContain("How we shipped an ad budget tool Budgets used to run on feel. I kept five of us on one job for six months, until it shipped. Used for Monday meetings, then checked every quarter.");
     // "Much bigger" only made sense next to the row above it.
     expect(all).not.toMatch(/much bigger company/i);
     expect(row).not.toMatch(/\b12\b|I (built|designed|decided|chose)/);
@@ -175,13 +175,14 @@ describe("homepage and work stories", () => {
     const career = pages.get("career/index.html")!, hero = /<section class="hero">.*?<\/section>/s.exec(home)![0];
     for (const part of [hero, section("how")]) expect(part).toContain('href="career/index.html">My career</a>');
     const jobs = [...career.matchAll(/<li>.*?<\/li>/gs)].map((m) => m[0]);
-    expect(jobs.map((j) => plain(/<h2>(.*?)<\/h2>/.exec(j)![1]!).trim())).toEqual(["Sr. Technical Product Manager", "Channel Manager", "Data Science Program Manager", "Data Science Program Manager", "Technical Marketing Manager", "Director of Marketing", "Director", "Interim General Manager"]);
+    expect(jobs.map((j) => plain(/<h2>(.*?)<\/h2>/.exec(j)![1]!).trim())).toEqual(["Sr. Technical Product Manager", "Channel Manager", "Data Science Program Manager", "Data Science Program Manager", "Technical Marketing Manager", "Director of Marketing", "Director, eCommerce, Revenue &amp; Marketing Operations", "Business Operations Associate / Digital Marketing Manager"]);
     // The current job is the first with a formal product title, so it is the only one marked.
     expect(jobs.map((j) => j.includes("Product job"))).toEqual([true, false, false, false, false, false, false, false]);
     expect(plain(jobs[0]!)).toContain("My first job with product in the title.");
     // Jesse confirmed both of these. The revenue was the whole company's, and he helped grow it.
     expect(plain(jobs[2]!)).toContain("I moved tracking for five programs out of spreadsheets, so the team could see its capacity.");
-    expect(plain(jobs[5]!)).toContain("I led a team of three across nine marketing channels. In 60 days, we helped bring revenue to 2.5 times where it started.");
+    expect(plain(jobs[5]!)).toContain("I led a team of three across nine marketing channels. In 60 days, we helped bring revenue to 2.5x where it started.");
+    expect(plain(jobs[7]!)).toContain("As interim general manager, I decided what readers saw, in what order, and when it was refreshed.");
     // Every job has the same shape: years, kind of company, title, one line, and one link to its own story.
     for (const j of jobs) { expect(j.match(/<a /g)).toHaveLength(1); expect(j.match(/<p[ >]/g)).toHaveLength(4); }
     expect(jobs.map((j) => /href="\.\.\/stories\/([^/]+)\/index\.html"/.exec(j)?.[1])).toEqual(["day-one", "best-ad", "the-line", "budget-tool", "eight-ways", "expert-voice", "four-sites", "missed-number"]);
@@ -194,7 +195,7 @@ describe("homepage and work stories", () => {
       "day-one": ["I put every meeting note and document I could into one place, starting on day one.", "I gave it to them, but I don't know if they use it.", "I haven't measured whether this gets somebody up to speed faster."],
       "the-line": ["Every item was critical, so nothing could come off the list.", "They got a yes, and the project moved up.", "The new count didn't create those sales. It changed how we estimated them."],
       "eight-ways": ["We like the pitch, we like the people, but we don't believe the numbers.", "Another person and I brought in eight outside companies", "In one quarter, clients who renewed with us added more than $1.5 million to their budgets."],
-      "expert-voice": ["I hired people with PhDs, and they wrote the articles.", "In 30 days, our search score went up 5 points", "In 60 days, the team helped bring revenue to 2.5 times where it started. We were working across nine channels, and I don't know how much of it came from search."],
+      "expert-voice": ["I hired people with PhDs, and they wrote the articles.", "In 30 days, our search score went up 5 points", "In 60 days, the team helped bring revenue to 2.5x where it started. We were working across nine channels, and I don't know how much of it came from search."],
       "missed-number": ["The team got its energy back, and the numbers finally started climbing.", "We were nowhere near it, and I didn't know what it was."],
     };
     for (const [slug, lines] of Object.entries(said)) {
@@ -204,6 +205,20 @@ describe("homepage and work stories", () => {
       const body = [...html.matchAll(/<(p|li|h1|h2|b)(?: [^>]*)?>(.*?)<\/\1>/gs)].map((m) => plain(m[2]!));
       expect(body.flatMap((x) => [...x.matchAll(/[a-z,;:"] ([A-Z][\w']*)/g)].map((m) => m[1]!)).filter((w) => !["I", "AI", "PhDs", "Google's"].includes(w)), slug).toEqual([]);
     }
+  });
+  it("calls each story by one name everywhere, and each company one kind of company", () => {
+    const career = pages.get("career/index.html")!, short = (h: string) => plain(h).trim().replace(/\.$/, "").replace(/ +/g, " ");
+    const links = (h: string) => [...h.matchAll(/href="(?:\.\.\/)?stories\/([^/]+)\/index\.html">([^<]+)</g)];
+    for (const [, slug, name] of [...links(section("stories")), ...links(career)]) {
+      const html = pages.get(`stories/${slug}/index.html`)!;
+      expect(short(/<h1>(.*?)<\/h1>/s.exec(html)![1]!), slug).toBe(name);
+      expect(html).toContain(`<title>${name} · Jesse Liebman</title>`);
+    }
+    const kinds = (h: string, c: string) => new Map([...h.matchAll(new RegExp(`class="${c}">([^<]+)<.*?stories/([^/]+)/`, "gs"))].map((m) => [m[2], m[1]]));
+    const there = kinds(career, "kind");
+    for (const [slug, kind] of kinds(section("stories"), "where")) if (there.has(slug)) expect(kind, slug).toBe(there.get(slug));
+    // A multiple is written the same way on every page.
+    expect(all).not.toMatch(/\d(\.\d)? times (where|the|more|as)/);
   });
   it("says something about Nana's phone that is true on every day of the week", () => {
     const tour = pages.get("stories/family-quest/index.html");
@@ -255,7 +270,7 @@ describe("homepage and work stories", () => {
     }
   });
   it("states career facts the way they were confirmed", () => {
-    for (const s of ["Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
+    for (const s of ["Before: 21 days.", "After: 3 days.", "I kept five of us on one job for six months"]) expect(text).toContain(s);
     for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 17 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself. Sometimes it got the kind of ad wrong, so I gave it more context until it recognized them.");
     expect(all).toContain("It took me three months to piece it together.");
