@@ -182,11 +182,28 @@ describe("homepage and work stories", () => {
     // Jesse confirmed both of these. The revenue was the whole company's, and he helped grow it.
     expect(plain(jobs[2]!)).toContain("I moved tracking for five programs out of spreadsheets, so the team could see its capacity.");
     expect(plain(jobs[5]!)).toContain("I led a team of three across nine marketing channels. In 60 days, we helped bring revenue to 2.5 times where it started.");
-    // Every job has the same shape: years, kind of company, title, one line. Only some jobs have a story, so the stories get one button under the list.
-    for (const j of jobs) { expect(j).not.toContain("<a "); expect(j.match(/<p[ >]/g)).toHaveLength(3); }
+    // Every job has the same shape: years, kind of company, title, one line, and one link to its own story.
+    for (const j of jobs) { expect(j.match(/<a /g)).toHaveLength(1); expect(j.match(/<p[ >]/g)).toHaveLength(4); }
+    expect(jobs.map((j) => /href="\.\.\/stories\/([^/]+)\/index\.html"/.exec(j)?.[1])).toEqual(["day-one", "best-ad", "the-line", "budget-tool", "eight-ways", "expert-voice", "four-sites", "missed-number"]);
     expect(career).toContain('href="../index.html#stories">See the systems I scaled</a>');
     // No money or percentage: neither is confirmed for this page.
     expect(plain(/<main.*<\/main>/s.exec(career)![0])).not.toMatch(/[%$]|million|\bx\b/i);
+  });
+  it("tells the five stories behind the career page the way Jesse confirmed them, limits included", () => {
+    const said: Record<string, string[]> = {
+      "day-one": ["I put every meeting note and document I could into one place, starting on day one.", "I gave it to them, but I don't know if they use it.", "I haven't measured whether this gets somebody up to speed faster."],
+      "the-line": ["Every item was critical, so nothing could come off the list.", "They got a yes, and the project moved up.", "The new count didn't create those sales. It changed how we estimated them."],
+      "eight-ways": ["We like the pitch, we like the people, but we don't believe the numbers.", "Another person and I brought in eight outside companies", "In one quarter, clients who renewed with us added more than $1.5 million to their budgets."],
+      "expert-voice": ["I hired people with PhDs, and they wrote the articles.", "In 30 days, our search score went up 5 points", "In 60 days, the team helped bring revenue to 2.5 times where it started. We were working across nine channels, and I don't know how much of it came from search."],
+      "missed-number": ["The team got its energy back, and the numbers finally started climbing.", "We were nowhere near it, and I didn't know what it was."],
+    };
+    for (const [slug, lines] of Object.entries(said)) {
+      const html = pages.get(`stories/${slug}/index.html`)!, t = plain(html);
+      for (const s of lines) expect(t, slug).toContain(s);
+      // No name of any kind: these are the only words with a capital inside a sentence.
+      const body = [...html.matchAll(/<(p|li|h1|h2|b)(?: [^>]*)?>(.*?)<\/\1>/gs)].map((m) => plain(m[2]!));
+      expect(body.flatMap((x) => [...x.matchAll(/[a-z,;:"] ([A-Z][\w']*)/g)].map((m) => m[1]!)).filter((w) => !["I", "AI", "PhDs", "Google's"].includes(w)), slug).toEqual([]);
+    }
   });
   it("says something about Nana's phone that is true on every day of the week", () => {
     const tour = pages.get("stories/family-quest/index.html");
@@ -228,7 +245,10 @@ describe("homepage and work stories", () => {
     expect(meta("twitter:card")).toBe("summary_large_image");
   });
   it("links every story, and opens every app and its case study", () => {
-    for (const p of pages.keys()) if (p !== "index.html") expect(home).toContain(`href="${p}"`);
+    // The homepage has a word limit, so five stories are linked from the career page only. Each of those goes back there.
+    const career = pages.get("career/index.html")!, fromCareer = ["day-one", "the-line", "eight-ways", "expert-voice", "missed-number"].map((s) => `stories/${s}/index.html`);
+    for (const p of pages.keys()) if (p !== "index.html" && !fromCareer.includes(p)) expect(home).toContain(`href="${p}"`);
+    for (const p of fromCareer) { expect(career).toContain(`href="../${p}"`); expect(pages.get(p)!.match(/href="\.\.\/\.\.\/career\/index\.html"/g)).toHaveLength(2); }
     for (const s of ["queryforge", "productfoundry-ai", "capability-atlas"]) {
       expect(home).toContain(`href="https://jesseliebman.github.io/${s}/"`);
       expect(home).toContain(`href="case-studies/${s}/index.html"`);
@@ -236,7 +256,7 @@ describe("homepage and work stories", () => {
   });
   it("states career facts the way they were confirmed", () => {
     for (const s of ["Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
-    for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
+    for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 17 of them at the college level"]) expect(all).toContain(s);
     expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself. Sometimes it got the kind of ad wrong, so I gave it more context until it recognized them.");
     expect(all).toContain("It took me three months to piece it together.");
     expect(plain(pages.get("stories/four-sites/index.html")!)).toContain("four mattress review sites and about 20 partners.");

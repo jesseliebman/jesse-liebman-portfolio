@@ -151,9 +151,12 @@ test("the career page is laid out like the past work on the homepage, on a lapto
   const jobs = await shape(".jobs > li");
   expect(jobs).toHaveLength(8);
   expect([...new Set(jobs)]).toEqual([home]);
-  // Room to breathe between jobs, and still a short page.
+  // Every job has one link to its story, big enough to press.
+  const links = await page.locator(".jobs > li").evaluateAll((all) => all.map((li) => [...li.querySelectorAll("a")].map((a) => a.getBoundingClientRect().height)));
+  for (const l of links) { expect(l).toHaveLength(1); expect(l[0]).toBeGreaterThanOrEqual(44); }
+  // Room to breathe between jobs, and still a short page. It was 1,400 before each job got a line for its link.
   expect(await page.locator(".jobs > li").evaluateAll((all) => Math.min(...all.map((li) => parseFloat(getComputedStyle(li).paddingTop))))).toBeGreaterThanOrEqual(20);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1400);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1600);
 });
 
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));
@@ -203,7 +206,7 @@ for (const width of [320, 345, 390, 430]) {
   });
 }
 
-const reading = [...caseStudies, "career/index.html", ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest"].map((s) => `stories/${s}/index.html`)];
+const reading = [...caseStudies, "career/index.html", ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest", "day-one", "the-line", "eight-ways", "expert-voice", "missed-number"].map((s) => `stories/${s}/index.html`)];
 for (const path of reading)
   test(`${path}: headings and labels hold one line on a laptop, and no big block is bright yellow`, async ({ page }) => {
     await page.setViewportSize({ width: 1362, height: 800 });
