@@ -186,6 +186,24 @@
 - "Sr. Technical Product Manager | Data & AI Tools" is one line on a laptop. Jesse picked the words, including the capital T, which is the one exception to sentence case.
 - It's 47 characters, too long for a phone at a readable size, so there it breaks where the bar is and the bar goes away. Rejected: shrinking it to fit, which would have gone below 15px.
 
+## The career page
+
+- Eight jobs on one laptop screen, each with a title, a kind of company, years and one line about it. It is linked from the first screen and from How I work. A test holds the one screen, the titles, which job is marked, and which story sits beside which job.
+- Only the current job is marked as a product job, because it is the first with a formal product title. The travel site says what I decided there instead.
+- A result goes in only once Jesse confirms it. The current job has none, and says it's the first with product in the title. Rejected: filling the gap with a line from a résumé.
+- The kinds of company are broad on purpose, because a narrow one beside a year can point at a single company.
+- Job titles are written the way titles are, with capitals. That widens the one exception to sentence case.
+- The synthetic-data note isn't on this page, for the reason it isn't on the stories: they are about real jobs and show no made-up data. The test now says so.
+- No résumé download and no email. A résumé names every company the site leaves out.
+- Cost: on a phone, "My career" sits on its own line under the two buttons, in the first screen and in How I work.
+
+## What the stories say about use, checking and what isn't known
+
+- The budget story says what the marketing team used the tool for, and that I don't know which moves happened because of it. Rejected: naming one move, because I wasn't in the meetings.
+- The ad story says the main thing the system got wrong, and what I did about it.
+- The Family Quest page says the kids refused nothing, and why. Rejected: looking for a refusal to make a better story.
+- The ProductFoundry and QueryForge studies no longer say how an employer's systems were set up. A test holds the words. Cost: a little less detail about how the work was done.
+
 ## The case studies match the apps again, and show more without a press
 
 - **The first mistake and the most important gap are open on every case study.** The rest of each is one press away. They used to be closed, so somebody in a hurry never saw them. This replaces the part of ADR-007's layout that folded both. Rejected: opening all of them, which would push the last sections far down a phone. Cost: each page is longer before anybody presses anything.
@@ -194,7 +212,7 @@
 - **QueryForge links to two places for "Same players, opposite winner".** That question and the typed questions are back in the current app, so the first link goes there and the second to the earlier version. Rejected: only the earlier version, whose own label sends people to the current screen.
 - **Capability Atlas links to its second version again.** A test kept older versions off the page. It now allows two links, to the question box and to the new document that fills a gap, because the app links to the same two. The page says it's an earlier version with a different made-up company. The first version stays off. Cost: a visitor changes company halfway.
 - **The $2.5 million is the admin's number.** The message is confirmed, but whether the figure was right isn't. So the number stays, with a line that says whose it is and that I can't vouch for it. Rejected: cutting it, because the message did say it.
-- **The homepage footer says what is true of a visit.** No app calls an AI model while somebody uses it. "Where one plays a part, it's simulated" stopped being true: AI prepared QueryForge's queries, and one test page shows a real model's saved answers.
+- **The homepage footer says what is true of a visit.** No app calls an AI model while somebody uses it. "Where one plays a part, it's simulated" stopped being true: AI prepared QueryForge's queries, and one test shows a real model's saved answers. The footer was also cut, so the phone homepage stays under 5,000px with the career links on it. Rejected: raising that limit. Cost: it no longer says which app has a simulated AI, but that app and its case study do.
 - **QueryForge says "the real one", not "the one I use at work".** Jesse asked for it to be vaguer. Rejected: taking the lines out, because they say how the demo differs from the real one. Cost: a reader isn't told it's in use at a job.
 - **Who would own each app, and what it would cost to keep going, is an open question** on every page until Jesse answers it.
 - The Atlas line on how it was tested is shorter ("whatever the number was" is gone), so it fits one line now that it shows without a press.
