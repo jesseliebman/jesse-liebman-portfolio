@@ -185,3 +185,21 @@
 
 - "Sr. Technical Product Manager | Data & AI Tools" is one line on a laptop. Jesse picked the words, including the capital T, which is the one exception to sentence case.
 - It's 47 characters, too long for a phone at a readable size, so there it breaks where the bar is and the bar goes away. Rejected: shrinking it to fit, which would have gone below 15px.
+
+## The career page
+
+- Seven jobs on one laptop screen, each with a title, a kind of company, years and one result. It is linked from the first screen and from How I work. A test holds the one screen, the titles, which job is marked, and which story sits beside which job.
+- Only the current job is marked as a product job, because it is the first with a formal product title. The travel site says what I decided there instead.
+- A job with no confirmed result shows none. Rejected: filling the gap with a line from a résumé.
+- The kinds of company are broad on purpose, because a narrow one beside a year can point at a single company.
+- Job titles are written the way titles are, with capitals. That widens the one exception to sentence case.
+- The synthetic-data note isn't on this page, for the reason it isn't on the stories: they are about real jobs and show no made-up data. The test now says so.
+- No résumé download and no email. A résumé names every company the site leaves out.
+- Cost: on a phone, "My career" sits on its own line under the two buttons, in the first screen and in How I work.
+
+## What the stories say about use, checking and what isn't known
+
+- The budget story says what the marketing team used the tool for, and that I don't know which moves happened because of it. Rejected: naming one move, because I wasn't in the meetings.
+- The ad story says the main thing the system got wrong, and what I did about it.
+- The Family Quest page says the kids refused nothing, and why. Rejected: looking for a refusal to make a better story.
+- The ProductFoundry and QueryForge studies no longer say how an employer's systems were set up. A test holds the words. Cost: a little less detail about how the work was done.

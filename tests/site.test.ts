@@ -106,8 +106,9 @@ describe("content honesty and safety", () => {
   it.each(entries)("%s has no placeholder text", (_p, html) => {
     expect(text(html)).not.toMatch(/lorem|ipsum|TODO|TBD|FIXME|your name|example\.com/i);
   });
-  it("states the synthetic-data and independence note on every page", () => {
-    for (const [path, html] of entries.filter(([p]) => !p.startsWith("stories/"))) expect(html, path).toContain("No employer code, data, documents, or branding");
+  // The stories and the career page are about real jobs, and show no app or made-up data.
+  it("states the synthetic-data and independence note on every page that shows an app", () => {
+    for (const [path, html] of entries.filter(([p]) => !/^(stories|career)\//.test(p))) expect(html, path).toContain("No employer code, data, documents, or branding");
   });
   it("makes no numeric experience claims in site copy", () => {
     expect(JSON.stringify(site)).not.toMatch(/\b\d+\+?\s*years\b/i);
@@ -166,6 +167,9 @@ describe("content honesty and safety", () => {
     expect(cs.short.problem).toContain("How they did was in a dashboard.");
     expect(cs.story[0]).toContain("How each ad did was in a dashboard.");
     expect(pages.get("stories/best-ad/index.html")).toContain("How each one performed was in a dashboard.");
+  });
+  it("the studies don't say how an employer's systems were set up", () => {
+    expect(JSON.stringify(site.caseStudies)).not.toMatch(/two separate systems|our database|I use at work/i);
   });
   it("the ProductFoundry study doesn't list luck as a gap, because the app works it out now", () => {
     expect(JSON.stringify(site.caseStudies.find((c) => c.slug === "productfoundry-ai")!.proof.gaps)).not.toMatch(/luck/i);

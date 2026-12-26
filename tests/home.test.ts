@@ -138,6 +138,8 @@ describe("homepage and work stories", () => {
     const story = plain(pages.get("stories/budget-tool/index.html")!);
     expect(story).toContain("The data scientists and analysts did the math.");
     expect(story).toContain("It went from an idea to something the marketing team used for its Monday meetings.");
+    // No single decision is confirmed, so the page says so and doesn't credit the tool with one.
+    expect(story).toContain("They used it when moving money between channels, such as paid social, affiliates and influencers. I wasn't in those meetings, so I don't know which moves happened because of it.");
     expect(story).not.toMatch(/I (built|designed|decided|chose)|[%$]|million/i);
     // No name of any kind: the only capitals inside a sentence are "I" and "Monday".
     const body = [...pages.get("stories/budget-tool/index.html")!.matchAll(/<(p|li|h2|b|i)(?: [^>]*)?>(.*?)<\/\1>/gs)].map((m) => plain(m[2]!)).filter((t) => !/^\s*Next:/.test(t));
@@ -162,6 +164,24 @@ describe("homepage and work stories", () => {
   it("doesn't say the same thing twice on one story page", () => {
     expect(plain(pages.get("stories/best-ad/index.html")!).match(/15 to 30 minutes/g)).toHaveLength(1);
     expect(plain(/<main.*<\/main>/s.exec(pages.get("stories/no-onboarding/index.html")!)![0]).match(/somebody leaves/gi)).toHaveLength(1);
+  });
+  it("says the kids refused nothing in Family Quest, and why", () => {
+    expect(plain(pages.get("stories/family-quest/index.html")!)).toContain("There was nothing my kids refused to use, because they helped design it. They picked the song for each job, their characters and their backgrounds. Now they check each other's progress and say how proud they are.");
+  });
+  it("lists the jobs on the career page the way they were confirmed, and links to it from the hero and How I work", () => {
+    const career = pages.get("career/index.html")!, hero = /<section class="hero">.*?<\/section>/s.exec(home)![0];
+    for (const part of [hero, section("how")]) expect(part).toContain('href="career/index.html">My career</a>');
+    const jobs = [...career.matchAll(/<li>.*?<\/li>/gs)].map((m) => m[0]);
+    expect(jobs.map((j) => plain(/<h2>(.*?)<\/h2>/.exec(j)![1]!).trim())).toEqual(["Sr. Technical Product Manager", "Channel Manager", "Data Science Program Manager", "Data Science Program Manager", "Technical Marketing Manager", "Director", "Interim General Manager"]);
+    // The current job is the first with a formal product title, so it is the only one marked.
+    expect(jobs.map((j) => j.includes("Product job"))).toEqual([true, false, false, false, false, false, false]);
+    expect(plain(jobs[0]!)).toContain("My first job with product in the title.");
+    // This one is missing a confirmed result. Add it here when Jesse confirms it.
+    expect(plain(jobs[2]!).trim()).toBe("2024 to 2025 Data Science Program Manager Large retailer");
+    // A story sits beside the job it came from.
+    expect(jobs.map((j) => [...j.matchAll(/stories\/([^/]+)\//g)].map((m) => m[1]))).toEqual([[], ["best-ad", "no-onboarding"], [], ["budget-tool"], [], ["four-sites"], []]);
+    // No size, money or percentage: none of those is confirmed for this page.
+    expect(plain(/<main.*<\/main>/s.exec(career)![0])).not.toMatch(/[%$]|million|\bx\b/i);
   });
   it("says something about Nana's phone that is true on every day of the week", () => {
     const tour = pages.get("stories/family-quest/index.html");
@@ -193,7 +213,7 @@ describe("homepage and work stories", () => {
     const base = "https://jesseliebman.github.io/jesse-liebman-portfolio/", url = base + path.replace(/index\.html$/, "");
     const meta = (k: string) => new RegExp(`<meta (?:property|name)="${k}" content="([^"]+)">`).exec(html)?.[1];
     expect(html).toContain(`<link rel="canonical" href="${url}">`);
-    expect(html).toContain(`<link rel="icon" href="${path === "index.html" ? "" : "../../"}assets/icon.svg" type="image/svg+xml">`);
+    expect(html).toContain(`<link rel="icon" href="${"../".repeat(path.split("/").length - 1)}assets/icon.svg" type="image/svg+xml">`);
     expect(meta("og:url")).toBe(url);
     expect(meta("og:title")).toBe(/<title>(.*?)<\/title>/.exec(html)![1]);
     expect(meta("og:description")).toBe(meta("description"));
@@ -212,7 +232,7 @@ describe("homepage and work stories", () => {
   it("states career facts the way they were confirmed", () => {
     for (const s of ["Before: 21 days.", "After: 3 days.", "An ad budget tool in six months"]) expect(text).toContain(s);
     for (const s of ["By my estimate, only about one in five people finished the free trial and the setup. Of those, more than nine in ten became customers.", "I refereed basketball for 26 years, 15 of them at the college level"]) expect(all).toContain(s);
-    expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself.");
+    expect(all).toContain("By my estimate, one ad used to take 15 to 30 minutes. With the system, it took about two, plus my check. I looked at every result myself. Sometimes it got the kind of ad wrong, so I gave it more context until it recognized them.");
     expect(all).toContain("It took me three months to piece it together.");
     expect(plain(pages.get("stories/four-sites/index.html")!)).toContain("four mattress review sites and about 20 partners.");
   });
