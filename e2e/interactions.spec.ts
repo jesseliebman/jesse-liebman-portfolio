@@ -139,10 +139,21 @@ test("the homepage is 5,000px or less on a 345px phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(5000);
 });
 
-test("the career page is one screen on a laptop", async ({ page }) => {
+test("the career page is laid out like the past work on the homepage, on a laptop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  const shape = (rows: string) => page.locator(rows).evaluateAll((all) => all.map((li) => {
+    const [where, job] = [li.querySelector(".where")!, li.querySelector("h2, h3")!.parentElement!], text = getComputedStyle(job.querySelector("p")!);
+    return [where.getBoundingClientRect().left, job.getBoundingClientRect().left, text.fontSize, text.color].join(" ");
+  }));
+  await open(page, "index.html");
+  const [home] = await shape("#stories .rows > li");
   await open(page, "career/index.html");
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(900);
+  const jobs = await shape(".jobs > li");
+  expect(jobs).toHaveLength(8);
+  expect([...new Set(jobs)]).toEqual([home]);
+  // Room to breathe between jobs, and still a short page.
+  expect(await page.locator(".jobs > li").evaluateAll((all) => Math.min(...all.map((li) => parseFloat(getComputedStyle(li).paddingTop))))).toBeGreaterThanOrEqual(20);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1400);
 });
 
 test("there is a case study to test", () => expect(caseStudies.length).toBeGreaterThan(0));

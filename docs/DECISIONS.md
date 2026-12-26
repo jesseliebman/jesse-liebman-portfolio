@@ -188,7 +188,9 @@
 
 ## The career page
 
-- Eight jobs on one laptop screen, each with a title, a kind of company, years and one line about it. It is linked from the first screen and from How I work. A test holds the one screen, the titles, which job is marked, and which story sits beside which job.
+- Eight jobs, each with a title, a kind of company, years and one line about it. It is linked from the first screen and from How I work. A test holds the titles, which job is marked, and that every job has the same shape.
+- Update (2026-12-26): it's laid out like the past work on the homepage. Years and kind of company are on the left, the job is on the right, and the title is the one bold thing in a row. A test holds the match. Rejected: the first layout, three tight columns that fit all eight jobs on one laptop screen, because it was hard to read. Also rejected: drawings, because only three jobs have a story to draw. Cost: on a laptop you now scroll to see the oldest jobs.
+- The story links came out of the rows. Three jobs had one or two and five had none, so the list felt broken up. One button under the list goes to all the work stories on the homepage. Rejected: a link for every job, because five jobs have no story yet. Cost: the page no longer says which story came from which job.
 - Only the current job is marked as a product job, because it is the first with a formal product title. The travel site says what I decided there instead.
 - A result goes in only once Jesse confirms it. The current job has none, and says it's the first with product in the title. Rejected: filling the gap with a line from a résumé.
 - The kinds of company are broad on purpose, because a narrow one beside a year can point at a single company.

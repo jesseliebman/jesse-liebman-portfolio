@@ -179,8 +179,9 @@ describe("homepage and work stories", () => {
     // Jesse confirmed both of these. The revenue was the whole company's, and he helped grow it.
     expect(plain(jobs[2]!)).toContain("I moved tracking for five programs out of spreadsheets, so the team could see its capacity.");
     expect(plain(jobs[5]!)).toContain("I led a team of three across nine marketing channels. In 60 days, we helped bring revenue to 2.5 times where it started.");
-    // A story sits beside the job it came from.
-    expect(jobs.map((j) => [...j.matchAll(/stories\/([^/]+)\//g)].map((m) => m[1]))).toEqual([[], ["best-ad", "no-onboarding"], [], ["budget-tool"], [], [], ["four-sites"], []]);
+    // Every job has the same shape: years, kind of company, title, one line. Only some jobs have a story, so the stories get one button under the list.
+    for (const j of jobs) { expect(j).not.toContain("<a "); expect(j.match(/<p[ >]/g)).toHaveLength(3); }
+    expect(career).toContain('href="../index.html#stories">See the systems I scaled</a>');
     // No money or percentage: neither is confirmed for this page.
     expect(plain(/<main.*<\/main>/s.exec(career)![0])).not.toMatch(/[%$]|million|\bx\b/i);
   });
