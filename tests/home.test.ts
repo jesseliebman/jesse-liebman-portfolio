@@ -72,7 +72,7 @@ describe("homepage and work stories", () => {
   });
   it("shows what came of each system, and says which figure is an estimate", () => {
     const t = plain(section("stories"));
-    for (const s of ["I estimate 15 to 30 minutes an ad by hand, and about 2 with the system, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "How I put four sites in one report", "About 20 partners, then five hires."]) expect(t).toContain(s);
+    for (const s of ["I estimate 15 to 30 minutes an ad by hand, about 2 with AI, plus my check.", "Most weeks, 2 or 3 of 5 sold out.", "How I made data digestible and pretty", "One weekly report, then five hires."]) expect(t).toContain(s);
     expect(section("stories").match(/<li>/g)).toHaveLength(5);
   });
   it("draws a before and after for every system, using only what the site already says", () => {
@@ -195,7 +195,7 @@ describe("homepage and work stories", () => {
       "day-one": ["I put every meeting note and document I could into one place, starting on day one.", "I gave it to them, but I don't know if they use it.", "I haven't measured whether this gets somebody up to speed faster."],
       "the-line": ["Every item was critical, so nothing could come off the list.", "They got a yes, and the project moved up.", "The new count didn't create those sales. It changed how we estimated them."],
       "eight-ways": ["We like the pitch, we like the people, but we don't believe the numbers.", "Another person and I brought in eight outside companies", "In one quarter, clients who renewed with us added more than $1.5 million to their budgets."],
-      "expert-voice": ["I hired people with PhDs, and they wrote the articles.", "In 30 days, our search score went up 5 points", "In 60 days, the team helped bring revenue to 2.5x where it started. We were working across nine channels, and I don't know how much of it came from search."],
+      "expert-voice": ["I hired people with PhDs, and they wrote the articles.", "In 30 days, our domain authority went up 5 points", "In 60 days, the team helped bring revenue to 2.5x where it started. We were working across nine channels, and I don't know how much of it came from search."],
       "missed-number": ["The team got its energy back, and the numbers finally started climbing.", "We were nowhere near it, and I didn't know what it was."],
     };
     for (const [slug, lines] of Object.entries(said)) {
