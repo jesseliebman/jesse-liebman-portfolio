@@ -49,7 +49,7 @@ describe("homepage and work stories", () => {
     expect(t).toMatch(/Share of Clicks Pre-orders Cometcart 52% 34% Lanternshop 30% 49%/);
     expect([...work.matchAll(/class="top-one">([^<]+)</g)].map((m) => m[1])).toEqual(["37", "17", "52%", "49%"]);
     // A phone gets each result as one line instead.
-    expect([...work.matchAll(/<p class="found">([^<]+)</g)].map((m) => m[1])).toEqual(["Deadlines won, until I cut one ad.", "One won clicks. One won pre-orders.", "Notes from March became a menu item."]);
+    expect([...work.matchAll(/<p class="found">([^<]+)</g)].map((m) => m[1])).toEqual(["One ad made deadlines look good.", "Most clicks didn't mean most orders.", "Messy notes became one clear list."]);
     expect([...work.matchAll(/>Open ([^<]+)</g)].map((m) => m[1])).toEqual(["ProductFoundry", "QueryForge", "Capability Atlas"]);
   });
   it("gives the full title everywhere it names the job", () => {
