@@ -353,11 +353,11 @@ for (const path of phonePages) test(`${path}: a phone gets one typeface and a fe
   expect(odd).toEqual([]);
 });
 
-test("the homepage on a phone starts at 340 words or fewer, and every fold opens and closes", async ({ page }) => {
+test("the homepage on a phone starts at 360 words or fewer, and every fold opens and closes", async ({ page }) => {
   await page.setViewportSize({ width: 345, height: 740 });
   await open(page, "index.html");
-  // Five stories have a sentence each.
-  expect((await page.locator("body").innerText()).split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(340);
+  // Five stories and three apps have a sentence each.
+  expect((await page.locator("body").innerText()).split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(360);
   const buttons = page.locator(".unfold");
   await expect(buttons).toHaveCount(1);
   for (const button of await buttons.all()) {
@@ -394,6 +394,17 @@ test.describe("a phone without scripts", () => {
 
 /** How many lines the words of the first match take. */
 const lines = (at: Locator) => at.first().evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); let n = 0, end = -1e9; for (const b of [...r.getClientRects()].filter((x) => x.width > 1).sort((x, y) => x.top - y.top)) { if ((b.top + b.bottom) / 2 > end) { n += 1; end = b.bottom; } } return n; });
+
+for (const width of [345, 390, 1440]) test(`each app shows its result at ${width}px: one line on a phone, the whole result on a laptop`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
+  await open(page, "index.html");
+  const phone = width < 481;
+  for (const app of await page.locator(".apps > li").all()) {
+    await expect(app.locator(".found")).toBeVisible({ visible: phone });
+    await expect(app.locator(".shows")).toBeVisible({ visible: !phone });
+    if (phone) expect(await lines(app.locator(".found"))).toBe(1);
+  }
+});
 
 test("what fits on one line of a phone stays on one line", async ({ page }) => {
   await page.setViewportSize({ width: 345, height: 740 });

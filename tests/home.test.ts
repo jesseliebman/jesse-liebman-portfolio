@@ -48,6 +48,8 @@ describe("homepage and work stories", () => {
     expect(t).toMatch(/Ads with a deadline the rest Every ad 37 17 Minus one ad 14 17/);
     expect(t).toMatch(/Share of Clicks Pre-orders Cometcart 52% 34% Lanternshop 30% 49%/);
     expect([...work.matchAll(/class="top-one">([^<]+)</g)].map((m) => m[1])).toEqual(["37", "17", "52%", "49%"]);
+    // A phone gets each result as one line instead.
+    expect([...work.matchAll(/<p class="found">([^<]+)</g)].map((m) => m[1])).toEqual(["Deadlines won, until I cut one ad.", "One won clicks. One won pre-orders.", "Notes from March became a menu item."]);
     expect([...work.matchAll(/>Open ([^<]+)</g)].map((m) => m[1])).toEqual(["ProductFoundry", "QueryForge", "Capability Atlas"]);
   });
   it("gives the full title everywhere it names the job", () => {
@@ -74,7 +76,7 @@ describe("homepage and work stories", () => {
   it("shows what came of each system, in plain words, without hedging", () => {
     const t = plain(section("stories"));
     // The first three are close to what the three apps do. The rest go newest first after the next two.
-    for (const s of ["From 15 minutes an ad to about 2.", "Most weeks, 2 or 3 of 5 sold out.", "How I made data digestible and pretty", "One weekly report, then five hires."]) expect(t).toContain(s);
+    for (const s of ["2025-26: 15 min an ad to about 2.", "Most weeks, 2 or 3 of 5 sold out.", "How I made data digestible and pretty", "One weekly report, then five hires."]) expect(t).toContain(s);
     // Five show first, and a button opens five more. Every one has the same shape: a kind of company, a drawing, a name and one line.
     expect(section("stories").split('id="rest"').map((h) => h.match(/<li>/g)!.length)).toEqual([5, 5]);
     for (const [li] of section("stories").matchAll(/<li>.*?<\/li>/gs)) expect(li).toMatch(/^<li><p class="where">[^<]+<\/p><svg class="mini .*<\/svg><svg class="shift .*<\/svg><div><h3><a href="[^"]+"><span class="how">How <\/span>[^<]+<\/a><\/h3><p>[^<]+<\/p><\/div><\/li>$/s);
