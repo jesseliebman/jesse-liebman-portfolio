@@ -282,6 +282,8 @@ describe("homepage and work stories", () => {
       expect(home).toContain(`href="https://jesseliebman.github.io/${s}/"`);
       expect(home).toContain(`href="case-studies/${s}/index.html"`);
     }
+    // Somebody with a test of their own can get to that page in one press.
+    expect(home).toContain('href="https://jesseliebman.github.io/productfoundry-ai/your-test/" rel="noopener noreferrer">Check your own ad</a>');
   });
   it("states career facts word for word", () => {
     for (const s of ["Before: 21 days.", "After: 3 days.", "Five of us, one job, six months."]) expect(text).toContain(s);

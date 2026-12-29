@@ -83,6 +83,13 @@ test("everything the case studies link to in an app is there, and does what the 
   for (const said of ["A real AI read all 50 ads exactly right.", "There are no mistakes to show", "8 ads had words cut off. The rules flagged only 4.", "as many as 1 in 14 wrong", "1.6 cents"]) await expect(main).toContainText(said);
 });
 
+test("the ProductFoundry card opens the page for checking your own ad", async ({ page }) => {
+  live();
+  await open(page, "index.html");
+  await page.locator(".apps .pf").getByRole("link", { name: "Check your own ad" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Did your new ad win, or was it luck?");
+});
+
 test("the test ProductFoundry proposes changes one thing, as the case study says", async ({ page }) => {
   live();
   await open(page, "case-studies/productfoundry-ai/index.html");
