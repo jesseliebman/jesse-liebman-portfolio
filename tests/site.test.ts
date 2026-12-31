@@ -106,9 +106,9 @@ describe("content honesty and safety", () => {
   it.each(entries)("%s has no placeholder text", (_p, html) => {
     expect(text(html)).not.toMatch(/lorem|ipsum|TODO|TBD|FIXME|your name|example\.com/i);
   });
-  // The stories and the career page are about real jobs, and show no app or made-up data.
+  // The stories, the career page and the speaking page show no app or made-up data.
   it("states the synthetic-data and independence note on every page that shows an app", () => {
-    for (const [path, html] of entries.filter(([p]) => !/^(stories|career)\//.test(p))) expect(html, path).toContain("No employer code, data, documents, or branding");
+    for (const [path, html] of entries.filter(([p]) => !/^(stories|career|speaking)\//.test(p))) expect(html, path).toContain("No employer code, data, documents, or branding");
   });
   it("makes no numeric experience claims in site copy", () => {
     expect(JSON.stringify(site)).not.toMatch(/\b\d+\+?\s*years\b/i);

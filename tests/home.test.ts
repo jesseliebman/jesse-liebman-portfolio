@@ -206,6 +206,17 @@ describe("homepage and work stories", () => {
     // Results are told in the stories.
     expect(plain(/<main.*<\/main>/s.exec(career)![0])).not.toMatch(/[%$]|million|\bx\b/i);
   });
+  it("lists the three talks, a recording and a way to book, and links to them from the hero", () => {
+    const html = pages.get("speaking/index.html")!, t = plain(html), hero = /<section class="hero">.*?<\/section>/s.exec(home)![0];
+    expect(hero).toContain('href="speaking/index.html">Speaking</a>');
+    expect([...html.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1])).toEqual(["Nobody told me why", "What you build takes after you", "Who makes the call?", "See me speak", "I've trained referees in person", "About me", "Book me"]);
+    for (const s of ["Three new talks for 2027.", "26 years of basketball, 17 of them at the college level."]) expect(t).toContain(s);
+    expect(html).toContain('href="https://www.youtube.com/watch?v=awaDI78wwHg&amp;t=2284s" rel="noopener noreferrer">Play the minute</a>');
+    expect(html).toContain('href="https://www.linkedin.com/in/jesseliebman" rel="noopener noreferrer">Message me on LinkedIn</a>');
+    // The words in the recording are in the page too.
+    expect(html).toContain("<summary>What I say in that minute</summary><p>When plays blow up");
+    expect(html).not.toMatch(/mailto:|tel:|<form|<iframe/);
+  });
   it("tells the five stories behind the career page, limits included", () => {
     const said: Record<string, string[]> = {
       "day-one": ["I put every meeting note and document I could into one place, starting on day one.", "I gave it to them, but I don't know if they use it.", "I haven't measured whether this gets somebody up to speed faster."],
@@ -307,7 +318,7 @@ describe("homepage and work stories", () => {
     expect([...pages.values()].join()).not.toMatch(/github\.com\/jesseliebman\/[^"]*(quest|familia)/i);
   });
   it("is ready to be found, holds nothing left over from the preview, and loads nothing from another host", () => {
-    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js", "unfold.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
+    const src = [...pages.values()].join() + ["home.css", "home.js", "tour.js", "unfold.js", "clip.js"].map((f) => readFileSync(new URL(`../src/home/${f}`, import.meta.url), "utf8")).join();
     // "Stop preview" is a button in the Family Quest demo.
     expect(src.replaceAll("<b>Stop preview</b>", "")).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);

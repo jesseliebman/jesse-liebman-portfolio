@@ -208,7 +208,7 @@ for (const width of [320, 345, 390, 430]) {
   });
 }
 
-const reading = [...caseStudies, "career/index.html", ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest", "day-one", "the-line", "eight-ways", "expert-voice", "missed-number"].map((s) => `stories/${s}/index.html`)];
+const reading = [...caseStudies, "career/index.html", "speaking/index.html", ...["four-sites", "budget-tool", "best-ad", "no-onboarding", "five-emails", "no-ai", "how-i-learned", "family-quest", "day-one", "the-line", "eight-ways", "expert-voice", "missed-number"].map((s) => `stories/${s}/index.html`)];
 for (const path of reading)
   test(`${path}: headings and labels hold one line on a laptop, and no big block is bright yellow`, async ({ page }) => {
     await page.setViewportSize({ width: 1362, height: 800 });
@@ -329,7 +329,7 @@ test("without scripts every story shows, and there is no button that does nothin
   await context.close();
 });
 
-const phonePages = ["index.html", "career/index.html", "stories/four-sites/index.html", "stories/how-i-learned/index.html", "stories/family-quest/index.html", ...caseStudies];
+const phonePages = ["index.html", "career/index.html", "speaking/index.html", "stories/four-sites/index.html", "stories/how-i-learned/index.html", "stories/family-quest/index.html", ...caseStudies];
 for (const path of phonePages) test(`${path}: a phone gets one typeface and a few sizes, open or folded`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, path);
@@ -372,9 +372,42 @@ test("the homepage on a phone starts at 360 words or fewer, and every fold opens
   }
 });
 
+test("the speaking page on a phone starts at 250 words or fewer, and each part opens by itself", async ({ page }) => {
+  await page.setViewportSize({ width: 345, height: 740 });
+  await open(page, "speaking/index.html");
+  expect((await page.locator("body").innerText()).split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(250);
+  await expect(page.locator(".unfold:visible")).toHaveCount(4);
+  await expect(page.locator(".tuck:visible")).toHaveCount(0);
+  await page.getByRole("button", { name: "Who makes the call?" }).press("Enter");
+  await expect(page.locator(".tuck:visible")).toHaveCount(1);
+  await expect(page.locator("#the-call")).toBeVisible();
+});
+
+for (const width of [320, 345, 1440]) test(`the clip plays on the page for one minute, and asks nothing of the video site until it's pressed, at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
+  const asked: string[] = [];
+  await page.route(/youtube/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: `<h1>The clip</h1><button onclick="parent.postMessage(JSON.stringify({ info: { playerState: 0 } }), '*')">End</button>` }); });
+  await open(page, "speaking/index.html");
+  expect(asked).toEqual([]);
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight), before = await height(), address = page.url();
+  await page.getByRole("link", { name: "Play the minute" }).press("Enter");
+  await expect(page.frameLocator(".clip iframe").getByText("The clip")).toBeVisible();
+  expect(page.url()).toBe(address);
+  const at = new URL(asked[0]!);
+  expect([at.host, at.pathname, at.searchParams.get("start"), at.searchParams.get("end")]).toEqual(["www.youtube-nocookie.com", "/embed/awaDI78wwHg", "2284", "2355"]);
+  // Pressing it moves nothing else on the page.
+  expect(await height()).toBe(before);
+  // When it's over the button is back, and plays it again.
+  await page.frameLocator(".clip iframe").getByRole("button", { name: "End" }).click();
+  await expect(page.locator(".clip iframe")).toHaveCount(0);
+  await page.getByRole("link", { name: "Play the minute" }).press("Enter");
+  await expect(page.frameLocator(".clip iframe").getByText("The clip")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+
 test("a laptop shows everything, with no fold buttons", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["index.html", ...caseStudies]) {
+  for (const path of ["index.html", "speaking/index.html", ...caseStudies]) {
     await open(page, path);
     await expect(page.locator(".unfold:visible")).toHaveCount(0);
     for (const e of await page.locator(".tuck, .tuck-rest > li, #stories .rows:not(#rest) p, #how .rules p").all()) await expect(e).toBeVisible();
@@ -384,7 +417,7 @@ test("a laptop shows everything, with no fold buttons", async ({ page }) => {
 test.describe("a phone without scripts", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 345, height: 740 } });
   test("shows what the folds hold, and no dead button", async ({ page }) => {
-    for (const path of ["index.html", ...caseStudies]) {
+    for (const path of ["index.html", "speaking/index.html", ...caseStudies]) {
       await page.goto(path);
       await expect(page.locator(".unfold:visible")).toHaveCount(0);
       for (const e of await page.locator(".tuck, .tuck-rest > li").all()) await expect(e).toBeVisible();
@@ -411,6 +444,7 @@ test("what fits on one line of a phone stays on one line", async ({ page }) => {
   const heading = (name: string) => page.locator("h1, h2, h3, mark, .line").filter({ hasText: name });
   for (const [path, names] of [
     ["index.html", ["The system my family uses", "Ask how far to trust a number."]],
+    ["speaking/index.html", ["What you build takes after you"]],
     ["stories/budget-tool/index.html", ["My job was keeping it one job"]],
     ["stories/best-ad/index.html", ["What does our best one say?"]],
     ["case-studies/productfoundry-ai/index.html", ["Can a real AI read the ads?", "Nobody knew what it said.", "The biggest known gap"]],
