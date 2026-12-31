@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { homePages } from "../src/home.ts";
+import { site } from "../src/content.ts";
+import { buildPages } from "../src/render.ts";
 
 const pages = homePages();
 const home = pages.get("index.html")!;
@@ -310,4 +312,9 @@ describe("homepage and work stories", () => {
     expect(src.replaceAll("<b>Stop preview</b>", "")).not.toMatch(/noindex|preview|data-open|base64/i);
     expect(src).not.toMatch(/(src|url)\s*[=(]\s*["']?https?:|fetch\(|localStorage|innerHTML/);
   });
+});
+
+it("puts the words in every screenshot in the page too", () => {
+  for (const [path, html] of [...pages, ...buildPages(site)].filter(([p]) => /^(case-studies|stories)\//.test(p)))
+    expect(html.match(/<summary>What the picture says<\/summary>(<div class="inside">)?<p>/g)?.length ?? 0, path).toBe(html.match(/<img /g)?.length ?? 0);
 });
