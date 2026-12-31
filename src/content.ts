@@ -57,7 +57,8 @@ export interface CaseStudy {
   short: { problem: string; did: string; soWhat: string };
   story: string[];
   tryIt: { title: string; intro: string; choices: Choice[] };
-  picture: { file: string; alt: string; caption: string };
+  /** `words` is what the picture says, a line at a time. */
+  picture: { file: string; alt: string; caption: string; words: string[] };
   calls: { call: string; why: string; passed: string; cost: string }[];
   ai: { helped: string; kept: string; inside: string };
   /** The main gap shows without a press. Everything else is a short name to scan and one line about it. */
@@ -209,7 +210,15 @@ export const site: Site = {
           { label: "Which ad sold the most?", answer: "This data can't tell you.", note: "The stores send one total a day. No name, no click, no ad. Any tool that answers this one is guessing.", then: "So QueryForge says no, and says why." },
         ],
       },
-      picture: { file: "queryforge.jpg", alt: "A QueryForge report: Cometcart gets the most clicks, 52%, and Lanternshop gets the most pre-orders, 49%.", caption: "Press any number to see where it came from. Made-up company, made-up numbers." },
+      picture: { file: "queryforge.jpg", alt: "A QueryForge report: Cometcart gets the most clicks, 52%, and Lanternshop gets the most pre-orders, 49%.", caption: "Press any number to see where it came from. Made-up company, made-up numbers.",
+        words: [
+          "Two stores, two winners.",
+          "Cometcart gets the most clicks. Lanternshop gets the most pre-orders. Don't move money on this alone.",
+          "Share of store clicks: Cometcart 52%, Lanternshop 30%, Burrowbuy 18%.",
+          "Share of pre-orders: Lanternshop 49%, Cometcart 34%, Burrowbuy 17%.",
+          "A rule did the math. Press any number.",
+          "What this report can't tell you: which ad or email led to a pre-order, who went straight to a store, or if a store counted wrong.",
+        ] },
       calls: [
         { call: "Say what can't be matched.", why: "Pre-orders come with no click attached. The report says so.", passed: "Guessing which ad sold them", cost: "A less exciting answer" },
         { call: "Let a person run the queries.", why: "It works without a login to the database.", passed: "Plugging it straight in", cost: "One paste, one download" },
@@ -285,7 +294,14 @@ export const site: Site = {
           { label: "Ads with a rating", answer: "It isn't proven.", seen: "They got twice the signups for every click.", note: "No ad ran both with a rating and without one. Better products get better ratings, so it may be the product, not the words." },
         ],
       },
-      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry after the first pass: the sheet said all 14 ads were live, but three are cut off, one isn't showing and one never ran.", caption: "5 had a problem, and nobody knew. Made-up company, made-up numbers." },
+      picture: { file: "productfoundry-ai.jpg", alt: "ProductFoundry after the first pass: the sheet said all 14 ads were live, but three are cut off, one isn't showing and one never ran.", caption: "5 had a problem, and nobody knew. Made-up company, made-up numbers.",
+        words: [
+          "The sheet said all 14 were live.",
+          "5 had a problem, and nobody knew.",
+          "Cut off: Knife set, Spice box and Kids' cooking. The text is too long for its spot.",
+          "Not showing: Cake tins. The button is too long, so the app skips the ad.",
+          "Never ran: Tea class. Nothing is wrong with it. Nobody turned it on.",
+        ] },
       calls: [
         { call: "Text first, questions second.", why: "Nothing can compare words that are stuck in an image.", passed: "Asking AI to pick", cost: "A step before the fun part" },
         { call: "Same rules for every ad.", why: "A rule counts the letters. It doesn't get tired by the last ad.", passed: "Checking by eye", cost: "Rules to write first" },
@@ -349,7 +365,19 @@ export const site: Site = {
           { label: "dashboard link (old?)", answer: "Not this one.", seen: "Sales went up in March.", note: "It doesn't say why." },
         ],
       },
-      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked. Before, it took opening three files. Now, it takes one press.", caption: "The same six files, sorted by what people ask. The files are made up." },
+      picture: { file: "capability-atlas.jpg", alt: "Capability Atlas showing the finished menu: six things a team has, under three questions people ask. The coupon test is picked. Before, it took opening three files. Now, it takes one press.", caption: "The same six files, sorted by what people ask. The files are made up.",
+        words: [
+          "Now anyone can find it.",
+          "Same leader: “Did the coupon bring in sales?”",
+          "What's working? Weekly sales report and Sales dashboard.",
+          "Did it make a difference? Customer survey and Coupon test. Coupon test is picked.",
+          "What should we do next? Sales forecast (on trial) and Budget planner (just an idea).",
+          "Yes. Randomly picked stores sold more with it. “We picked stores at random. The ones with the coupon outsold the rest.” The testing lead, March 27, 2026. Made up for this demo.",
+          "Can I trust it? High. Stores were picked at random, and the gap was bigger than luck usually makes.",
+          "Where does it stop? It only covers that one coupon.",
+          "Who do I ask? The testing lead.",
+          "Before: notes from March, 3 files opened. Now: Coupon test, under its question, 1 press.",
+        ] },
       calls: [
         { call: "Start with the question.", why: "People know their question, not your file names.", passed: "A list of our tools", cost: "Some fit two" },
         { call: "Say how ready each thing is.", why: "An idea shouldn't look ready to use.", passed: "Showing only what's done", cost: "It looks less finished" },
