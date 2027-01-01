@@ -254,7 +254,7 @@ describe("homepage and work stories", () => {
   });
   it("opens with the strongest proof, and says what else was going on", () => {
     const hero = /<section class="hero">.*?<\/section>/s.exec(home)![0], t = plain(hero);
-    expect(t).toMatch(/Sr\. Technical Product Manager Data (?:&amp;|&) AI Tools I turn scattered numbers and notes into something you can use\./);
+    expect(t).toMatch(/Sr\. Technical Product Manager Data (?:&amp;|&) AI Tools I help make data digestible and pretty\./);
     // The picture does the work, so the words stay few. What else was going on stays right under the number: pandemic shopping and Google both helped.
     expect(t).toMatch(/Mattress affiliate revenue Memorial Day to Cyber Week, 2020 About 5x the previous year\. Pandemic shopping \+ Google tailwinds I joined partway through, in August\. See the system I built $/);
     // One square for the year before, then five.
